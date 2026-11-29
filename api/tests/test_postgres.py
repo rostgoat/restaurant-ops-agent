@@ -153,8 +153,8 @@ def test_policy_search_is_scoped_to_the_merchant_before_similarity():
     from app.policies import FakeEmbedder, PostgresPolicySearch
     from app.policies.index import index
 
-    policies = Path(__file__).resolve().parents[2] / "data" / "policies"
-    index(policies, [DSN], FakeEmbedder())
+    data = Path(__file__).resolve().parents[2] / "data"
+    index(data / "policies", data / "corpus", [DSN], FakeEmbedder())
     search = PostgresPolicySearch(DSN, FakeEmbedder())
 
     try:
@@ -165,6 +165,25 @@ def test_policy_search_is_scoped_to_the_merchant_before_similarity():
         assert all(not h.label.startswith("Marketplace Terms") for h in coffee)
         assert noodle[0].score > coffee[0].score
         assert all(0.0 <= h.score <= 1.0 for h in noodle + coffee)
+    finally:
+        search.close()
+
+
+def test_shared_documents_are_visible_to_both_restaurants():
+    from pathlib import Path
+
+    from app.policies import FakeEmbedder, PostgresPolicySearch
+    from app.policies.index import index
+
+    data = Path(__file__).resolve().parents[2] / "data"
+    index(data / "policies", data / "corpus", [DSN], FakeEmbedder())
+    search = PostgresPolicySearch(DSN, FakeEmbedder())
+
+    try:
+        query = "time and temperature control for safety food, hot and cold holding"
+        for merchant_id in (1, 2):
+            hits = search.search(merchant_id, query, limit=200)
+            assert any(h.label.startswith("FDA Food Code 2022 §") for h in hits)
     finally:
         search.close()
 

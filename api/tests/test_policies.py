@@ -13,12 +13,13 @@ from pathlib import Path
 from anthropic.types import ToolUseBlock
 
 from app.agent import Settings, answer
-from app.policies import FakeEmbedder, Hit, parse_document, read_policies
+from app.policies import FakeEmbedder, Hit, parse_document, read_corpus, read_policies
 from app.policies.search import as_vector, fuse, hits_payload, shown_by
 
 from .fakes import FakeClient, FakeRunner, reply, text
 
 POLICIES = Path(__file__).resolve().parents[2] / "data" / "policies"
+CORPUS = Path(__file__).resolve().parents[2] / "data" / "corpus"
 
 
 def search_policy(query, id="toolu_1"):
@@ -84,6 +85,26 @@ def test_the_real_policies_read_cleanly():
     assert all(c.label.split(" §")[1][0].isdigit() for c in chunks)
     assert all(c.body for c in chunks)
     assert len({c.label for c in by_merchant[1]}) == len(by_merchant[1])
+
+
+def test_section_numbers_of_every_shape_make_a_label():
+    def label(heading):
+        return parse_document(None, "x", f"# Doc\n\n## {heading}\n\nText.\n")[0].label
+
+    assert label("2. Comps") == "Doc §2, Comps"
+    assert label("785.1 Introductory statement") == "Doc §785.1, Introductory statement"
+    assert label("3-501.16 Hot and Cold Holding") == "Doc §3-501.16, Hot and Cold Holding"
+    assert label("210.110/2 Definitions (part 2)") == "Doc §210.110/2, Definitions (part 2)"
+    assert label("64.1200(a) Delivery (a)") == "Doc §64.1200(a), Delivery (a)"
+
+
+def test_the_corpus_reads_as_shared_sections():
+    chunks = read_corpus(CORPUS)
+    assert len(chunks) > 900
+    assert all(c.merchant_id is None for c in chunks)
+    assert all(c.body for c in chunks)
+    assert len({c.label for c in chunks}) == len(chunks)
+    assert any(c.label.startswith("FDA Food Code 2022 §3-501.16") for c in chunks)
 
 
 # ------------------------------------------------------------ embedding

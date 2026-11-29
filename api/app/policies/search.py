@@ -21,22 +21,24 @@ class PolicySearch(Protocol):
     def search(self, merchant_id: int, query: str, *, limit: int) -> list[Hit]: ...
 
 
-# Every section of one restaurant, scored two ways: how close its meaning is to
-# the search (cosine similarity of the embeddings) and how well its words match.
-# A word counts by how rare it is in this restaurant's policies, so "DoorDash"
-# in one section of twenty-five outweighs "order" in fifteen of them.
+# Every section a restaurant can see, its own and the shared documents, scored
+# two ways: how close its meaning is to the search (cosine similarity of the
+# embeddings) and how well its words match. A word counts by how rare it is
+# across those sections, so "DoorDash" in a few of them outweighs "order" in most.
 _SCORED = """
 WITH asked AS (
     SELECT DISTINCT lexeme FROM unnest(to_tsvector('english', %(text)s))
 ),
+visible AS (
+    SELECT * FROM policy_chunks
+    WHERE merchant_id = %(merchant_id)s OR merchant_id IS NULL
+),
 present AS (
-    SELECT id, lexeme FROM policy_chunks, unnest(search)
-    WHERE merchant_id = %(merchant_id)s
+    SELECT id, lexeme FROM visible, unnest(search)
 ),
 rarity AS (
     SELECT lexeme,
-           ln((SELECT count(*) FROM policy_chunks WHERE merchant_id = %(merchant_id)s)::float
-              / count(*)) AS weight
+           ln((SELECT count(*) FROM visible)::float / count(*)) AS weight
     FROM present
     WHERE lexeme IN (SELECT lexeme FROM asked)
     GROUP BY lexeme
@@ -49,9 +51,8 @@ words AS (
 SELECT document, section, body,
        1 - (embedding <=> %(q)s::vector) AS score,
        coalesce(words.words, 0) AS words
-FROM policy_chunks
-LEFT JOIN words ON words.id = policy_chunks.id
-WHERE merchant_id = %(merchant_id)s
+FROM visible
+LEFT JOIN words ON words.id = visible.id
 """
 
 RRF_K = 60

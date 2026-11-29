@@ -116,13 +116,13 @@ CREATE TABLE payments (
 -- scopes a query. The agent never reads this table through SQL.
 CREATE TABLE policy_chunks (
     id          serial       PRIMARY KEY,
-    merchant_id integer      NOT NULL REFERENCES merchants(id),
+    merchant_id integer      REFERENCES merchants(id),  -- null: shared by every restaurant
     document    text         NOT NULL,
     section     text         NOT NULL,
     body        text         NOT NULL,
     embedding   vector(1536) NOT NULL,
     search      tsvector     GENERATED ALWAYS AS (to_tsvector('english', body)) STORED,
-    UNIQUE (merchant_id, document, section)
+    UNIQUE NULLS NOT DISTINCT (merchant_id, document, section)
 );
 
 CREATE INDEX orders_merchant_created   ON orders (merchant_id, created_at);

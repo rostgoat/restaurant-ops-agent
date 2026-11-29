@@ -1,6 +1,7 @@
 """
-Embed every policy section under data/policies and write it to one or more
-databases. Run after a policy changes, with the OpenAI key in the environment:
+Embed every section under data/policies and data/corpus and write them to one
+or more databases. Run after a policy or the corpus changes, with the OpenAI
+key in the environment:
 
     .venv/bin/python -m app.policies.index --dsn $DATABASE_URL --dsn $EVAL_DATABASE_URL
 """
@@ -14,7 +15,7 @@ from pathlib import Path
 import psycopg
 from dotenv import load_dotenv
 
-from .chunks import read_policies
+from .chunks import read_corpus, read_policies
 from .embed import Embedder, OpenAIEmbedder
 from .search import as_vector
 
@@ -26,8 +27,8 @@ DO UPDATE SET body = EXCLUDED.body, embedding = EXCLUDED.embedding
 """
 
 
-def index(root: Path, dsns: list[str], embedder: Embedder) -> int:
-    chunks = read_policies(root)
+def index(root: Path, corpus: Path | None, dsns: list[str], embedder: Embedder) -> int:
+    chunks = read_policies(root) + (read_corpus(corpus) if corpus else [])
     vectors = embedder.embed([c.text for c in chunks])
 
     for dsn in dsns:
@@ -46,12 +47,13 @@ def index(root: Path, dsns: list[str], embedder: Embedder) -> int:
 def main() -> None:
     load_dotenv()
     ap = argparse.ArgumentParser()
-    default_root = Path(__file__).resolve().parents[3] / "data" / "policies"
-    ap.add_argument("--policies", type=Path, default=default_root)
+    data = Path(__file__).resolve().parents[3] / "data"
+    ap.add_argument("--policies", type=Path, default=data / "policies")
+    ap.add_argument("--corpus", type=Path, default=data / "corpus")
     ap.add_argument("--dsn", action="append", required=True)
     args = ap.parse_args()
     embedder = OpenAIEmbedder(os.environ["OPENAI_API_KEY"])
-    n = index(args.policies, args.dsn, embedder)
+    n = index(args.policies, args.corpus if args.corpus.exists() else None, args.dsn, embedder)
     print(f"indexed {n} sections with {embedder.model} into {len(args.dsn)} database(s)")
 
 

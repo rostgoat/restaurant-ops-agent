@@ -13,14 +13,16 @@ import {
 import policies from "@/content/policies.json";
 import { cn } from "@/lib/utils";
 
-type Section = { document: string; number: number; section: string; body: string };
+type Section = { document: string; number: string; section: string; body: string };
 type Policies = Record<string, Record<string, Section>>;
 const all = policies as Policies;
 
 const CITATION = /\[([^[\]]*§\s*\d+[^[\]]*)\]/g;
 
 function section(merchantId: number, label: string): Section | null {
-  return all[String(merchantId)]?.[label.replace(/\s+/g, " ").trim()] ?? null;
+  const key = label.replace(/\s+/g, " ").trim();
+
+  return all[String(merchantId)]?.[key] ?? all.shared?.[key] ?? null;
 }
 
 const prose =
@@ -77,7 +79,7 @@ export function Answer({
         <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle className="font-heading text-xl">
-              {current ? `§${current.number}. ${current.section}` : open}
+              {current ? `§${current.number}, ${current.section}` : open}
             </DialogTitle>
             <DialogDescription>
               From this restaurant&apos;s {current?.document ?? "policy"}, as the agent retrieved

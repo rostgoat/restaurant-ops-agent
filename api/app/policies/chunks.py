@@ -7,7 +7,8 @@ from pathlib import Path
 
 @dataclass(frozen=True)
 class Chunk:
-    merchant_id: int
+    # None for a document both restaurants share: the Food Code, a marketplace's terms.
+    merchant_id: int | None
     document: str
     section: str
     body: str
@@ -21,7 +22,9 @@ class Chunk:
         return f"{self.label}\n{self.body}"
 
 
-SECTION = re.compile(r"^(\d+)\. (.+)$")
+# "2. Comps", "785.1 Introductory statement", "3-501.16 Time/Temperature Control",
+# "64.1200(a) Delivery restrictions (a)", "210.110/2 Definitions (part 2)".
+SECTION = re.compile(r"^(\d[\w.()/-]*?)\.?\s+(.+)$")
 
 
 def label_for(document: str, section: str) -> str:
@@ -34,7 +37,7 @@ def label_for(document: str, section: str) -> str:
     return f"{document} §{m.group(1)}, {m.group(2)}"
 
 
-def parse_document(merchant_id: int, document: str, markdown: str) -> list[Chunk]:
+def parse_document(merchant_id: int | None, document: str, markdown: str) -> list[Chunk]:
     """The H1 names the document; each numbered H2 is one chunk."""
     chunks: list[Chunk] = []
     title = document
@@ -69,5 +72,15 @@ def read_policies(root: Path) -> list[Chunk]:
 
         for path in sorted(merchant_dir.glob("*.md")):
             chunks.extend(parse_document(merchant_id, path.stem, path.read_text()))
+
+    return chunks
+
+
+def read_corpus(root: Path) -> list[Chunk]:
+    """The shared documents, converted to markdown by data/convert.py."""
+    chunks: list[Chunk] = []
+
+    for path in sorted(root.glob("*.md")):
+        chunks.extend(parse_document(None, path.stem, path.read_text()))
 
     return chunks
