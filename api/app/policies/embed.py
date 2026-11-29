@@ -25,7 +25,19 @@ class OpenAIEmbedder:
             timeout=timeout,
         )
 
+    # One request takes at most 300k tokens over all its inputs; a hundred
+    # sections stays well under that.
+    BATCH = 100
+
     def embed(self, texts: list[str]) -> list[list[float]]:
+        vectors: list[list[float]] = []
+
+        for start in range(0, len(texts), self.BATCH):
+            vectors.extend(self._request(texts[start : start + self.BATCH]))
+
+        return vectors
+
+    def _request(self, texts: list[str]) -> list[list[float]]:
         response = self._client.post("/embeddings", json={"model": self.model, "input": texts})
         response.raise_for_status()
         data = sorted(response.json()["data"], key=lambda d: d["index"])
