@@ -110,6 +110,11 @@ def title_case(upper: str) -> str:
     return " ".join(out)
 
 
+SINGLE_SECTION_TITLES = {
+    "64.1200": "47 CFR Part 64, Restrictions on Telemarketing and Telephone Solicitation",
+}
+
+
 def cfr(path: Path, title_number: int) -> None:
     root = ET.parse(path).getroot()
     sections = []
@@ -127,10 +132,11 @@ def cfr(path: Path, title_number: int) -> None:
     heading = part.findtext("HD") if part is not None else ""
     m = re.match(r"PART (\d+)\W+(.+)", heading or "")
 
-    if len(sections) == 1:
-        only = sections[0]
-        title = f"{title_number} CFR §{only.number}, {only.title}"
-        write(path.stem, title, [only])
+    # A single-section granule repeats the section once per pending amendment;
+    # the longest copy is the one in force.
+    if part is None and sections:
+        only = max(sections, key=lambda s: words(s.body))
+        write(path.stem, SINGLE_SECTION_TITLES[only.number], [only])
     elif m:
         write(path.stem, f"{title_number} CFR Part {m.group(1)}, {title_case(m.group(2))}", sections)
 
