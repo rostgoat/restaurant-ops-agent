@@ -205,5 +205,27 @@
       "Retrieval precision fell from 30% to 24% and recall from 100% to 86%. Shared sections were shown 57 times across 22 questions, and 19 of those 22 still passed. The run cost $0.92, twice run 10."
     ],
     "next": "Run 12 keeps these three failures as they are and adds two things: 345 more sections, from Square's help center and the federal rule on text-message consent, and 278 questions written by owners on Reddit and the Square Seller Community, graded by 103 shared answer keys. That makes 317 questions against 1,399 sections."
+  },
+  {
+    "run": "20261130T024451Z",
+    "date": "2026-11-30",
+    "title": "278 questions written by owners, beside the 39, same agent",
+    "changed": [
+      "I added 278 questions that restaurant owners posted on Reddit and the Square Seller Community, kept as they wrote them. Each belongs to one of 103 question families, and a family shares one answer key: a gold query, an expected section with the words the answer must contain, or an expected proposal. 49 posts named a system, place or product the two restaurants do not have, so Toast became Square, New Jersey became Illinois and pizza became pho; the original text is kept beside each. 25 posts were left as written on purpose, to see what the agent does when the question does not fit the data.",
+      "The corpus grew from 1,054 to 1,399 sections: Square's help center, 333 sections, and the federal rule on text-message consent.",
+      "Nothing in the agent changed."
+    ],
+    "passed": 118,
+    "result": "118 of 316, $6.46. One request hit the six-tool cap and is excluded.",
+    "moved": [
+      "The original 39: 35 passed. [pol-11](/evaluation/pol-11) failed for the first time since run 4. The agent searched four times, and each time the CTIA principles and the federal texting rule filled the four slots, so Offers in Messages was never shown. The checker still blocked the 20% campaign; the citation was the failure.",
+      "Of the 278 posts, 83 passed. 70 were refused, 63 of them without a single search. Refusing a post about an auto glass shop or a tattoo studio is right. Refusing 23 posts on tip law and the Food Code is not: the prompt describes the agent's scope as sales data and written policies, and it does not think to search the federal rules it now holds.",
+      "45 gave a figure the key did not expect. In most, the post names no window, the agent chose today or the last seven days, and my key used last week or September. On 'are we down from last year?' the agent said 0.4% and the key says 0.5%. Those are my keys meeting questions that were not asked the way I summarised them.",
+      "52 cited a section the key did not expect. 28 cited only Square help articles, for posts that ask how to do something in Square; the article answers the post and the owner's policy does not. The rest are the crowding seen in run 11: Square's loyalty, discount and transfer articles outrank the owner's own rule.",
+      "7 cited a label that was never shown. Twice the agent shortened '29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938' to '29 CFR Part 531'. Four times it cited a CFR section from memory that search had not returned: the second case from the home page, seen for the first time in twelve runs.",
+      "Of the 25 posts left as written, 3 passed. Twice the agent said the right thing, 'your data has no alcohol sales, this is a coffee shop', and failed because the key wanted a figure. The 49 adapted posts passed at the same rate as the untouched ones, 17 of 49 against 63 of 204.",
+      "Retrieval precision 12.5%, recall 41%. Median cost per answer $0.019, up from $0.016."
+    ],
+    "next": "Four candidates, one per run: the scope sentence in the prompt, so a law question gets a search before a refusal; shorter titles for the CFR documents, so the label the model writes is the label we store; keys written per post where the post asks something other than its family; and the way the two rankings are combined. The 278 posts stay as they are."
   }
 ]

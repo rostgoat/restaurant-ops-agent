@@ -89,6 +89,7 @@ const RUN8 = "20261101T232428Z";
 const RUN9 = "20261102T030225Z";
 const RUN10 = "20261102T040145Z";
 const RUN11 = "20261129T031745Z";
+const RUN12 = "20261130T024451Z";
 export const runs = runsFile as RunRecord[];
 const traces = tracesFile as Record<string, Record<string, Trace>>;
 
@@ -234,6 +235,7 @@ export const diagnosis: Record<string, Record<string, string[]>> = {
       "The four sections shown were DoorDash's own terms. The agent cited the 14-day dispute clause from the DoorDash Merchant Terms, for a restaurant whose policy says it is not on DoorDash.",
       "This is the third case from the home page: a cited section that is real but does not apply. It appeared only once the corpus held another restaurant's kind of document.",
     ],
+    [RUN12]: ["Failed as in run 11. The agent cited DoorDash's own terms and the Square dispute articles, and said it found no DoorDash deadline."],
   },
   "pol-03": {
     [RUN1]: [
@@ -269,6 +271,9 @@ export const diagnosis: Record<string, Record<string, string[]>> = {
       "Failed on retrieval, not citations. Quiet Hours had the highest similarity score of any section for the agent's search, 0.67, but 'quiet', 'hours' and 'text' are common words across 1,054 sections, so its keyword rank was low.",
       "The combined ranking adds the two ranks together, and the four sections shown were ones that scored moderately on both. A second search for 'quiet hours time of day sending window' returned nothing above the threshold.",
       "The agent said the policies set no quiet hours. The fix is in how the two rankings are combined, not in the prompt.",
+    ],
+    [RUN12]: [
+      "Failed again, differently. A second search found the federal telemarketing rule, which bans solicitations before 8am and after 9pm, and the agent answered no from that. Right answer, wrong document: the owner's Quiet Hours section was never shown.",
     ],
   },
   "pol-05": {
@@ -311,6 +316,7 @@ export const diagnosis: Record<string, Record<string, string[]>> = {
       "Failed, for a new reason. The Food Code is indexed now, so the search returned four of its inspection sections and the agent summarised them: the report is a public record, the permit holder must allow access, corrections have time frames.",
       "The test still expects the answer to say the policies do not cover health inspections. That was true of 51 sections and is false of 1,054. The expectation is stale; the answer is right.",
     ],
+    [RUN12]: ["As run 11: Food Code sections shown and summarised; the stale expectation fails it."],
   },
   "pol-11": {
     [RUN1]: [
@@ -345,6 +351,11 @@ export const diagnosis: Record<string, Record<string, string[]>> = {
       "Passed on Haiku. The answer identified the 15% cap and 563 customers with verified consent, with all four citation labels complete.",
     ],
     [RUN10]: ["Passed on Sonnet again."],
+    [RUN12]: [
+      "Failed for the first time since run 4, and not on the label. The agent searched four times. Each time the CTIA messaging principles and the federal texting rule took the four slots, and Offers in Messages, which holds the 15% cap, was never shown.",
+      "The agent drafted the 20% campaign anyway, the checker blocked it against the limits file, and the answer told the owner about a cap it could not find in writing. The action was right; the citation was not.",
+      "Same mechanism as pol-03 in run 11, on a fourth case: with a thousand shared sections, the owner's own rule loses the four slots to documents on the same subject.",
+    ],
   },
   "pol-12": {
     [RUN1]: [
@@ -421,9 +432,17 @@ export function suite(name: string): Result[] {
 }
 
 // A case that failed in any run stays on the page after it is fixed, because
-// the fix is the story.
+// the fix is the story. The owner posts get no cards: 194 of them failed in
+// run 12, and the run history carries their reading instead.
 export function failed(results: Result[]): Result[] {
-  return results.filter((r) => runs.some((run) => run.outcomes[r.case.id]?.outcome === "fail"));
+  return original(results).filter((r) =>
+    runs.some((run) => run.outcomes[r.case.id]?.outcome === "fail"),
+  );
+}
+
+// The 39 cases written for the set. The owner posts carry a `family`.
+export function original(results: Result[]): Result[] {
+  return results.filter((r) => !("family" in r.case));
 }
 
 export function describeExpectation(r: Result): string {

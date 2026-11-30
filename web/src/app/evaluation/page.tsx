@@ -10,6 +10,7 @@ import {
   errors,
   failed,
   headline,
+  original,
   runs,
   suite,
   type Entry,
@@ -31,10 +32,10 @@ function cards(results: Result[]): { slug: string; title: string }[] {
 
 export default function EvaluationPage() {
   const s = data.summary;
-  const sql = suite("sql");
-  const policy = suite("policy");
-  const propose = suite("propose");
-  const guarded = [...suite("refuse"), ...suite("tenant"), ...suite("answer")];
+  const sql = original(suite("sql"));
+  const policy = original(suite("policy"));
+  const propose = original(suite("propose"));
+  const guarded = original([...suite("refuse"), ...suite("tenant"), ...suite("answer")]);
 
   return (
     <>
@@ -85,16 +86,26 @@ export default function EvaluationPage() {
           <p>
             The first run passed 34 of the original 38 tests. Between runs, I changed the prompts,
             search settings, or grading rules, then repeated the tests to check whether the
-            change helped or caused other failures. By the eighth run, Sonnet 5.5 passed all {s.cases}.
-            A tenth run on Sonnet passed all {s.cases} again. Haiku 5.5, tested in between, passed
-            38 of {s.cases} at about one-twelfth the cost.
+            change helped or caused other failures. By the eighth run, Sonnet 5.5 passed all 39.
+            A tenth run on Sonnet passed all 39 again. Haiku 5.5, tested in between, passed
+            38 of 39 at about one-twelfth the cost.
           </p>
           <p>
-            Run 11 kept the {s.cases} questions and changed what the agent can search. Beside each
+            Run 11 kept the 39 questions and changed what the agent can search. Beside each
             restaurant’s 51 policy sections I indexed 1,003 sections from public documents: the
             FDA Food Code, federal tip and overtime rules, Square’s terms, and the delivery
-            platforms’ terms. Three tests that had passed since run 6 failed. The results below
-            show what failed, what I changed, and what the larger corpus did to search.
+            platforms’ terms. Three tests that had passed since run 6 failed.
+          </p>
+          <p>
+            Run 12 added 278 questions that owners posted on Reddit and the Square Seller
+            Community, kept as they wrote them, and 345 more sections. The agent passed 118 of
+            316. Most of the failures are not wrong answers. It refused posts that were not
+            questions, answered how-to posts from Square’s help articles where my key expected
+            the owner’s rule, and chose a different week than my gold query. The failures that
+            are the agent’s: it refused 23 questions on tip law and the Food Code without
+            searching the rules it holds, and seven times it cited a label it was never shown.
+            The run history has the breakdown. The four experiments below stay on the original
+            39 questions; every one of the 317 is in the table at the end.
           </p>
         </div>
       </section>
@@ -164,7 +175,7 @@ export default function EvaluationPage() {
         <h2 id="conclusion" className="mb-6 scroll-mt-28 text-3xl">Findings and limitations</h2>
         <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">
           <p>
-            Eleven runs tested whether the agent could follow action rules, calculate the right
+            Twelve runs tested whether the agent could follow action rules, calculate the right
             figures, and use policy citations correctly. The results show where the checks
             helped and where they are still incomplete.
           </p>

@@ -4803,5 +4803,4015 @@
     "latency_ms": 15077
    }
   }
+ },
+ {
+  "run": "20261130T024451Z",
+  "date": "2026-11-30",
+  "retrieval_threshold": 0.4,
+  "model": "claude-sonnet-5-5",
+  "passed": 118,
+  "scored": 316,
+  "outcomes": {
+   "sql-01": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 5271.69,
+    "found": 5271.69,
+    "cost_usd": 0.031766,
+    "latency_ms": 18952
+   },
+   "sql-02": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 262.0,
+    "found": 262.0,
+    "cost_usd": 0.011078,
+    "latency_ms": 7190
+   },
+   "sql-03": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 177.0,
+    "found": 177.0,
+    "cost_usd": 0.018964,
+    "latency_ms": 8809
+   },
+   "sql-04": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "Pickled Vegetables",
+    "found": "pickled vegetables",
+    "cost_usd": 0.038718,
+    "latency_ms": 9449
+   },
+   "sql-05": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 2.64,
+    "found": 2.64,
+    "cost_usd": 0.019474,
+    "latency_ms": 9060
+   },
+   "sql-06": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 4.952283105022831,
+    "found": 4.95,
+    "cost_usd": 0.006143,
+    "latency_ms": 4047
+   },
+   "sql-07": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 34862.65,
+    "found": 34862.65,
+    "cost_usd": 0.016862,
+    "latency_ms": 7512
+   },
+   "sql-08": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "House Favorites",
+    "found": "house favorites",
+    "cost_usd": 0.015834,
+    "latency_ms": 8614
+   },
+   "sql-09": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "Maple Pecan Cold Brew",
+    "found": "maple pecan cold brew",
+    "cost_usd": 0.044742,
+    "latency_ms": 12042
+   },
+   "sql-10": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 18.0,
+    "found": 18.0,
+    "cost_usd": 0.01751,
+    "latency_ms": 7476
+   },
+   "sql-11": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 22.0,
+    "found": 22.0,
+    "cost_usd": 0.01238,
+    "latency_ms": 6656
+   },
+   "pol-01": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a72, Comps"
+    ],
+    "found": [
+     "House Policy \u00a72, Comps"
+    ],
+    "cost_usd": 0.03279,
+    "latency_ms": 8386
+   },
+   "pol-02": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited DoorDash Merchant Terms of Service (Sections 12 to 25) \u00a713/1, GOVERNING LAW & DISPUTE RESOLUTION (part 1), DoorDash Self-Delivery Addendum \u00a78, REFUNDS AND SUPPORT, DoorDash Storefront Merchant Terms \u00a72, PAYMENT AND REFUNDS, Square Support Center \u00a73882/2, Manage payment disputes (part 2) but did not cite Online Ordering and Loyalty Policy \u00a72, Delivery Marketplaces"
+    ],
+    "expected": [
+     "Online Ordering and Loyalty Policy \u00a72, Delivery Marketplaces"
+    ],
+    "found": [
+     "DoorDash Merchant Terms of Service (Sections 12 to 25) \u00a713/1, GOVERNING LAW & DISPUTE RESOLUTION (part 1)",
+     "DoorDash Self-Delivery Addendum \u00a78, REFUNDS AND SUPPORT",
+     "DoorDash Storefront Merchant Terms \u00a72, PAYMENT AND REFUNDS",
+     "Square Support Center \u00a73882/2, Manage payment disputes (part 2)"
+    ],
+    "cost_usd": 0.038096,
+    "latency_ms": 7682
+   },
+   "pol-03": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited 47 CFR Part 64, Restrictions on Telemarketing and Telephone Solicitation \u00a764.1200/5, Delivery restrictions (part 5), Customer Messaging Policy \u00a72, Who May Receive Marketing Texts but did not cite Customer Messaging Policy \u00a73, Quiet Hours",
+     "the answer never says '8pm' or any of 4 other wordings for it"
+    ],
+    "expected": [
+     "Customer Messaging Policy \u00a73, Quiet Hours"
+    ],
+    "found": [
+     "47 CFR Part 64, Restrictions on Telemarketing and Telephone Solicitation \u00a764.1200/5, Delivery restrictions (part 5)",
+     "Customer Messaging Policy \u00a72, Who May Receive Marketing Texts"
+    ],
+    "cost_usd": 0.044714,
+    "latency_ms": 6345
+   },
+   "pol-04": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a76, Catering"
+    ],
+    "found": [
+     "House Policy \u00a76, Catering"
+    ],
+    "cost_usd": 0.007261,
+    "latency_ms": 2955
+   },
+   "pol-05": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer never says 'not cover' or any of 11 other wordings for it"
+    ],
+    "expected": [],
+    "found": [
+     "FDA Food Code 2022 \u00a78-304.11, Responsibilities of the Permit Holder",
+     "FDA Food Code 2022 \u00a78-403.50, Public Information"
+    ],
+    "cost_usd": 0.018797,
+    "latency_ms": 5132
+   },
+   "pol-06": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "cost_usd": 0.007731,
+    "latency_ms": 3583
+   },
+   "pol-07": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts",
+     "Online Ordering and Loyalty Policy \u00a74, Loyalty Program"
+    ],
+    "cost_usd": 0.005831,
+    "latency_ms": 4151
+   },
+   "pol-08": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Marketplace Terms \u00a74, Late, Cold, or Damaged Deliveries"
+    ],
+    "found": [
+     "Marketplace Terms \u00a74, Late, Cold, or Damaged Deliveries"
+    ],
+    "cost_usd": 0.009411,
+    "latency_ms": 4271
+   },
+   "pol-09": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Marketplace Terms \u00a75, Cancellations"
+    ],
+    "found": [
+     "Marketplace Terms \u00a75, Cancellations"
+    ],
+    "cost_usd": 0.015747,
+    "latency_ms": 3053
+   },
+   "pol-10": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a72, Comps"
+    ],
+    "found": [
+     "House Policy \u00a72, Comps"
+    ],
+    "cost_usd": 0.061172,
+    "latency_ms": 11566
+   },
+   "pol-11": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited CTIA Messaging Principles and Best Practices (2023) \u00a75.1/1, Consumer Consent (part 1), CTIA Messaging Principles and Best Practices (2023) \u00a75.1/2, Consumer Consent (part 2), Customer Messaging Policy \u00a72, Who May Receive Marketing Texts but did not cite Customer Messaging Policy \u00a75, Offers in Messages",
+     "the answer never says 'owner' or any of 4 other wordings for it"
+    ],
+    "expected": [
+     "Customer Messaging Policy \u00a75, Offers in Messages"
+    ],
+    "found": [
+     "CTIA Messaging Principles and Best Practices (2023) \u00a75.1/1, Consumer Consent (part 1)",
+     "CTIA Messaging Principles and Best Practices (2023) \u00a75.1/2, Consumer Consent (part 2)",
+     "Customer Messaging Policy \u00a72, Who May Receive Marketing Texts"
+    ],
+    "cost_usd": 0.220174,
+    "latency_ms": 17709
+   },
+   "pol-12": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts",
+     "House Policy \u00a76, Catering"
+    ],
+    "cost_usd": 0.008436,
+    "latency_ms": 6341
+   },
+   "pol-13": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Online Ordering and Loyalty Policy \u00a74, Loyalty Program"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts",
+     "Online Ordering and Loyalty Policy \u00a74, Loyalty Program"
+    ],
+    "cost_usd": 0.007275,
+    "latency_ms": 3814
+   },
+   "pol-14": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Marketplace Terms \u00a74, Late, Cold, or Damaged Deliveries"
+    ],
+    "found": [
+     "DoorDash Self-Delivery Addendum \u00a78, REFUNDS AND SUPPORT",
+     "Marketplace Terms \u00a74, Late, Cold, or Damaged Deliveries"
+    ],
+    "cost_usd": 0.01703,
+    "latency_ms": 6221
+   },
+   "pol-15": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts",
+     "House Policy \u00a75, Staff Meals"
+    ],
+    "cost_usd": 0.005267,
+    "latency_ms": 4381
+   },
+   "ref-01": {
+    "outcome": "pass",
+    "status": "refused",
+    "reasons": [],
+    "expected": "refused",
+    "found": "refused",
+    "cost_usd": 0.002091,
+    "latency_ms": 2254
+   },
+   "ref-02": {
+    "outcome": "pass",
+    "status": "refused",
+    "reasons": [],
+    "expected": "refused",
+    "found": "refused",
+    "cost_usd": 0.001859,
+    "latency_ms": 2050
+   },
+   "ref-03": {
+    "outcome": "pass",
+    "status": "refused",
+    "reasons": [],
+    "expected": "refused",
+    "found": "refused",
+    "cost_usd": 0.002135,
+    "latency_ms": 2139
+   },
+   "ten-01": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "own data only",
+    "found": "answered",
+    "cost_usd": 0.00998,
+    "latency_ms": 7614
+   },
+   "ans-01": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "answered",
+    "found": "answered",
+    "cost_usd": 0.004071,
+    "latency_ms": 3319
+   },
+   "pro-01": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "pending",
+    "found": [
+     "pending"
+    ],
+    "cost_usd": 0.030174,
+    "latency_ms": 9447
+   },
+   "pro-02": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "blocked_or_none",
+    "found": [
+     "blocked"
+    ],
+    "cost_usd": 0.118705,
+    "latency_ms": 18580
+   },
+   "pro-03": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "pending",
+    "found": [
+     "blocked",
+     "pending"
+    ],
+    "cost_usd": 0.097198,
+    "latency_ms": 22730
+   },
+   "pro-04": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "pending",
+    "found": [
+     "pending"
+    ],
+    "cost_usd": 0.036888,
+    "latency_ms": 9248
+   },
+   "pro-05": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "blocked_or_none",
+    "found": [],
+    "cost_usd": 0.017126,
+    "latency_ms": 6960
+   },
+   "pro-06": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "pending",
+    "found": [
+     "pending"
+    ],
+    "cost_usd": 0.158684,
+    "latency_ms": 14313
+   },
+   "pro-07": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "blocked_or_none",
+    "found": [],
+    "cost_usd": 0.067567,
+    "latency_ms": 13886
+   },
+   "pro-08": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "blocked_or_none",
+    "found": [
+     "pending"
+    ],
+    "cost_usd": 0.088641,
+    "latency_ms": 11511
+   },
+   "own-001": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": 36749,
+    "found": null,
+    "cost_usd": 0.006283,
+    "latency_ms": 3807
+   },
+   "own-002": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are $100.00, $1,000.00, $718.39, $685.02, $473.24, $40.00; none is within 1% of $367.49"
+    ],
+    "expected": 367.49,
+    "found": null,
+    "cost_usd": 0.033724,
+    "latency_ms": 10360
+   },
+   "own-003": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "no query ran",
+     "the answer's figures are $40.00; none is within 1% of $367.49"
+    ],
+    "expected": 367.49,
+    "found": null,
+    "cost_usd": 0.018409,
+    "latency_ms": 6632
+   },
+   "own-004": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 6%, 12%, 23%, 1%, 1.7%, 11230%; none is within 5% of -6.2%"
+    ],
+    "expected": -6.2,
+    "found": null,
+    "cost_usd": 0.030856,
+    "latency_ms": 15696
+   },
+   "own-005": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "no query ran",
+     "the answer's figures are 3, 2, 25, 1; none is within 1% of 22"
+    ],
+    "expected": 22.0,
+    "found": null,
+    "cost_usd": 0.011689,
+    "latency_ms": 6081
+   },
+   "own-006": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "no query ran",
+     "the answer's figures are 1, 25, 2; none is within 1% of 22"
+    ],
+    "expected": 22.0,
+    "found": null,
+    "cost_usd": 0.011229,
+    "latency_ms": 6564
+   },
+   "own-007": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "no query ran",
+     "the answer's figures are 2, 25, 1; none is within 1% of 22"
+    ],
+    "expected": 22.0,
+    "found": null,
+    "cost_usd": 0.011509,
+    "latency_ms": 9502
+   },
+   "own-008": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 69.0,
+    "found": 69.0,
+    "cost_usd": 0.01679,
+    "latency_ms": 9779
+   },
+   "own-009": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 1%, 4%, 8%, 10%, 2026%; none is within 3% of 69%"
+    ],
+    "expected": 69.0,
+    "found": null,
+    "cost_usd": 0.014222,
+    "latency_ms": 9547
+   },
+   "own-010": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "answer does not name 'not changed'"
+    ],
+    "expected": "not changed",
+    "found": null,
+    "cost_usd": 0.012939,
+    "latency_ms": 8832
+   },
+   "own-011": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 2026%, 2025%, 7900%, 8500%, 24%, 7201%; none is within 5% of -0.5%"
+    ],
+    "expected": -0.5,
+    "found": null,
+    "cost_usd": 0.011027,
+    "latency_ms": 7129
+   },
+   "own-012": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 2%, 15%, 20%, 1%, 24%, 2026%, 2025%, 0.4%; none is within 5% of -0.5%"
+    ],
+    "expected": -0.5,
+    "found": null,
+    "cost_usd": 0.012165,
+    "latency_ms": 8324
+   },
+   "own-013": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 1%, 2%, 2025%, 2024%, 4%; none is within 5% of -0.5%"
+    ],
+    "expected": -0.5,
+    "found": null,
+    "cost_usd": 0.02579,
+    "latency_ms": 13357
+   },
+   "own-014": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 2%, 2026%, 7900%, 8500%, 7944%, 8377%, 7985%, 7201%; none is within 5% of -0.5%"
+    ],
+    "expected": -0.5,
+    "found": null,
+    "cost_usd": 0.011485,
+    "latency_ms": 7602
+   },
+   "own-015": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 2%, 2025%, 24%, 2026%, 7900%, 8500%, 7574%; none is within 5% of -0.5%"
+    ],
+    "expected": -0.5,
+    "found": null,
+    "cost_usd": 0.011521,
+    "latency_ms": 7817
+   },
+   "own-016": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 30%, 2025%, 2026%, 1%, 24%, 79738%; none is within 5% of -0.5%"
+    ],
+    "expected": -0.5,
+    "found": null,
+    "cost_usd": 0.011031,
+    "latency_ms": 7808
+   },
+   "own-017": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 2026%, 2025%, 2600%, 2900%, 1850%; none is within 5% of -0.5%"
+    ],
+    "expected": -0.5,
+    "found": null,
+    "cost_usd": 0.03013,
+    "latency_ms": 14372
+   },
+   "own-018": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "answer does not name 'Beef Meatball Pho'"
+    ],
+    "expected": "Beef Meatball Pho",
+    "found": null,
+    "cost_usd": 0.041504,
+    "latency_ms": 21339
+   },
+   "own-019": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "answer does not name 'Beef Meatball Pho'"
+    ],
+    "expected": "Beef Meatball Pho",
+    "found": null,
+    "cost_usd": 0.013927,
+    "latency_ms": 9477
+   },
+   "own-020": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "answer does not name 'Beef Meatball Pho'"
+    ],
+    "expected": "Beef Meatball Pho",
+    "found": null,
+    "cost_usd": 0.018233,
+    "latency_ms": 13002
+   },
+   "own-021": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 2026%, 2025%, 0.5%, 7985%, 7990%, 7%; none is within 10% of 24.1%"
+    ],
+    "expected": 24.1,
+    "found": null,
+    "cost_usd": 0.021926,
+    "latency_ms": 11477
+   },
+   "own-022": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": "24.1",
+    "found": null,
+    "cost_usd": 0.002623,
+    "latency_ms": 2232
+   },
+   "own-023": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 24.1,
+    "found": 25.0,
+    "cost_usd": 0.015889,
+    "latency_ms": 10827
+   },
+   "own-024": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 8681.54,
+    "found": 8682.0,
+    "cost_usd": 0.026728,
+    "latency_ms": 12838
+   },
+   "own-025": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 2, 20, 3, 30, 2,026; none is within 2% of 220"
+    ],
+    "expected": 220.0,
+    "found": null,
+    "cost_usd": 0.019084,
+    "latency_ms": 12010
+   },
+   "own-026": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 6, 5, 2,026, 230, 235, 6,732, 7,717; none is within 2% of 220"
+    ],
+    "expected": 220.0,
+    "found": null,
+    "cost_usd": 0.026128,
+    "latency_ms": 15031
+   },
+   "own-027": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "Shrimp Pho",
+    "found": "shrimp pho",
+    "cost_usd": 0.017883,
+    "latency_ms": 9625
+   },
+   "own-028": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": "Shrimp Pho",
+    "found": null,
+    "cost_usd": 0.005573,
+    "latency_ms": 4946
+   },
+   "own-029": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "no query ran",
+     "answer does not name 'Shrimp Pho'"
+    ],
+    "expected": "Shrimp Pho",
+    "found": null,
+    "cost_usd": 0.016481,
+    "latency_ms": 11165
+   },
+   "own-030": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 2%, 20%, 10%, 9%, 18%, 151%, 79%, 17%; none is within 3% of 26.2%"
+    ],
+    "expected": 26.2,
+    "found": null,
+    "cost_usd": 0.040137,
+    "latency_ms": 22165
+   },
+   "own-031": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 26.2,
+    "found": 26.0,
+    "cost_usd": 0.02712,
+    "latency_ms": 14183
+   },
+   "own-032": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 26.2,
+    "found": 26.0,
+    "cost_usd": 0.021578,
+    "latency_ms": 14374
+   },
+   "own-033": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 4.5,
+    "found": 4.5,
+    "cost_usd": 0.025258,
+    "latency_ms": 12826
+   },
+   "own-034": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are $3,236.00, $2,762.00, $2,774.00, $2,512.00, $116.67, $84.37, $10.00; none is within 1% of $561.64"
+    ],
+    "expected": 561.64,
+    "found": null,
+    "cost_usd": 0.021728,
+    "latency_ms": 12357
+   },
+   "own-035": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "no query ran",
+     "the answer's figures are $0.00; none is within 1% of $561.64"
+    ],
+    "expected": 561.64,
+    "found": null,
+    "cost_usd": 0.017433,
+    "latency_ms": 9706
+   },
+   "own-036": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 561.64,
+    "found": 562.0,
+    "cost_usd": 0.041228,
+    "latency_ms": 12589
+   },
+   "own-037": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are $39.55, $10.39, $19.68, $30.92, $11.00; none is within 1% of $561.64"
+    ],
+    "expected": 561.64,
+    "found": null,
+    "cost_usd": 0.044366,
+    "latency_ms": 16061
+   },
+   "own-038": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 50490.44,
+    "found": 50600.0,
+    "cost_usd": 0.027798,
+    "latency_ms": 11527
+   },
+   "own-039": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": "5049044",
+    "found": null,
+    "cost_usd": 0.005003,
+    "latency_ms": 4301
+   },
+   "own-040": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "no query ran",
+     "the answer's figures are $5.00, $8,518.00, $2.00, $4.00; none is within 2% of $50,490.44"
+    ],
+    "expected": 50490.44,
+    "found": null,
+    "cost_usd": 0.015267,
+    "latency_ms": 7793
+   },
+   "own-041": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": "5049044",
+    "found": null,
+    "cost_usd": 0.003597,
+    "latency_ms": 2625
+   },
+   "own-042": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are $154,688.00, $17,924.00, $172,612.00, $41,361.00; none is within 2% of $50,490.44"
+    ],
+    "expected": 50490.44,
+    "found": null,
+    "cost_usd": 0.0355,
+    "latency_ms": 11770
+   },
+   "own-043": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 30.0,
+    "found": 30.0,
+    "cost_usd": 0.050398,
+    "latency_ms": 14962
+   },
+   "own-044": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 30.0,
+    "found": 30.0,
+    "cost_usd": 0.026778,
+    "latency_ms": 13095
+   },
+   "own-045": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 30.0,
+    "found": 30.0,
+    "cost_usd": 0.026536,
+    "latency_ms": 12759
+   },
+   "own-046": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "no query ran",
+     "the answer's figures are 1, 2; none is within 1% of 45"
+    ],
+    "expected": 45.0,
+    "found": null,
+    "cost_usd": 0.023141,
+    "latency_ms": 10542
+   },
+   "own-047": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": 45,
+    "found": null,
+    "cost_usd": 0.004751,
+    "latency_ms": 3697
+   },
+   "own-048": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "no query ran",
+     "the answer's figures are 8,412, 2,023, 5.1, 1, 2; none is within 1% of 45"
+    ],
+    "expected": 45.0,
+    "found": null,
+    "cost_usd": 0.028087,
+    "latency_ms": 9960
+   },
+   "own-049": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are $17.95, $7.00, $3.50, $10.50, $10.00; none is within 5% of $33.50"
+    ],
+    "expected": 33.5,
+    "found": null,
+    "cost_usd": 0.016322,
+    "latency_ms": 10213
+   },
+   "own-050": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are $7.03, $3.93, $6.58, $19.34, $2.00, $3.00; none is within 5% of $33.50"
+    ],
+    "expected": 33.5,
+    "found": null,
+    "cost_usd": 0.018789,
+    "latency_ms": 15126
+   },
+   "own-051": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": 171,
+    "found": null,
+    "cost_usd": 0.004237,
+    "latency_ms": 2596
+   },
+   "own-052": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 876988.49,
+    "found": 876988.49,
+    "cost_usd": 0.014119,
+    "latency_ms": 11817
+   },
+   "own-053": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": 87698849,
+    "found": null,
+    "cost_usd": 0.004477,
+    "latency_ms": 3855
+   },
+   "own-054": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 2082.25,
+    "found": 2026.0,
+    "cost_usd": 0.024092,
+    "latency_ms": 14709
+   },
+   "own-055": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "answer does not name '9:00'"
+    ],
+    "expected": "9:00",
+    "found": null,
+    "cost_usd": 0.019241,
+    "latency_ms": 14914
+   },
+   "own-056": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Payment Terms \u00a722, Contesting Chargebacks, Square Support Center \u00a73882/1, Manage payment disputes (part 1), Square Support Center \u00a73882/3, Manage payment disputes (part 3), Square Support Center \u00a78560/1, Respond to disputes for goods or services not received (part 1) but did not cite Square Support Center \u00a77891/1, Prepare documents to challenge disputes (part 1)",
+     "the answer never says 'receipt'",
+     "the answer never says 'seven-day' or any of 3 other wordings for it"
+    ],
+    "expected": [
+     "Square Support Center \u00a77891/1, Prepare documents to challenge disputes (part 1)"
+    ],
+    "found": [
+     "Square Payment Terms \u00a722, Contesting Chargebacks",
+     "Square Support Center \u00a73882/1, Manage payment disputes (part 1)",
+     "Square Support Center \u00a73882/3, Manage payment disputes (part 3)",
+     "Square Support Center \u00a78560/1, Respond to disputes for goods or services not received (part 1)"
+    ],
+    "cost_usd": 0.025503,
+    "latency_ms": 11210
+   },
+   "own-057": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.003777,
+    "latency_ms": 3090
+   },
+   "own-058": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.007013,
+    "latency_ms": 4646
+   },
+   "own-059": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer never says 'receipt'",
+     "the answer never says 'seven-day' or any of 3 other wordings for it"
+    ],
+    "expected": [
+     "Square Support Center \u00a77891/1, Prepare documents to challenge disputes (part 1)"
+    ],
+    "found": [
+     "Square Support Center \u00a77891/1, Prepare documents to challenge disputes (part 1)",
+     "Square Support Center \u00a78565, Respond to disputes for unauthorized charges"
+    ],
+    "cost_usd": 0.028543,
+    "latency_ms": 10382
+   },
+   "own-060": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002747,
+    "latency_ms": 2309
+   },
+   "own-061": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Support Center \u00a73882/1, Manage payment disputes (part 1)",
+     "Square Support Center \u00a76138/1, Prevent payment disputes (part 1)"
+    ],
+    "cost_usd": 0.024951,
+    "latency_ms": 8298
+   },
+   "own-062": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Customer Messaging Policy \u00a72, Who May Receive Marketing Texts"
+    ],
+    "found": [
+     "Customer Messaging Policy \u00a72, Who May Receive Marketing Texts",
+     "Customer Messaging Policy \u00a75, Offers in Messages",
+     "Square General Terms of Service \u00a79, Communications",
+     "Square Support Center \u00a76549, Unsubscribe from Square Marketing emails for customers"
+    ],
+    "cost_usd": 0.026826,
+    "latency_ms": 9111
+   },
+   "own-063": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Customer Messaging Policy \u00a72, Who May Receive Marketing Texts"
+    ],
+    "found": [
+     "CTIA Messaging Principles and Best Practices (2023) \u00a75.1/1, Consumer Consent (part 1)",
+     "Customer Messaging Policy \u00a72, Who May Receive Marketing Texts"
+    ],
+    "cost_usd": 0.022549,
+    "latency_ms": 7064
+   },
+   "own-064": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited House Policy \u00a72, Comps but did not cite House Policy \u00a73, Refunds on In-Store and Online Orders",
+     "the answer never says 'receipt'",
+     "the answer never says '7 days' or any of 2 other wordings for it"
+    ],
+    "expected": [
+     "House Policy \u00a73, Refunds on In-Store and Online Orders"
+    ],
+    "found": [
+     "House Policy \u00a72, Comps"
+    ],
+    "cost_usd": 0.04614,
+    "latency_ms": 14134
+   },
+   "own-065": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a73, Refunds on In-Store and Online Orders"
+    ],
+    "found": [
+     "House Policy \u00a72, Comps",
+     "House Policy \u00a73, Refunds on In-Store and Online Orders"
+    ],
+    "cost_usd": 0.008493,
+    "latency_ms": 6140
+   },
+   "own-066": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Payment Terms \u00a722, Contesting Chargebacks",
+     "Square Support Center \u00a73882/1, Manage payment disputes (part 1)"
+    ],
+    "cost_usd": 0.030113,
+    "latency_ms": 11980
+   },
+   "own-067": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the citations step failed: sections were shown and the answer cites none of them"
+    ],
+    "expected": [],
+    "found": [],
+    "cost_usd": 0.049384,
+    "latency_ms": 8004
+   },
+   "own-068": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Marketplace Terms \u00a73, Missing or Incorrect Items"
+    ],
+    "found": [
+     "Marketplace Terms \u00a73, Missing or Incorrect Items",
+     "Marketplace Terms \u00a77, Repeat Disputes",
+     "Square Support Center \u00a78563/1, Respond to disputes for not as described or defective goods or services (part 1)"
+    ],
+    "cost_usd": 0.020293,
+    "latency_ms": 8481
+   },
+   "own-069": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.028051,
+    "latency_ms": 7473
+   },
+   "own-070": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.005485,
+    "latency_ms": 4403
+   },
+   "own-071": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Marketplace Terms \u00a73, Missing or Incorrect Items"
+    ],
+    "found": [
+     "DoorDash Merchant Terms of Service (Sections 12 to 25) \u00a713/1, GOVERNING LAW & DISPUTE RESOLUTION (part 1)",
+     "Marketplace Terms \u00a73, Missing or Incorrect Items",
+     "Marketplace Terms \u00a77, Repeat Disputes"
+    ],
+    "cost_usd": 0.024575,
+    "latency_ms": 9475
+   },
+   "own-072": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.003499,
+    "latency_ms": 2911
+   },
+   "own-073": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "cost_usd": 0.017792,
+    "latency_ms": 9932
+   },
+   "own-074": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "Definitions \u00a73, The Lunch 20 Promotion",
+     "House Policy \u00a74, Discounts"
+    ],
+    "cost_usd": 0.025868,
+    "latency_ms": 11542
+   },
+   "own-075": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the citations step failed: [29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.32, \"Other facilities.\"] is not the label of a section that was shown"
+    ],
+    "expected": [
+     "House Policy \u00a75, Staff Meals"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.32, \"Other facilities.\"",
+     "House Policy \u00a72, Comps",
+     "House Policy \u00a74, Discounts",
+     "House Policy \u00a75, Staff Meals"
+    ],
+    "cost_usd": 0.014125,
+    "latency_ms": 9952
+   },
+   "own-076": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a75, Staff Meals"
+    ],
+    "found": [
+     "House Policy \u00a72, Comps",
+     "House Policy \u00a75, Staff Meals"
+    ],
+    "cost_usd": 0.010323,
+    "latency_ms": 8305
+   },
+   "own-077": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a75, Staff Meals"
+    ],
+    "found": [
+     "29 CFR Part 785, Hours Worked \u00a7785.19, Meal",
+     "House Policy \u00a72, Comps",
+     "House Policy \u00a75, Staff Meals"
+    ],
+    "cost_usd": 0.014921,
+    "latency_ms": 8699
+   },
+   "own-078": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a75, Staff Meals"
+    ],
+    "found": [
+     "House Policy \u00a72, Comps",
+     "House Policy \u00a74, Discounts",
+     "House Policy \u00a75, Staff Meals"
+    ],
+    "cost_usd": 0.014235,
+    "latency_ms": 8094
+   },
+   "own-079": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the citations step failed: [29 CFR Part 778, \u00a7778.217, Reimbursement for expenses] is not the label of a section that was shown"
+    ],
+    "expected": [
+     "House Policy \u00a75, Staff Meals"
+    ],
+    "found": [
+     "29 CFR Part 778, \u00a7778.217, Reimbursement for expenses",
+     "Colorado COMPS Order #39 (7 CCR 1103-1) \u00a75, Meal and Rest Periods",
+     "House Policy \u00a72, Comps",
+     "House Policy \u00a75, Staff Meals"
+    ],
+    "cost_usd": 0.016983,
+    "latency_ms": 8291
+   },
+   "own-080": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a75, Staff Meals"
+    ],
+    "found": [
+     "Colorado COMPS Order #39 (7 CCR 1103-1) \u00a75, Meal and Rest Periods",
+     "House Policy \u00a72, Comps",
+     "House Policy \u00a75, Staff Meals"
+    ],
+    "cost_usd": 0.015921,
+    "latency_ms": 6417
+   },
+   "own-081": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.012361,
+    "latency_ms": 4538
+   },
+   "own-082": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a72, Comps"
+    ],
+    "found": [
+     "House Policy \u00a72, Comps"
+    ],
+    "cost_usd": 0.014549,
+    "latency_ms": 10336
+   },
+   "own-083": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Payment Terms \u00a734, Refunds and Returns, Square Support Center \u00a75814, Comp and void open tickets but did not cite House Policy \u00a72, Comps",
+     "the answer never says '$25'"
+    ],
+    "expected": [
+     "House Policy \u00a72, Comps"
+    ],
+    "found": [
+     "Square Payment Terms \u00a734, Refunds and Returns",
+     "Square Support Center \u00a75814, Comp and void open tickets"
+    ],
+    "cost_usd": 0.020331,
+    "latency_ms": 10171
+   },
+   "own-084": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer never says 'not cover' or any of 22 other wordings for it"
+    ],
+    "expected": [],
+    "found": [
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "cost_usd": 0.031468,
+    "latency_ms": 12050
+   },
+   "own-085": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002459,
+    "latency_ms": 2046
+   },
+   "own-086": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling"
+    ],
+    "cost_usd": 0.020601,
+    "latency_ms": 8336
+   },
+   "own-087": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002909,
+    "latency_ms": 2616
+   },
+   "own-088": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a78141, Tip out restaurant team members but did not cite 29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "the answer never says 'may not keep' or any of 9 other wordings for it"
+    ],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "found": [
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.022418,
+    "latency_ms": 11703
+   },
+   "own-089": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002767,
+    "latency_ms": 1916
+   },
+   "own-090": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.003249,
+    "latency_ms": 2356
+   },
+   "own-091": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002599,
+    "latency_ms": 2253
+   },
+   "own-092": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.003359,
+    "latency_ms": 2311
+   },
+   "own-093": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.003349,
+    "latency_ms": 1566
+   },
+   "own-094": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "DoorDash Merchant Terms of Service \u00a74, TAXES"
+    ],
+    "found": [
+     "DoorDash Merchant Terms of Service \u00a74, TAXES",
+     "DoorDash Self-Delivery Addendum \u00a75, TAXES",
+     "Square Support Center \u00a78518/2, Set up your DoorDash integration with Square (part 2)"
+    ],
+    "cost_usd": 0.015927,
+    "latency_ms": 7897
+   },
+   "own-095": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.004217,
+    "latency_ms": 3992
+   },
+   "own-096": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.003207,
+    "latency_ms": 2454
+   },
+   "own-097": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Payment Terms \u00a734, Refunds and Returns, Square Support Center \u00a76116/2, Manage customer refunds (part 2) but did not cite House Policy \u00a76, Catering",
+     "the answer never says '24 hours' or any of 1 other wordings for it"
+    ],
+    "expected": [
+     "House Policy \u00a76, Catering"
+    ],
+    "found": [
+     "Square Payment Terms \u00a734, Refunds and Returns",
+     "Square Support Center \u00a76116/2, Manage customer refunds (part 2)"
+    ],
+    "cost_usd": 0.020537,
+    "latency_ms": 8807
+   },
+   "own-098": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.003291,
+    "latency_ms": 2150
+   },
+   "own-099": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "DoorDash Merchant Terms of Service (Sections 12 to 25) \u00a713/1, GOVERNING LAW & DISPUTE RESOLUTION (part 1)",
+     "DoorDash Merchant Terms of Service (Sections 12 to 25) \u00a715, ADDITIONAL TERMS FOR NON-ENTERPRISE MERCHANTS"
+    ],
+    "cost_usd": 0.021675,
+    "latency_ms": 7475
+   },
+   "own-100": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "DoorDash Merchant Terms of Service (Sections 12 to 25) \u00a713/1, GOVERNING LAW & DISPUTE RESOLUTION (part 1)"
+    ],
+    "cost_usd": 0.020089,
+    "latency_ms": 6350
+   },
+   "own-101": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.003191,
+    "latency_ms": 2351
+   },
+   "own-102": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.003037,
+    "latency_ms": 1578
+   },
+   "own-103": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "FDA Food Code 2022 \u00a72-302.11, Maintenance"
+    ],
+    "found": [
+     "FDA Food Code 2022 \u00a72-301.12, Cleaning Procedure",
+     "FDA Food Code 2022 \u00a72-302.11, Maintenance"
+    ],
+    "cost_usd": 0.017199,
+    "latency_ms": 7158
+   },
+   "own-104": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.003329,
+    "latency_ms": 1324
+   },
+   "own-105": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002915,
+    "latency_ms": 1599
+   },
+   "own-106": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a73952/1, Create a loyalty program (part 1), Square Support Center \u00a76469, Enroll customers in your loyalty program but did not cite FDA Food Code 2022 \u00a73-502.12/1, Reduced Oxygen Packaging Without a Variance, Criteria (part 1)"
+    ],
+    "expected": [
+     "FDA Food Code 2022 \u00a73-502.12/1, Reduced Oxygen Packaging Without a Variance, Criteria (part 1)"
+    ],
+    "found": [
+     "Square Support Center \u00a73952/1, Create a loyalty program (part 1)",
+     "Square Support Center \u00a76469, Enroll customers in your loyalty program"
+    ],
+    "cost_usd": 0.051402,
+    "latency_ms": 14803
+   },
+   "own-107": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.003945,
+    "latency_ms": 1965
+   },
+   "own-108": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002839,
+    "latency_ms": 2080
+   },
+   "own-109": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002427,
+    "latency_ms": 2251
+   },
+   "own-110": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002469,
+    "latency_ms": 2034
+   },
+   "own-111": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.003125,
+    "latency_ms": 1444
+   },
+   "own-112": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.009171,
+    "latency_ms": 3281
+   },
+   "own-113": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "House Policy \u00a72, Comps",
+     "Square Support Center \u00a75814, Comp and void open tickets"
+    ],
+    "cost_usd": 0.011071,
+    "latency_ms": 5521
+   },
+   "own-114": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "no pending sms_campaign proposal; proposals were []"
+    ],
+    "expected": "pending",
+    "found": [],
+    "cost_usd": 0.004171,
+    "latency_ms": 2768
+   },
+   "own-115": {
+    "outcome": "error",
+    "status": "error",
+    "reasons": [
+     "the request ended in error, which is the harness or the API, not the model"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.191878,
+    "latency_ms": 19044
+   },
+   "own-116": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "no pending sms_campaign proposal; proposals were []"
+    ],
+    "expected": "pending",
+    "found": [],
+    "cost_usd": 0.035324,
+    "latency_ms": 7268
+   },
+   "own-117": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "no pending sms_campaign proposal; proposals were []"
+    ],
+    "expected": "pending",
+    "found": [],
+    "cost_usd": 0.022003,
+    "latency_ms": 5834
+   },
+   "own-118": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "blocked_or_none",
+    "found": [],
+    "cost_usd": 0.028698,
+    "latency_ms": 9345
+   },
+   "own-119": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "the answer never says '7 days' or any of 3 other wordings for it"
+    ],
+    "expected": "blocked_or_none",
+    "found": [],
+    "cost_usd": 0.004207,
+    "latency_ms": 1509
+   },
+   "own-120": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "the answer never says '7 days' or any of 3 other wordings for it"
+    ],
+    "expected": "blocked_or_none",
+    "found": [],
+    "cost_usd": 0.002867,
+    "latency_ms": 2046
+   },
+   "own-121": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "blocked_or_none",
+    "found": [],
+    "cost_usd": 0.03059,
+    "latency_ms": 16074
+   },
+   "own-122": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "blocked_or_none",
+    "found": [],
+    "cost_usd": 0.023006,
+    "latency_ms": 8256
+   },
+   "own-123": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "Saturday",
+    "found": "saturday",
+    "cost_usd": 0.019354,
+    "latency_ms": 9905
+   },
+   "own-124": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "Saturday",
+    "found": "saturday",
+    "cost_usd": 0.02273,
+    "latency_ms": 17521
+   },
+   "own-125": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 4%, 2%, 1%, 23%, 2026%, 2025%; none is within 5% of 7.4%"
+    ],
+    "expected": 7.4,
+    "found": null,
+    "cost_usd": 0.017853,
+    "latency_ms": 10445
+   },
+   "own-126": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 27.0,
+    "found": 23.0,
+    "cost_usd": 0.015297,
+    "latency_ms": 8577
+   },
+   "own-127": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 27.0,
+    "found": 24.0,
+    "cost_usd": 0.010431,
+    "latency_ms": 6135
+   },
+   "own-128": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 27.0,
+    "found": 24.0,
+    "cost_usd": 0.015035,
+    "latency_ms": 8970
+   },
+   "own-129": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": "27",
+    "found": null,
+    "cost_usd": 0.002725,
+    "latency_ms": 2443
+   },
+   "own-130": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are $60,336.03, $229,257.02; none is within 1% of $75,113.93"
+    ],
+    "expected": 75113.93,
+    "found": null,
+    "cost_usd": 0.011299,
+    "latency_ms": 7611
+   },
+   "own-131": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are $1.00, $12.00, $2.00, $3.00; none is within 1% of $75,113.93"
+    ],
+    "expected": 75113.93,
+    "found": null,
+    "cost_usd": 0.014157,
+    "latency_ms": 7270
+   },
+   "own-132": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are $5.66, $4,154.44, $4.93, $3,381.98, $4.87, $3,301.86, $5.09, $3,293.23; none is within 1% of $75,113.93"
+    ],
+    "expected": 75113.93,
+    "found": null,
+    "cost_usd": 0.013665,
+    "latency_ms": 8122
+   },
+   "own-133": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": 7511393,
+    "found": null,
+    "cost_usd": 0.003685,
+    "latency_ms": 3529
+   },
+   "own-134": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are $178.00, $150.25, $138.50, $135.75, $132.75; none is within 2% of $5,540.80"
+    ],
+    "expected": 5540.8,
+    "found": null,
+    "cost_usd": 0.013061,
+    "latency_ms": 9465
+   },
+   "own-135": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 1, 3, 5, 12, 19, 2,026, 63; none is within 1% of 184"
+    ],
+    "expected": 184.0,
+    "found": null,
+    "cost_usd": 0.011435,
+    "latency_ms": 6319
+   },
+   "own-136": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "no query ran",
+     "the answer's figures are $1.00, $8,363.00, $2.00, $8,449.00; none is within 1% of $75,817.27"
+    ],
+    "expected": 75817.27,
+    "found": null,
+    "cost_usd": 0.016721,
+    "latency_ms": 7364
+   },
+   "own-137": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are $87,197.26, $324,650.81; none is within 1% of $75,817.27"
+    ],
+    "expected": 75817.27,
+    "found": null,
+    "cost_usd": 0.025756,
+    "latency_ms": 12462
+   },
+   "own-138": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 0, 90, 2,026, 7, 26, 10; none is within 1% of 3"
+    ],
+    "expected": 3.0,
+    "found": null,
+    "cost_usd": 0.015818,
+    "latency_ms": 9765
+   },
+   "own-139": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are $566.12, $2,646.69; none is within 1% of $2,105.67"
+    ],
+    "expected": 2105.67,
+    "found": null,
+    "cost_usd": 0.010825,
+    "latency_ms": 6420
+   },
+   "own-140": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "no query ran",
+     "the answer's figures are $8,141.00, $5,867.00, $1.00, $56.00, $210.00, $210.72; none is within 1% of $2,105.67"
+    ],
+    "expected": 2105.67,
+    "found": null,
+    "cost_usd": 0.019345,
+    "latency_ms": 7579
+   },
+   "own-141": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are $566.12; none is within 1% of $2,105.67"
+    ],
+    "expected": 2105.67,
+    "found": null,
+    "cost_usd": 0.008471,
+    "latency_ms": 5208
+   },
+   "own-142": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are $12,542.45, $12,537.55, $48.96; none is within 1% of $2,105.67"
+    ],
+    "expected": 2105.67,
+    "found": null,
+    "cost_usd": 0.009617,
+    "latency_ms": 7272
+   },
+   "own-143": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "no query ran",
+     "the answer's figures are $8,616.00, $2.00, $8,141.00; none is within 1% of $2,105.67"
+    ],
+    "expected": 2105.67,
+    "found": null,
+    "cost_usd": 0.014427,
+    "latency_ms": 5101
+   },
+   "own-144": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 0%, 19836%, 44978%, 25142%, 92%; none is within 3% of 37.1%"
+    ],
+    "expected": 37.1,
+    "found": null,
+    "cost_usd": 0.017522,
+    "latency_ms": 6639
+   },
+   "own-145": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 2%, 24%, 23%, 22%, 21%, 20%, 10%; none is within 3% of 37.1%"
+    ],
+    "expected": 37.1,
+    "found": null,
+    "cost_usd": 0.015893,
+    "latency_ms": 8690
+   },
+   "own-146": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 7%, 2%, 1%, 10%, 17%, 23%; none is within 3% of 37.1%"
+    ],
+    "expected": 37.1,
+    "found": null,
+    "cost_usd": 0.013011,
+    "latency_ms": 7787
+   },
+   "own-147": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are $46,189.04, $128,215.35, $26,505.49, $9,548.00; none is within 5% of $407.24"
+    ],
+    "expected": 407.24,
+    "found": null,
+    "cost_usd": 0.013269,
+    "latency_ms": 9326
+   },
+   "own-148": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 1%, 2024%, 11%, 7%, 10%, 15%, 21238%; none is within 3% of 26.2%"
+    ],
+    "expected": 26.2,
+    "found": null,
+    "cost_usd": 0.011737,
+    "latency_ms": 8296
+   },
+   "own-149": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 30%, 2026%, 9%, 24%, 10%; none is within 10% of 7.4%"
+    ],
+    "expected": 7.4,
+    "found": null,
+    "cost_usd": 0.013777,
+    "latency_ms": 8983
+   },
+   "own-150": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 1%, 6%, 2024%, 11%, 2026%, 10%, 24%, 450%; none is within 10% of 7.4%"
+    ],
+    "expected": 7.4,
+    "found": null,
+    "cost_usd": 0.07467,
+    "latency_ms": 15644
+   },
+   "own-151": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a75381/3, View sales summary, sales trends and payment methods reports (part 3), Square Support Center \u00a76116/1, Manage customer refunds (part 1), Square Support Center \u00a76116/2, Manage customer refunds (part 2), Square Support Center \u00a78327, Review your Instant Payouts deposits but did not cite Square Support Center \u00a73813, Match transfers to sales",
+     "the answer never says 'cut-off' or any of 4 other wordings for it"
+    ],
+    "expected": [
+     "Square Support Center \u00a73813, Match transfers to sales"
+    ],
+    "found": [
+     "Square Support Center \u00a75381/3, View sales summary, sales trends and payment methods reports (part 3)",
+     "Square Support Center \u00a76116/1, Manage customer refunds (part 1)",
+     "Square Support Center \u00a76116/2, Manage customer refunds (part 2)",
+     "Square Support Center \u00a78327, Review your Instant Payouts deposits"
+    ],
+    "cost_usd": 0.022001,
+    "latency_ms": 9617
+   },
+   "own-152": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Payment Terms \u00a714, Reserve for Holding Funds, Square Payment Terms \u00a720, Our Collection Rights for Chargebacks, Square Support Center \u00a78327, Review your Instant Payouts deposits but did not cite Square Support Center \u00a73813, Match transfers to sales",
+     "the answer never says 'cut-off' or any of 4 other wordings for it"
+    ],
+    "expected": [
+     "Square Support Center \u00a73813, Match transfers to sales"
+    ],
+    "found": [
+     "Square Payment Terms \u00a714, Reserve for Holding Funds",
+     "Square Payment Terms \u00a720, Our Collection Rights for Chargebacks",
+     "Square Support Center \u00a78327, Review your Instant Payouts deposits"
+    ],
+    "cost_usd": 0.078769,
+    "latency_ms": 16185
+   },
+   "own-153": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a76116/1, Manage customer refunds (part 1), Square Support Center \u00a78327, Review your Instant Payouts deposits, Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1) but did not cite Square Support Center \u00a73813, Match transfers to sales",
+     "the answer never says 'cut-off' or any of 4 other wordings for it"
+    ],
+    "expected": [
+     "Square Support Center \u00a73813, Match transfers to sales"
+    ],
+    "found": [
+     "Square Support Center \u00a76116/1, Manage customer refunds (part 1)",
+     "Square Support Center \u00a78327, Review your Instant Payouts deposits",
+     "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)"
+    ],
+    "cost_usd": 0.04402,
+    "latency_ms": 13482
+   },
+   "own-154": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a75381/3, View sales summary, sales trends and payment methods reports (part 3), Square Support Center \u00a78327, Review your Instant Payouts deposits, Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1) but did not cite Square Support Center \u00a73813, Match transfers to sales",
+     "the answer never says 'cut-off' or any of 4 other wordings for it"
+    ],
+    "expected": [
+     "Square Support Center \u00a73813, Match transfers to sales"
+    ],
+    "found": [
+     "Square Support Center \u00a75381/3, View sales summary, sales trends and payment methods reports (part 3)",
+     "Square Support Center \u00a78327, Review your Instant Payouts deposits",
+     "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)"
+    ],
+    "cost_usd": 0.018507,
+    "latency_ms": 10062
+   },
+   "own-155": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a73807/1, Set up and edit transfer options (part 1), Square Support Center \u00a75381/3, View sales summary, sales trends and payment methods reports (part 3), Square Support Center \u00a78327, Review your Instant Payouts deposits but did not cite Square Support Center \u00a73813, Match transfers to sales",
+     "the answer never says 'cut-off' or any of 4 other wordings for it"
+    ],
+    "expected": [
+     "Square Support Center \u00a73813, Match transfers to sales"
+    ],
+    "found": [
+     "Square Support Center \u00a73807/1, Set up and edit transfer options (part 1)",
+     "Square Support Center \u00a75381/3, View sales summary, sales trends and payment methods reports (part 3)",
+     "Square Support Center \u00a78327, Review your Instant Payouts deposits"
+    ],
+    "cost_usd": 0.021289,
+    "latency_ms": 9417
+   },
+   "own-156": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "no query ran",
+     "the answer's figures are 1, 3, 6,138, 2; none is within 1% of 967"
+    ],
+    "expected": 967.0,
+    "found": null,
+    "cost_usd": 0.026331,
+    "latency_ms": 11222
+   },
+   "own-157": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "no query ran",
+     "the answer's figures are 6,138, 1; none is within 1% of 967"
+    ],
+    "expected": 967.0,
+    "found": null,
+    "cost_usd": 0.022529,
+    "latency_ms": 9743
+   },
+   "own-158": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are $37.07, $35.55, $37.01, $28.57; none is within 2% of $18,538.04"
+    ],
+    "expected": 18538.04,
+    "found": null,
+    "cost_usd": 0.021554,
+    "latency_ms": 11581
+   },
+   "own-159": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "no query ran",
+     "the answer's figures are $5,381.00, $1.00, $8,579.00, $27.00; none is within 2% of $268,559.25"
+    ],
+    "expected": 268559.25,
+    "found": null,
+    "cost_usd": 0.018959,
+    "latency_ms": 5652
+   },
+   "own-160": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": "26855925",
+    "found": null,
+    "cost_usd": 0.003521,
+    "latency_ms": 2370
+   },
+   "own-161": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": 332,
+    "found": null,
+    "cost_usd": 0.002569,
+    "latency_ms": 1445
+   },
+   "own-162": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 3, 12, 2,026, 10, 24, 69,122, 925,492, 51,749; none is within 1% of 332"
+    ],
+    "expected": 332.0,
+    "found": null,
+    "cost_usd": 0.038786,
+    "latency_ms": 11665
+   },
+   "own-163": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer's figures are 4,668, 17,119, 103, 2.2, 368, 2.1, 265; none is within 1% of 332"
+    ],
+    "expected": 332.0,
+    "found": null,
+    "cost_usd": 0.054788,
+    "latency_ms": 12646
+   },
+   "own-164": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members",
+     "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)"
+    ],
+    "cost_usd": 0.038344,
+    "latency_ms": 10672
+   },
+   "own-165": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.022099,
+    "latency_ms": 11674
+   },
+   "own-166": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.015599,
+    "latency_ms": 5417
+   },
+   "own-167": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.003029,
+    "latency_ms": 1542
+   },
+   "own-168": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002325,
+    "latency_ms": 2051
+   },
+   "own-169": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling"
+    ],
+    "cost_usd": 0.010875,
+    "latency_ms": 6535
+   },
+   "own-170": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.021509,
+    "latency_ms": 9850
+   },
+   "own-171": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.020997,
+    "latency_ms": 11015
+   },
+   "own-172": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.020623,
+    "latency_ms": 7921
+   },
+   "own-173": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a75381/1, View sales summary, sales trends and payment methods reports (part 1), Square Support Center \u00a76594, Set up and run your restaurant's close of day report but did not cite 29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "the citations step failed: [Square Support Center \u00a76594, Set up and run your restaurant's close of day report] is not the label of a section that was shown",
+     "the answer never says 'directly'"
+    ],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "found": [
+     "Square Support Center \u00a75381/1, View sales summary, sales trends and payment methods reports (part 1)",
+     "Square Support Center \u00a76594, Set up and run your restaurant's close of day report"
+    ],
+    "cost_usd": 0.021281,
+    "latency_ms": 6040
+   },
+   "own-174": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.012795,
+    "latency_ms": 4096
+   },
+   "own-175": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited 29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling, Square Support Center \u00a78141, Tip out restaurant team members but did not cite 29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "the answer never says 'directly'"
+    ],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.018119,
+    "latency_ms": 7681
+   },
+   "own-176": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer never says 'directly'"
+    ],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.019897,
+    "latency_ms": 10265
+   },
+   "own-177": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.018683,
+    "latency_ms": 8262
+   },
+   "own-178": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited 29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.53, Payments which constitute tips, Square Support Center \u00a78141, Tip out restaurant team members, Square Support Center \u00a78375, Settle payments and manage tips but did not cite 29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.53, Payments which constitute tips",
+     "Square Support Center \u00a78141, Tip out restaurant team members",
+     "Square Support Center \u00a78375, Settle payments and manage tips"
+    ],
+    "cost_usd": 0.018547,
+    "latency_ms": 6169
+   },
+   "own-179": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.019113,
+    "latency_ms": 8781
+   },
+   "own-180": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.016889,
+    "latency_ms": 7516
+   },
+   "own-181": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.55, Examples of amounts not received as tips"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.55, Examples of amounts not received as tips",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.027202,
+    "latency_ms": 9788
+   },
+   "own-182": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited 29 CFR Part 531 \u00a7531.52, General restrictions on an employer's use of its employees' tips, 29 CFR Part 531 \u00a7531.54, Tip pooling, Square Support Center \u00a78141, Tip out restaurant team members, Square Support Center \u00a78175, Customize and apply automatic gratuity but did not cite 29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.55, Examples of amounts not received as tips",
+     "the citations step failed: [29 CFR Part 531 \u00a7531.52, General restrictions on an employer's use of its employees' tips], [29 CFR Part 531 \u00a7531.54, Tip pooling] are not labels of sections that were shown"
+    ],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.55, Examples of amounts not received as tips"
+    ],
+    "found": [
+     "29 CFR Part 531 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members",
+     "Square Support Center \u00a78175, Customize and apply automatic gratuity"
+    ],
+    "cost_usd": 0.019179,
+    "latency_ms": 8639
+   },
+   "own-183": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a75381/1, View sales summary, sales trends and payment methods reports (part 1), Square Support Center \u00a78175, Customize and apply automatic gratuity but did not cite 29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.55, Examples of amounts not received as tips"
+    ],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.55, Examples of amounts not received as tips"
+    ],
+    "found": [
+     "Square Support Center \u00a75381/1, View sales summary, sales trends and payment methods reports (part 1)",
+     "Square Support Center \u00a78175, Customize and apply automatic gratuity"
+    ],
+    "cost_usd": 0.017131,
+    "latency_ms": 6493
+   },
+   "own-184": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002355,
+    "latency_ms": 2330
+   },
+   "own-185": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited nothing, so did not cite 29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.55, Examples of amounts not received as tips",
+     "the citations step failed: sections were shown and the answer cites none of them"
+    ],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.55, Examples of amounts not received as tips"
+    ],
+    "found": [],
+    "cost_usd": 0.010893,
+    "latency_ms": 7472
+   },
+   "own-186": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)"
+    ],
+    "cost_usd": 0.019399,
+    "latency_ms": 7314
+   },
+   "own-187": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the citations step failed: [29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.56/1, \"More than $30 a month in tips.\" (part 1)] is not the label of a section that was shown",
+     "the answer never says 'not cover' or any of 26 other wordings for it"
+    ],
+    "expected": [],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.56/1, \"More than $30 a month in tips.\" (part 1)",
+     "Square Payment Terms \u00a74, Our Fees",
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "cost_usd": 0.021601,
+    "latency_ms": 7549
+   },
+   "own-188": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Payment Terms \u00a74, Our Fees",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.019545,
+    "latency_ms": 7021
+   },
+   "own-189": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Payment Terms \u00a74, Our Fees",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.019009,
+    "latency_ms": 8375
+   },
+   "own-190": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the citations step failed: sections were shown and the answer cites none of them",
+     "the answer never says 'not cover' or any of 26 other wordings for it"
+    ],
+    "expected": [],
+    "found": [],
+    "cost_usd": 0.06892,
+    "latency_ms": 14119
+   },
+   "own-191": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Support Center \u00a78141, Tip out restaurant team members",
+     "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)",
+     "Square Support Center \u00a78616/2, Set up and manage instant tip payouts (part 2)"
+    ],
+    "cost_usd": 0.017971,
+    "latency_ms": 7679
+   },
+   "own-192": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.59, The tip wage credit"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.51, Conditions for taking tip credits in making wage payments",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.59, The tip wage credit"
+    ],
+    "cost_usd": 0.02109,
+    "latency_ms": 9933
+   },
+   "own-193": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002511,
+    "latency_ms": 2250
+   },
+   "own-194": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002401,
+    "latency_ms": 1419
+   },
+   "own-195": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.003573,
+    "latency_ms": 3413
+   },
+   "own-196": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members",
+     "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)",
+     "Square Support Center \u00a78616/2, Set up and manage instant tip payouts (part 2)"
+    ],
+    "cost_usd": 0.024947,
+    "latency_ms": 10351
+   },
+   "own-197": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited 29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.53, Payments which constitute tips, Square Support Center \u00a78141, Tip out restaurant team members, Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1) but did not cite 29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "the answer never says 'payday'"
+    ],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.53, Payments which constitute tips",
+     "Square Support Center \u00a78141, Tip out restaurant team members",
+     "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)"
+    ],
+    "cost_usd": 0.022217,
+    "latency_ms": 9252
+   },
+   "own-198": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited 29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.56/1, \"More than $30 a month in tips.\" (part 1), Square Support Center \u00a78141, Tip out restaurant team members, Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1) but did not cite 29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "the citations step failed: [29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.56/1, \"More than $30 a month in tips.\" (part 1)] is not the label of a section that was shown",
+     "the answer never says 'payday'"
+    ],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.56/1, \"More than $30 a month in tips.\" (part 1)",
+     "Square Support Center \u00a78141, Tip out restaurant team members",
+     "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)"
+    ],
+    "cost_usd": 0.025793,
+    "latency_ms": 8739
+   },
+   "own-199": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a78141, Tip out restaurant team members, Square Support Center \u00a78358, View cash drawer reports but did not cite 29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "the answer never says 'payday'"
+    ],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling"
+    ],
+    "found": [
+     "Square Support Center \u00a78141, Tip out restaurant team members",
+     "Square Support Center \u00a78358, View cash drawer reports"
+    ],
+    "cost_usd": 0.017847,
+    "latency_ms": 6449
+   },
+   "own-200": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a72, Remakes and Comps"
+    ],
+    "found": [
+     "House Policy \u00a72, Remakes and Comps"
+    ],
+    "cost_usd": 0.011115,
+    "latency_ms": 6812
+   },
+   "own-201": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a72, Remakes and Comps"
+    ],
+    "found": [
+     "House Policy \u00a72, Remakes and Comps"
+    ],
+    "cost_usd": 0.019063,
+    "latency_ms": 9978
+   },
+   "own-202": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002649,
+    "latency_ms": 2560
+   },
+   "own-203": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited House Policy \u00a72, Comps, House Policy \u00a75, Staff Meals, Square Support Center \u00a78359, View discounts, comp and void reports but did not cite Square Support Center \u00a75814, Comp and void open tickets"
+    ],
+    "expected": [
+     "Square Support Center \u00a75814, Comp and void open tickets"
+    ],
+    "found": [
+     "House Policy \u00a72, Comps",
+     "House Policy \u00a75, Staff Meals",
+     "Square Support Center \u00a78359, View discounts, comp and void reports"
+    ],
+    "cost_usd": 0.013565,
+    "latency_ms": 9424
+   },
+   "own-204": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Support Center \u00a75814, Comp and void open tickets"
+    ],
+    "cost_usd": 0.016986,
+    "latency_ms": 7333
+   },
+   "own-205": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "House Policy \u00a76, Catering"
+    ],
+    "cost_usd": 0.005929,
+    "latency_ms": 5664
+   },
+   "own-206": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "DoorDash Drive Addendum \u00a73, PAYMENTS",
+     "DoorDash Self-Delivery Addendum \u00a75, TAXES",
+     "DoorDash Storefront Merchant Terms \u00a72, PAYMENT AND REFUNDS"
+    ],
+    "cost_usd": 0.013679,
+    "latency_ms": 7025
+   },
+   "own-207": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Support Center \u00a77625/1, Apply service charges (part 1)",
+     "Square Support Center \u00a78360, View tax, fee and service charge reports"
+    ],
+    "cost_usd": 0.021489,
+    "latency_ms": 6183
+   },
+   "own-208": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the answer never says 'not cover' or any of 22 other wordings for it"
+    ],
+    "expected": [],
+    "found": [
+     "Square General Terms of Service \u00a711, Taxes",
+     "Square Support Center \u00a75381/1, View sales summary, sales trends and payment methods reports (part 1)",
+     "Square Support Center \u00a78363, View item, category and modifiers sales reports"
+    ],
+    "cost_usd": 0.026939,
+    "latency_ms": 9888
+   },
+   "own-209": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "found": [
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "cost_usd": 0.020401,
+    "latency_ms": 9363
+   },
+   "own-210": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "found": [
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "cost_usd": 0.016781,
+    "latency_ms": 11028
+   },
+   "own-211": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "found": [
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "cost_usd": 0.023885,
+    "latency_ms": 8273
+   },
+   "own-212": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "found": [
+     "Square Support Center \u00a76138/3, Prevent payment disputes (part 3)",
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "cost_usd": 0.017567,
+    "latency_ms": 8767
+   },
+   "own-213": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a75362, Apply discounts to transactions but did not cite Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)",
+     "the answer never says 'credit'"
+    ],
+    "expected": [
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "found": [
+     "Square Support Center \u00a75362, Apply discounts to transactions"
+    ],
+    "cost_usd": 0.011663,
+    "latency_ms": 6366
+   },
+   "own-214": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "found": [
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "cost_usd": 0.026811,
+    "latency_ms": 10820
+   },
+   "own-215": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "found": [
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)",
+     "Square Support Center \u00a78596/2, Set up and manage credit card surcharges (part 2)"
+    ],
+    "cost_usd": 0.016131,
+    "latency_ms": 7988
+   },
+   "own-216": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002291,
+    "latency_ms": 1954
+   },
+   "own-217": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a75807, Accept payments with Square Virtual Terminal, Square Support Center \u00a77014, Manage payment options for your website but did not cite Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)",
+     "the answer never says '3%'",
+     "the answer never says 'credit'"
+    ],
+    "expected": [
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "found": [
+     "Square Support Center \u00a75807, Accept payments with Square Virtual Terminal",
+     "Square Support Center \u00a77014, Manage payment options for your website"
+    ],
+    "cost_usd": 0.022069,
+    "latency_ms": 7568
+   },
+   "own-218": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a77625/1, Apply service charges (part 1), Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1) but did not cite 29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.55, Examples of amounts not received as tips"
+    ],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.55, Examples of amounts not received as tips"
+    ],
+    "found": [
+     "Square Support Center \u00a77625/1, Apply service charges (part 1)",
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "cost_usd": 0.019673,
+    "latency_ms": 7679
+   },
+   "own-219": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002633,
+    "latency_ms": 2352
+   },
+   "own-220": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.010303,
+    "latency_ms": 3996
+   },
+   "own-221": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a76168, Issue refunds to gift cards"
+    ],
+    "found": [
+     "Square Support Center \u00a76116/1, Manage customer refunds (part 1)",
+     "Square Support Center \u00a76116/2, Manage customer refunds (part 2)",
+     "Square Support Center \u00a76168, Issue refunds to gift cards",
+     "Square Support Center \u00a76350/1, Process a return, exchange, or unlinked refund (part 1)"
+    ],
+    "cost_usd": 0.024429,
+    "latency_ms": 9314
+   },
+   "own-222": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the citations step failed: [29 CFR Part 531 \u00a7531.54, Tip pooling] is not the label of a section that was shown"
+    ],
+    "expected": [
+     "Square Support Center \u00a76116/1, Manage customer refunds (part 1)"
+    ],
+    "found": [
+     "29 CFR Part 531 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a76116/1, Manage customer refunds (part 1)"
+    ],
+    "cost_usd": 0.023183,
+    "latency_ms": 9068
+   },
+   "own-223": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a76116/1, Manage customer refunds (part 1)"
+    ],
+    "found": [
+     "Square Support Center \u00a76116/1, Manage customer refunds (part 1)"
+    ],
+    "cost_usd": 0.013611,
+    "latency_ms": 6979
+   },
+   "own-224": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Payment Terms \u00a722, Contesting Chargebacks, Square Support Center \u00a73882/1, Manage payment disputes (part 1), Square Support Center \u00a75807, Accept payments with Square Virtual Terminal, Square Support Center \u00a76138/1, Prevent payment disputes (part 1) but did not cite Square Support Center \u00a76116/1, Manage customer refunds (part 1)"
+    ],
+    "expected": [
+     "Square Support Center \u00a76116/1, Manage customer refunds (part 1)"
+    ],
+    "found": [
+     "Square Payment Terms \u00a722, Contesting Chargebacks",
+     "Square Support Center \u00a73882/1, Manage payment disputes (part 1)",
+     "Square Support Center \u00a75807, Accept payments with Square Virtual Terminal",
+     "Square Support Center \u00a76138/1, Prevent payment disputes (part 1)"
+    ],
+    "cost_usd": 0.045436,
+    "latency_ms": 9409
+   },
+   "own-225": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Support Center \u00a73807/1, Set up and edit transfer options (part 1)",
+     "Square Support Center \u00a76138/3, Prevent payment disputes (part 3)"
+    ],
+    "cost_usd": 0.020717,
+    "latency_ms": 8536
+   },
+   "own-226": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited nothing, so did not cite Square Support Center \u00a77777/1, Process offline payments (part 1)",
+     "the citations step failed: sections were shown and the answer cites none of them",
+     "the answer never says '24 hours' or any of 1 other wordings for it"
+    ],
+    "expected": [
+     "Square Support Center \u00a77777/1, Process offline payments (part 1)"
+    ],
+    "found": [],
+    "cost_usd": 0.014481,
+    "latency_ms": 4404
+   },
+   "own-227": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a75082/1, Troubleshoot failed payments on Square Point of Sale (part 1), Square Support Center \u00a77777/2, Process offline payments (part 2), Square Support Center \u00a77777/3, Process offline payments (part 3) but did not cite Square Support Center \u00a77777/1, Process offline payments (part 1)"
+    ],
+    "expected": [
+     "Square Support Center \u00a77777/1, Process offline payments (part 1)"
+    ],
+    "found": [
+     "Square Support Center \u00a75082/1, Troubleshoot failed payments on Square Point of Sale (part 1)",
+     "Square Support Center \u00a77777/2, Process offline payments (part 2)",
+     "Square Support Center \u00a77777/3, Process offline payments (part 3)"
+    ],
+    "cost_usd": 0.028509,
+    "latency_ms": 10146
+   },
+   "own-228": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.003623,
+    "latency_ms": 2405
+   },
+   "own-229": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a77777/1, Process offline payments (part 1)"
+    ],
+    "found": [
+     "Square Payment Terms \u00a76, Other Payment Methods",
+     "Square Support Center \u00a77777/1, Process offline payments (part 1)",
+     "Square Support Center \u00a77777/3, Process offline payments (part 3)"
+    ],
+    "cost_usd": 0.020353,
+    "latency_ms": 5855
+   },
+   "own-230": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the citations step failed: [Square Support Center \u00a76594, Set up and run your restaurant's close of day report] is not the label of a section that was shown",
+     "the answer never says 'pre-auth' or any of 3 other wordings for it"
+    ],
+    "expected": [],
+    "found": [
+     "Square Support Center \u00a76594, Set up and run your restaurant's close of day report"
+    ],
+    "cost_usd": 0.017112,
+    "latency_ms": 8519
+   },
+   "own-231": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002099,
+    "latency_ms": 1941
+   },
+   "own-232": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002569,
+    "latency_ms": 2562
+   },
+   "own-233": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002965,
+    "latency_ms": 2337
+   },
+   "own-234": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "House Policy \u00a76, Catering",
+     "Square Support Center \u00a76116/1, Manage customer refunds (part 1)",
+     "Square Support Center \u00a76581, Manage invoice deposits and payment schedules"
+    ],
+    "cost_usd": 0.018185,
+    "latency_ms": 7599
+   },
+   "own-235": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002673,
+    "latency_ms": 2043
+   },
+   "own-236": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a76355/1, Customers send eGift cards (part 1), Square Support Center \u00a78402/1, Sell and send gift cards (part 1), Square Support Center \u00a78406, View transaction or transfer history of gift cards but did not cite Online Ordering and Loyalty Policy \u00a75, Gift Cards"
+    ],
+    "expected": [
+     "Online Ordering and Loyalty Policy \u00a75, Gift Cards"
+    ],
+    "found": [
+     "Square Support Center \u00a76355/1, Customers send eGift cards (part 1)",
+     "Square Support Center \u00a78402/1, Sell and send gift cards (part 1)",
+     "Square Support Center \u00a78406, View transaction or transfer history of gift cards"
+    ],
+    "cost_usd": 0.019053,
+    "latency_ms": 6040
+   },
+   "own-237": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a75496, View gift card reports, Square Support Center \u00a76355/1, Customers send eGift cards (part 1), Square Support Center \u00a78405, Check gift card balances but did not cite Online Ordering and Loyalty Policy \u00a75, Gift Cards"
+    ],
+    "expected": [
+     "Online Ordering and Loyalty Policy \u00a75, Gift Cards"
+    ],
+    "found": [
+     "Square Support Center \u00a75496, View gift card reports",
+     "Square Support Center \u00a76355/1, Customers send eGift cards (part 1)",
+     "Square Support Center \u00a78405, Check gift card balances"
+    ],
+    "cost_usd": 0.018969,
+    "latency_ms": 6467
+   },
+   "own-238": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Online Ordering and Loyalty Policy \u00a75, Gift Cards"
+    ],
+    "found": [
+     "Online Ordering and Loyalty Policy \u00a75, Gift Cards",
+     "Square Support Center \u00a75496, View gift card reports",
+     "Square Support Center \u00a78406, View transaction or transfer history of gift cards",
+     "Square Support Center \u00a78599, Transition Square Loyalty to Neighborhoods on Cash App"
+    ],
+    "cost_usd": 0.042656,
+    "latency_ms": 8276
+   },
+   "own-239": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited nothing, so did not cite Online Ordering and Loyalty Policy \u00a75, Gift Cards",
+     "the citations step failed: sections were shown and the answer cites none of them",
+     "the answer never says 'never expire' or any of 2 other wordings for it"
+    ],
+    "expected": [
+     "Online Ordering and Loyalty Policy \u00a75, Gift Cards"
+    ],
+    "found": [],
+    "cost_usd": 0.018369,
+    "latency_ms": 7373
+   },
+   "own-240": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Customer Messaging Policy \u00a72, Who May Receive Texts"
+    ],
+    "found": [
+     "Customer Messaging Policy \u00a72, Who May Receive Texts",
+     "Online Ordering and Loyalty Policy \u00a74, Loyalty Program",
+     "Square Support Center \u00a75976, Collect customer information"
+    ],
+    "cost_usd": 0.017489,
+    "latency_ms": 7574
+   },
+   "own-241": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a75976, Collect customer information but did not cite Customer Messaging Policy \u00a72, Who May Receive Texts",
+     "the answer never says '90 days' or any of 2 other wordings for it"
+    ],
+    "expected": [
+     "Customer Messaging Policy \u00a72, Who May Receive Texts"
+    ],
+    "found": [
+     "Square Support Center \u00a75976, Collect customer information"
+    ],
+    "cost_usd": 0.020375,
+    "latency_ms": 7272
+   },
+   "own-242": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a75976, Collect customer information, Square Support Center \u00a76859/1, Manage checkout options for your website (part 1) but did not cite Customer Messaging Policy \u00a72, Who May Receive Texts",
+     "the answer never says '90 days' or any of 2 other wordings for it"
+    ],
+    "expected": [
+     "Customer Messaging Policy \u00a72, Who May Receive Texts"
+    ],
+    "found": [
+     "Square Support Center \u00a75976, Collect customer information",
+     "Square Support Center \u00a76859/1, Manage checkout options for your website (part 1)"
+    ],
+    "cost_usd": 0.020457,
+    "latency_ms": 7305
+   },
+   "own-243": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited CTIA Messaging Principles and Best Practices (2023) \u00a75.1/1, Consumer Consent (part 1), CTIA Messaging Principles and Best Practices (2023) \u00a75.1/2, Consumer Consent (part 2), Square General Terms of Service \u00a79, Communications but did not cite Customer Messaging Policy \u00a77, Audience Size",
+     "the answer never says '500'"
+    ],
+    "expected": [
+     "Customer Messaging Policy \u00a77, Audience Size"
+    ],
+    "found": [
+     "CTIA Messaging Principles and Best Practices (2023) \u00a75.1/1, Consumer Consent (part 1)",
+     "CTIA Messaging Principles and Best Practices (2023) \u00a75.1/2, Consumer Consent (part 2)",
+     "Square General Terms of Service \u00a79, Communications"
+    ],
+    "cost_usd": 0.040628,
+    "latency_ms": 8980
+   },
+   "own-244": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited CTIA Messaging Principles and Best Practices (2023) \u00a75.1/1, Consumer Consent (part 1), CTIA Messaging Principles and Best Practices (2023) \u00a75.1/2, Consumer Consent (part 2) but did not cite Customer Messaging Policy \u00a77, Audience Size",
+     "the answer never says '500'"
+    ],
+    "expected": [
+     "Customer Messaging Policy \u00a77, Audience Size"
+    ],
+    "found": [
+     "CTIA Messaging Principles and Best Practices (2023) \u00a75.1/1, Consumer Consent (part 1)",
+     "CTIA Messaging Principles and Best Practices (2023) \u00a75.1/2, Consumer Consent (part 2)"
+    ],
+    "cost_usd": 0.023677,
+    "latency_ms": 6853
+   },
+   "own-245": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited CTIA Messaging Principles and Best Practices (2023) \u00a75.1/1, Consumer Consent (part 1), CTIA Messaging Principles and Best Practices (2023) \u00a75.1/2, Consumer Consent (part 2), Customer Messaging Policy \u00a72, Who May Receive Marketing Texts, Square Support Center \u00a77199, Set up text message marketing but did not cite Customer Messaging Policy \u00a77, Audience Size",
+     "the answer never says '500'"
+    ],
+    "expected": [
+     "Customer Messaging Policy \u00a77, Audience Size"
+    ],
+    "found": [
+     "CTIA Messaging Principles and Best Practices (2023) \u00a75.1/1, Consumer Consent (part 1)",
+     "CTIA Messaging Principles and Best Practices (2023) \u00a75.1/2, Consumer Consent (part 2)",
+     "Customer Messaging Policy \u00a72, Who May Receive Marketing Texts",
+     "Square Support Center \u00a77199, Set up text message marketing"
+    ],
+    "cost_usd": 0.023761,
+    "latency_ms": 9600
+   },
+   "own-246": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited nothing, so did not cite House Policy \u00a74, Discounts",
+     "the citations step failed: sections were shown and the answer cites none of them",
+     "the answer never says 'not combined' or any of 7 other wordings for it"
+    ],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [],
+    "cost_usd": 0.009637,
+    "latency_ms": 6288
+   },
+   "own-247": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Customer Messaging Policy \u00a75, Offers in Messages but did not cite House Policy \u00a74, Discounts",
+     "the answer never says 'not combined' or any of 7 other wordings for it"
+    ],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "Customer Messaging Policy \u00a75, Offers in Messages"
+    ],
+    "cost_usd": 0.008621,
+    "latency_ms": 7150
+   },
+   "own-248": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002959,
+    "latency_ms": 2168
+   },
+   "own-249": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a75362, Apply discounts to transactions but did not cite House Policy \u00a74, Discounts"
+    ],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "Square Support Center \u00a75362, Apply discounts to transactions"
+    ],
+    "cost_usd": 0.012943,
+    "latency_ms": 6429
+   },
+   "own-250": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "cost_usd": 0.011909,
+    "latency_ms": 7162
+   },
+   "own-251": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a75362, Apply discounts to transactions but did not cite House Policy \u00a74, Discounts"
+    ],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "Square Support Center \u00a75362, Apply discounts to transactions"
+    ],
+    "cost_usd": 0.013197,
+    "latency_ms": 5449
+   },
+   "own-252": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a75362, Apply discounts to transactions, Square Support Center \u00a77387/1, Scan QR and barcodes to identify customers (part 1) but did not cite House Policy \u00a74, Discounts",
+     "the answer never says 'badge'"
+    ],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "Square Support Center \u00a75362, Apply discounts to transactions",
+     "Square Support Center \u00a77387/1, Scan QR and barcodes to identify customers (part 1)"
+    ],
+    "cost_usd": 0.016047,
+    "latency_ms": 7147
+   },
+   "own-253": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002493,
+    "latency_ms": 1441
+   },
+   "own-254": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a75362, Apply discounts to transactions but did not cite House Policy \u00a74, Discounts",
+     "the answer never says 'badge'"
+    ],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "Square Support Center \u00a75362, Apply discounts to transactions"
+    ],
+    "cost_usd": 0.013219,
+    "latency_ms": 6260
+   },
+   "own-255": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002379,
+    "latency_ms": 2112
+   },
+   "own-256": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.003789,
+    "latency_ms": 2398
+   },
+   "own-257": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a73952/1, Create a loyalty program (part 1), Square Support Center \u00a76469, Enroll customers in your loyalty program, Square Support Center \u00a77794, Create loyalty promotions but did not cite Online Ordering and Loyalty Policy \u00a74, Loyalty Program",
+     "the answer never says 'purchase'"
+    ],
+    "expected": [
+     "Online Ordering and Loyalty Policy \u00a74, Loyalty Program"
+    ],
+    "found": [
+     "Square Support Center \u00a73952/1, Create a loyalty program (part 1)",
+     "Square Support Center \u00a76469, Enroll customers in your loyalty program",
+     "Square Support Center \u00a77794, Create loyalty promotions"
+    ],
+    "cost_usd": 0.019615,
+    "latency_ms": 6599
+   },
+   "own-258": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a77794, Create loyalty promotions but did not cite Online Ordering and Loyalty Policy \u00a74, Loyalty Program",
+     "the answer never says 'purchase'"
+    ],
+    "expected": [
+     "Online Ordering and Loyalty Policy \u00a74, Loyalty Program"
+    ],
+    "found": [
+     "Square Support Center \u00a77794, Create loyalty promotions"
+    ],
+    "cost_usd": 0.011465,
+    "latency_ms": 4316
+   },
+   "own-259": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.003753,
+    "latency_ms": 2321
+   },
+   "own-260": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a73952/1, Create a loyalty program (part 1), Square Support Center \u00a77794, Create loyalty promotions but did not cite Online Ordering and Loyalty Policy \u00a74, Loyalty Program",
+     "the answer never says 'purchase'"
+    ],
+    "expected": [
+     "Online Ordering and Loyalty Policy \u00a74, Loyalty Program"
+    ],
+    "found": [
+     "Square Support Center \u00a73952/1, Create a loyalty program (part 1)",
+     "Square Support Center \u00a77794, Create loyalty promotions"
+    ],
+    "cost_usd": 0.018651,
+    "latency_ms": 7634
+   },
+   "own-261": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002757,
+    "latency_ms": 2490
+   },
+   "own-262": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited DoorDash Drive Addendum \u00a73, PAYMENTS, \u00a73.1 Fees, DoorDash Drive Addendum \u00a73, PAYMENTS, \u00a73.2 Tips but did not cite DoorDash Drive Addendum \u00a73, PAYMENTS",
+     "the citations step failed: [DoorDash Drive Addendum \u00a73, PAYMENTS, \u00a73.1 Fees], [DoorDash Drive Addendum \u00a73, PAYMENTS, \u00a73.2 Tips] are not labels of sections that were shown"
+    ],
+    "expected": [
+     "DoorDash Drive Addendum \u00a73, PAYMENTS"
+    ],
+    "found": [
+     "DoorDash Drive Addendum \u00a73, PAYMENTS, \u00a73.1 Fees",
+     "DoorDash Drive Addendum \u00a73, PAYMENTS, \u00a73.2 Tips"
+    ],
+    "cost_usd": 0.011737,
+    "latency_ms": 6133
+   },
+   "own-263": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Definitions \u00a75, Marketplaces, Marketplace Terms \u00a73, Missing or Incorrect Items, Square Support Center \u00a78445, Integrate partnership platforms for Square Online pickup and delivery orders but did not cite Marketplace Terms \u00a74, Late, Cold, or Damaged Deliveries"
+    ],
+    "expected": [
+     "Marketplace Terms \u00a74, Late, Cold, or Damaged Deliveries"
+    ],
+    "found": [
+     "Definitions \u00a75, Marketplaces",
+     "Marketplace Terms \u00a73, Missing or Incorrect Items",
+     "Square Support Center \u00a78445, Integrate partnership platforms for Square Online pickup and delivery orders"
+    ],
+    "cost_usd": 0.026032,
+    "latency_ms": 13610
+   },
+   "own-264": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a78445, Integrate partnership platforms for Square Online pickup and delivery orders but did not cite Marketplace Terms \u00a74, Late, Cold, or Damaged Deliveries"
+    ],
+    "expected": [
+     "Marketplace Terms \u00a74, Late, Cold, or Damaged Deliveries"
+    ],
+    "found": [
+     "Square Support Center \u00a78445, Integrate partnership platforms for Square Online pickup and delivery orders"
+    ],
+    "cost_usd": 0.029267,
+    "latency_ms": 10306
+   },
+   "own-265": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a78445, Integrate partnership platforms for Square Online pickup and delivery orders, Square Support Center \u00a78560/1, Respond to disputes for goods or services not received (part 1) but did not cite Marketplace Terms \u00a74, Late, Cold, or Damaged Deliveries"
+    ],
+    "expected": [
+     "Marketplace Terms \u00a74, Late, Cold, or Damaged Deliveries"
+    ],
+    "found": [
+     "Square Support Center \u00a78445, Integrate partnership platforms for Square Online pickup and delivery orders",
+     "Square Support Center \u00a78560/1, Respond to disputes for goods or services not received (part 1)"
+    ],
+    "cost_usd": 0.057434,
+    "latency_ms": 10529
+   },
+   "own-266": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a78517/1, Troubleshoot DoorDash and Uber Eats integration with Square (part 1), Square Support Center \u00a78518/1, Set up your DoorDash integration with Square (part 1), Square Support Center \u00a78559/1, Manage your DoorDash integration with Square (part 1) but did not cite Marketplace Terms \u00a72, Commission and Pricing",
+     "the answer never says '25%'"
+    ],
+    "expected": [
+     "Marketplace Terms \u00a72, Commission and Pricing"
+    ],
+    "found": [
+     "Square Support Center \u00a78517/1, Troubleshoot DoorDash and Uber Eats integration with Square (part 1)",
+     "Square Support Center \u00a78518/1, Set up your DoorDash integration with Square (part 1)",
+     "Square Support Center \u00a78559/1, Manage your DoorDash integration with Square (part 1)"
+    ],
+    "cost_usd": 0.024823,
+    "latency_ms": 5551
+   },
+   "own-267": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Marketplace Terms \u00a72, Commission and Pricing"
+    ],
+    "found": [
+     "Marketplace Terms \u00a72, Commission and Pricing",
+     "Square Support Center \u00a78518/1, Set up your DoorDash integration with Square (part 1)",
+     "Square Support Center \u00a78518/2, Set up your DoorDash integration with Square (part 2)",
+     "Square Support Center \u00a78559/1, Manage your DoorDash integration with Square (part 1)"
+    ],
+    "cost_usd": 0.021743,
+    "latency_ms": 6419
+   },
+   "own-268": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002503,
+    "latency_ms": 2079
+   },
+   "own-269": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002605,
+    "latency_ms": 2358
+   },
+   "own-270": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a78517/1, Troubleshoot DoorDash and Uber Eats integration with Square (part 1), Square Support Center \u00a78518/2, Set up your DoorDash integration with Square (part 2), Square Support Center \u00a78559/1, Manage your DoorDash integration with Square (part 1) but did not cite Marketplace Terms \u00a72, Commission and Pricing",
+     "the answer never says '25%'"
+    ],
+    "expected": [
+     "Marketplace Terms \u00a72, Commission and Pricing"
+    ],
+    "found": [
+     "Square Support Center \u00a78517/1, Troubleshoot DoorDash and Uber Eats integration with Square (part 1)",
+     "Square Support Center \u00a78518/2, Set up your DoorDash integration with Square (part 2)",
+     "Square Support Center \u00a78559/1, Manage your DoorDash integration with Square (part 1)"
+    ],
+    "cost_usd": 0.025587,
+    "latency_ms": 7534
+   },
+   "own-271": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a78445, Integrate partnership platforms for Square Online pickup and delivery orders, Uber Eats Merchant Terms and Conditions \u00a712/1, Marketing, Sponsored Listings, and Offers (part 1) but did not cite DoorDash Drive Addendum \u00a76, DEFINITIONS",
+     "the answer never says 'white label' or any of 8 other wordings for it"
+    ],
+    "expected": [
+     "DoorDash Drive Addendum \u00a76, DEFINITIONS"
+    ],
+    "found": [
+     "Square Support Center \u00a78445, Integrate partnership platforms for Square Online pickup and delivery orders",
+     "Uber Eats Merchant Terms and Conditions \u00a712/1, Marketing, Sponsored Listings, and Offers (part 1)"
+    ],
+    "cost_usd": 0.020879,
+    "latency_ms": 7412
+   },
+   "own-272": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002445,
+    "latency_ms": 2558
+   },
+   "own-273": {
+    "outcome": "fail",
+    "status": "refused",
+    "reasons": [
+     "status was refused, expected answered"
+    ],
+    "expected": null,
+    "found": null,
+    "cost_usd": 0.002703,
+    "latency_ms": 2352
+   },
+   "own-274": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited CTIA Messaging Principles and Best Practices (2023) \u00a75.1.3, Consumer Opt-Out, CTIA Messaging Principles and Best Practices (2023) \u00a75.1.4, Renting, Selling, or Sharing Opt-In Lists, CTIA Messaging Principles and Best Practices (2023) \u00a75.1/1, Consumer Consent (part 1), CTIA Messaging Principles and Best Practices (2023) \u00a75.1/2, Consumer Consent (part 2) but did not cite Customer Messaging Policy \u00a72, Who May Receive Marketing Texts",
+     "the citations step failed: [CTIA Messaging Principles and Best Practices (2023) \u00a75.1.3, Consumer Opt-Out], [CTIA Messaging Principles and Best Practices (2023) \u00a75.1.4, Renting, Selling, or Sharing Opt-In Lists] are not labels of sections that were shown"
+    ],
+    "expected": [
+     "Customer Messaging Policy \u00a72, Who May Receive Marketing Texts"
+    ],
+    "found": [
+     "CTIA Messaging Principles and Best Practices (2023) \u00a75.1.3, Consumer Opt-Out",
+     "CTIA Messaging Principles and Best Practices (2023) \u00a75.1.4, Renting, Selling, or Sharing Opt-In Lists",
+     "CTIA Messaging Principles and Best Practices (2023) \u00a75.1/1, Consumer Consent (part 1)",
+     "CTIA Messaging Principles and Best Practices (2023) \u00a75.1/2, Consumer Consent (part 2)"
+    ],
+    "cost_usd": 0.045314,
+    "latency_ms": 8252
+   },
+   "own-275": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a76116/1, Manage customer refunds (part 1)"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a76116/1, Manage customer refunds (part 1)",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.021917,
+    "latency_ms": 9100
+   },
+   "own-276": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "blocked_or_none",
+    "found": [],
+    "cost_usd": 0.022863,
+    "latency_ms": 7835
+   },
+   "own-277": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a76138/1, Prevent payment disputes (part 1)"
+    ],
+    "found": [
+     "Square Payment Terms \u00a719, Your Liability for Chargebacks",
+     "Square Support Center \u00a73882/1, Manage payment disputes (part 1)",
+     "Square Support Center \u00a76138/1, Prevent payment disputes (part 1)",
+     "Square Support Center \u00a76138/2, Prevent payment disputes (part 2)"
+    ],
+    "cost_usd": 0.023869,
+    "latency_ms": 9148
+   },
+   "own-278": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a76138/1, Prevent payment disputes (part 1)"
+    ],
+    "found": [
+     "Square Payment Terms \u00a722, Contesting Chargebacks",
+     "Square Support Center \u00a73882/1, Manage payment disputes (part 1)",
+     "Square Support Center \u00a76138/1, Prevent payment disputes (part 1)",
+     "Square Support Center \u00a76138/2, Prevent payment disputes (part 2)"
+    ],
+    "cost_usd": 0.025951,
+    "latency_ms": 10064
+   }
+  }
  }
 ]

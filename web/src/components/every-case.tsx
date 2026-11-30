@@ -44,7 +44,7 @@ export function EveryCase({ cases, runs }: { cases: Case[]; runs: RunRecord[] })
                   </Link>
                 </TableCell>
                 <TableCell className="min-w-[11rem] whitespace-normal sm:min-w-[18rem]">
-                  {c.question}
+                  {c.question.length > 160 ? c.question.slice(0, 160).trimEnd() + "…" : c.question}
                   <span className="mt-1 block">
                     <MerchantBadge merchantId={c.merchant_id} />
                   </span>

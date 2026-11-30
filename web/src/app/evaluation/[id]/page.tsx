@@ -32,7 +32,8 @@ export default async function CasePage(props: { params: Promise<{ id: string }> 
   const r = data.results[index];
   const prev = data.results[index - 1];
   const next = data.results[index + 1];
-  const c = r.case as typeof r.case & { note?: string };
+  const c = r.case as typeof r.case & { note?: string; original?: string };
+  const post = "family" in c;
   return (
     <>
       <PageOutline
@@ -49,7 +50,14 @@ export default async function CasePage(props: { params: Promise<{ id: string }> 
       <p className="font-heading text-base text-primary">
         Test {c.id} · {(suiteTitle[c.suite] ?? c.suite).split(":")[0]}
       </p>
-      <h1 className="mt-4 text-3xl sm:text-5xl">{c.question}</h1>
+      <h1 className="mt-4 text-3xl sm:text-5xl">{post ? "An owner’s question, as posted" : c.question}</h1>
+      {post && <p className="mt-6 max-w-[70ch] text-lg leading-relaxed whitespace-pre-line">{c.question}</p>}
+      {c.original && (
+        <details className="mt-4 max-w-[70ch] text-muted-foreground">
+          <summary className="cursor-pointer text-sm">The post before I swapped the business, place or product for this restaurant’s</summary>
+          <p className="mt-3 leading-relaxed whitespace-pre-line">{c.original}</p>
+        </details>
+      )}
       <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
         Restaurant: <MerchantBadge merchantId={c.merchant_id} />
       </p>
