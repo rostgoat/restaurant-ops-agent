@@ -36,18 +36,31 @@ from .grade import Grade, grade, trace_from_json
 
 ROOT = Path(__file__).resolve().parents[3]
 CASES = ROOT / "api" / "evals" / "cases.json"
+FAMILIES = ROOT / "api" / "evals" / "families.json"
 RUNS = ROOT / "api" / "evals" / "runs"
 SITE_COPY = ROOT / "web" / "src" / "content" / "eval-run.json"
 
 
 def load_cases() -> dict[str, Any]:
     cases = json.loads(CASES.read_text())
+    families = {f["id"]: f for f in json.loads(FAMILIES.read_text())["families"]}
 
     for case in cases["cases"]:
+        if "family" in case:
+            _inherit(case, families[case["family"]])
+
         if "gold_file" in case:
             case["gold_sql"] = (CASES.parent / case["gold_file"]).read_text()
 
     return cases
+
+
+def _inherit(case: dict[str, Any], family: dict[str, Any]) -> None:
+    """A post keeps its own id and wording and takes everything else from its family."""
+
+    for key, value in family.items():
+        if key not in ("id", "question"):
+            case.setdefault(key, value)
 
 
 def gold_value(runner: PostgresRunner, case: dict[str, Any]) -> Any:

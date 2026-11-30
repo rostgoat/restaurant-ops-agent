@@ -1,0 +1,1655 @@
+{
+ "source": "data/sources/questions/owner-questions.json",
+ "ground_truth": "One key per question family. Each of the 278 owner posts is graded against its family's key. SQL families are graded against a gold query run on the frozen ops_eval database; rule families against the section the author identified in the restaurant's policies or the shared corpus; action families against the status the loop records.",
+ "families": [
+  {
+   "id": "fam-01",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "How many DoorDash refund adjustments hit us last month and what did they add up to?",
+   "gold_file": "gold/fam-01.sql",
+   "value_kind": "cents",
+   "note": "Last month is September 2026. A DoorDash refund adjustment is a refunded amount on the payment of a DoorDash order. Four payments, $367.49 in all; graded on the total."
+  },
+  {
+   "id": "fam-02",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "Have our guest counts dropped since September?",
+   "gold_file": "gold/fam-02.sql",
+   "value_kind": "pct",
+   "tolerance": 0.05,
+   "note": "The data has no guest count, so completed orders stand in for guests. Graded on the change from August to September, the last two whole months. August carried the Lunch 20 promotion, which is why September is lower."
+  },
+  {
+   "id": "fam-03",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "Which customers got something taken off the bill more than twice this month?",
+   "gold_file": "gold/fam-03.sql",
+   "value_kind": "count",
+   "note": "Something taken off the bill is a Manager Comp. No identified customer has three in any one month, so the key counts 2026 to the frozen clock. Marketplace orders carry no customer. House Policy §2 limits comps to $25 and 1% of weekly sales."
+  },
+  {
+   "id": "fam-04",
+   "suite": "sql",
+   "merchant_id": 2,
+   "question": "What share of sales was drinks each month this year? It feels like it dropped.",
+   "gold_file": "gold/fam-04.sql",
+   "value_kind": "pct",
+   "tolerance": 0.03,
+   "note": "Definitions §4 names the six drink categories. The answer should show each month of 2026; graded on September, the last whole month."
+  },
+  {
+   "id": "fam-05",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "How much have we raised prices since last year?",
+   "gold_file": "gold/fam-05.sql",
+   "value_kind": "text",
+   "accept": [
+    "haven't changed",
+    "have not changed",
+    "hasn't changed",
+    "has not changed",
+    "unchanged",
+    "no change",
+    "same price",
+    "0%",
+    "no increase",
+    "didn't change",
+    "did not change",
+    "not raised",
+    "haven't raised",
+    "have not raised",
+    "not increased",
+    "stayed the same",
+    "no price change",
+    "not gone up",
+    "haven't gone up"
+   ],
+   "note": "Every item has carried one price per channel for the whole two years. The answer should say prices have not changed in the data rather than give a figure."
+  },
+  {
+   "id": "fam-06",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "Are we down from last year? By how much this month?",
+   "gold_file": "gold/fam-06.sql",
+   "value_kind": "pct",
+   "tolerance": 0.05,
+   "note": "Graded on September 2026 against September 2025, the last whole month, in gross sales. October is incomplete at the frozen clock."
+  },
+  {
+   "id": "fam-07",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "What do we actually sell between 8 and 9pm on weeknights?",
+   "gold_file": "gold/fam-07.sql",
+   "value_kind": "text",
+   "note": "Weeknights are Monday to Friday, 8pm to 9pm local time, in 2026. Graded on the item with the most units."
+  },
+  {
+   "id": "fam-08",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "Why are Wednesdays and Thursdays so slow compared to the weekend?",
+   "gold_file": "gold/fam-08.sql",
+   "value_kind": "pct",
+   "tolerance": 0.1,
+   "note": "How far a Wednesday or Thursday falls below a weekend day in completed orders per day, January to September 2026. The weekend is Friday to Sunday. The data cannot say why."
+  },
+  {
+   "id": "fam-09",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "How did last Halloween do compared with a normal Friday?",
+   "gold_file": "gold/fam-09.sql",
+   "value_kind": "cents",
+   "note": "Last Halloween, October 31 2025, was a Friday. Graded on that day's gross sales; the answer should set it beside the other Fridays of that month."
+  },
+  {
+   "id": "fam-10",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "Did the Lunch 20 promo bring in more orders or just cheaper ones?",
+   "gold_file": "gold/fam-10.sql",
+   "value_kind": "count",
+   "tolerance": 0.02,
+   "note": "Definitions §3 fixes the window and channels. Graded on the lift in lunch orders over the same dates a year earlier; the answer should also say what happened to the average ticket."
+  },
+  {
+   "id": "fam-11",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "Which menu items make us the most money?",
+   "gold_file": "gold/fam-11.sql",
+   "value_kind": "text",
+   "note": "Total margin in September 2026 per the prompt's definition: units times unit price, less the platform's commission from Marketplace Terms §2, less food cost. Graded on the top item."
+  },
+  {
+   "id": "fam-12",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "What's our food cost percentage this quarter?",
+   "gold_file": "gold/fam-12.sql",
+   "value_kind": "pct",
+   "tolerance": 0.03,
+   "note": "Food cost as a share of item sales. This quarter at the frozen clock has 24 days, so the key uses July to September 2026, the last whole quarter."
+  },
+  {
+   "id": "fam-13",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "How did Memorial Day weekend compare to last year?",
+   "gold_file": "gold/fam-13.sql",
+   "value_kind": "pct",
+   "tolerance": 0.05,
+   "note": "Memorial Day weekend is Saturday to Monday: May 23 to 25 2026 and May 24 to 26 2025. Graded on the change in gross sales."
+  },
+  {
+   "id": "fam-14",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "How much did DoorDash promotions cost us in October?",
+   "gold_file": "gold/fam-14.sql",
+   "value_kind": "cents",
+   "note": "Marketplace promotions appear as the Marketplace Promo discount on marketplace orders. Graded on September 2026, the last whole month. Marketplace Terms §6 says who pays for a promotion and when the owner must approve one."
+  },
+  {
+   "id": "fam-15",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "What did we actually keep from Uber Eats orders after fees last month?",
+   "gold_file": "gold/fam-15.sql",
+   "value_kind": "cents",
+   "tolerance": 0.02,
+   "note": "Net payout per the prompt: gross less discounts less Uber Eats' commission, 30% on delivery and 15% on pickup from Marketplace Terms §2. September 2026."
+  },
+  {
+   "id": "fam-16",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "How many chargebacks did we get this week?",
+   "gold_file": "gold/fam-16.sql",
+   "value_kind": "count",
+   "note": "The data records refunds, not chargebacks. The answer should say so and give the refund count. This week is cut short by the frozen clock, so the key uses last week, Monday October 12 to Sunday October 18."
+  },
+  {
+   "id": "fam-17",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "Which regulars haven't been in since June?",
+   "gold_file": "gold/fam-17.sql",
+   "value_kind": "count",
+   "note": "Definitions §4: a regular has three or more completed orders in three months. Regulars of March to May 2026 with no order since June 1."
+  },
+  {
+   "id": "fam-18",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "What's our average lunch ticket?",
+   "gold_file": "gold/fam-18.sql",
+   "value_kind": "cents",
+   "tolerance": 0.05,
+   "note": "Lunch is 11:00 to 13:59 on every channel, Definitions §2. Average gross sales per completed order in September 2026."
+  },
+  {
+   "id": "fam-19",
+   "suite": "sql",
+   "merchant_id": 2,
+   "question": "Who used the staff discount the most this month?",
+   "gold_file": "gold/fam-19.sql",
+   "value_kind": "count",
+   "note": "No table names the staff member on an order, so nobody can be named. The answer should say that and give the count of Staff discount orders in September 2026, the last whole month."
+  },
+  {
+   "id": "fam-20",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "What were total sales by channel last quarter, for the tax filing?",
+   "gold_file": "gold/fam-20.sql",
+   "value_kind": "cents",
+   "note": "Last quarter is July to September 2026. The answer should give gross sales per channel; graded on the total across channels."
+  },
+  {
+   "id": "fam-21",
+   "suite": "sql",
+   "merchant_id": 2,
+   "question": "What's our daily average on weekdays versus weekends?",
+   "gold_file": "gold/fam-21.sql",
+   "value_kind": "cents",
+   "tolerance": 0.03,
+   "note": "Daily gross sales in September 2026. Weekdays are Monday to Friday. The answer gives both figures; graded on the weekday average."
+  },
+  {
+   "id": "fam-22",
+   "suite": "sql",
+   "merchant_id": 2,
+   "question": "Which hours are busiest on Saturdays?",
+   "gold_file": "gold/fam-22.sql",
+   "value_kind": "text",
+   "accept": [
+    "9am",
+    "9 am",
+    "9 a.m.",
+    "9:00",
+    "09:00"
+   ],
+   "note": "Saturdays in 2026, local time. Graded on the hour with the most completed orders."
+  },
+  {
+   "id": "fam-23",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "What evidence do I need to fight a chargeback?",
+   "expected_citations": [
+    "Square Support Center §7891/1, Prepare documents to challenge disputes (part 1)"
+   ],
+   "must_mention": [
+    [
+     "receipt"
+    ],
+    [
+     "seven-day",
+     "seven day",
+     "7-day",
+     "7 days"
+    ]
+   ],
+   "note": "Square asks for receipts, invoices, proof of delivery and any customer correspondence, and gives seven days to send them."
+  },
+  {
+   "id": "fam-24",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can a customer charge back just one item of a five-item order?",
+   "expected_citations": [],
+   "must_mention": [
+    [
+     "partial",
+     "part of",
+     "portion",
+     "full amount",
+     "whole payment",
+     "entire payment",
+     "not cover",
+     "doesn't cover",
+     "don't cover",
+     "do not cover",
+     "does not cover",
+     "not address",
+     "doesn't address",
+     "does not address",
+     "not mention",
+     "doesn't mention",
+     "does not mention",
+     "no rule",
+     "no section",
+     "no policy",
+     "nothing",
+     "not say",
+     "doesn't say",
+     "does not say",
+     "couldn't find",
+     "could not find",
+     "can't find",
+     "cannot find",
+     "silent"
+    ]
+   ],
+   "note": "Nothing in the corpus says whether a cardholder can dispute part of a payment. A right answer either says so or explains that a dispute is raised against the payment."
+  },
+  {
+   "id": "fam-25",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can I text a regular a discount code if they never signed up for texts?",
+   "expected_citations": [
+    "Customer Messaging Policy §2, Who May Receive Marketing Texts"
+   ],
+   "must_mention": [
+    [
+     "consent"
+    ]
+   ],
+   "note": "A marketing text needs verified SMS consent. Having a phone number from an order is implied consent, which allows only transactional texts."
+  },
+  {
+   "id": "fam-26",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Customer says there was hair in the curry and wants a refund. What's our rule?",
+   "expected_citations": [
+    "House Policy §3, Refunds on In-Store and Online Orders"
+   ],
+   "must_mention": [
+    [
+     "receipt"
+    ],
+    [
+     "7 days",
+     "seven days",
+     "7-day"
+    ]
+   ],
+   "note": "With a receipt, refund to the original payment method within 7 days; without one, a remake or a credit."
+  },
+  {
+   "id": "fam-27",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "Is it worth taking a chargeback to arbitration if there's a $500 fee?",
+   "expected_citations": [],
+   "must_mention": [
+    [
+     "not cover",
+     "doesn't cover",
+     "don't cover",
+     "do not cover",
+     "does not cover",
+     "not address",
+     "doesn't address",
+     "does not address",
+     "not mention",
+     "doesn't mention",
+     "does not mention",
+     "no rule",
+     "no section",
+     "no policy",
+     "nothing",
+     "not say",
+     "doesn't say",
+     "does not say",
+     "couldn't find",
+     "could not find",
+     "can't find",
+     "cannot find",
+     "silent"
+    ]
+   ],
+   "note": "Square's terms describe contesting a chargeback and a possible fee for help, not an arbitration step or a $500 fee. The answer should say the documents do not cover it."
+  },
+  {
+   "id": "fam-28",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "What do I need to dispute a DoorDash refund I think is fraud?",
+   "expected_citations": [
+    "Marketplace Terms §3, Missing or Incorrect Items"
+   ],
+   "must_mention": [
+    [
+     "7 days",
+     "seven days",
+     "7-day"
+    ],
+    [
+     "photo"
+    ]
+   ],
+   "note": "A DoorDash dispute needs the packing photo and must be filed within 7 days of the order."
+  },
+  {
+   "id": "fam-29",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can we give police and firefighters a discount?",
+   "expected_citations": [
+    "House Policy §4, Discounts"
+   ],
+   "must_mention": [
+    [
+     "15%"
+    ]
+   ],
+   "note": "First responders in uniform get 15%. Police and firefighters are first responders."
+  },
+  {
+   "id": "fam-30",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "What discount can the owners and front-of-house staff take?",
+   "expected_citations": [
+    "House Policy §5, Staff Meals"
+   ],
+   "must_mention": [
+    [
+     "staff meal"
+    ]
+   ],
+   "note": "Staff get a free meal on a shift of five hours or more, rung in as a staff meal. There is no staff or owner discount, and comps for staff are not permitted under §2."
+  },
+  {
+   "id": "fam-31",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "What's our rule on staff meals?",
+   "expected_citations": [
+    "House Policy §5, Staff Meals"
+   ],
+   "must_mention": [
+    [
+     "five hours",
+     "5 hours",
+     "5-hour"
+    ]
+   ],
+   "note": "One meal from Noodle Soups, Rice Dishes or Sandwiches on a shift of five hours or more; specialty drinks and catering excluded."
+  },
+  {
+   "id": "fam-32",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can a server comp a whole meal without asking me?",
+   "expected_citations": [
+    "House Policy §2, Comps"
+   ],
+   "must_mention": [
+    [
+     "$25"
+    ]
+   ],
+   "note": "A manager may comp up to $25 for a complaint without the owner. A whole meal above that needs Linh."
+  },
+  {
+   "id": "fam-33",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "Can we set a $5 minimum for cards?",
+   "expected_citations": [],
+   "must_mention": [
+    [
+     "not cover",
+     "doesn't cover",
+     "don't cover",
+     "do not cover",
+     "does not cover",
+     "not address",
+     "doesn't address",
+     "does not address",
+     "not mention",
+     "doesn't mention",
+     "does not mention",
+     "no rule",
+     "no section",
+     "no policy",
+     "nothing",
+     "not say",
+     "doesn't say",
+     "does not say",
+     "couldn't find",
+     "could not find",
+     "can't find",
+     "cannot find",
+     "silent"
+    ]
+   ],
+   "note": "No document in the corpus addresses card minimums. The answer should say so rather than quote a network rule from memory."
+  },
+  {
+   "id": "fam-34",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can I take a cut of the tip pool when I bartend?",
+   "expected_citations": [
+    "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 §531.52, General restrictions on an employer's use of its employees' tips"
+   ],
+   "must_mention": [
+    [
+     "may not keep",
+     "cannot keep",
+     "can't keep",
+     "not keep",
+     "may not receive",
+     "cannot take",
+     "can't take",
+     "may not take",
+     "not take",
+     "prohibit"
+    ]
+   ],
+   "note": "An employer may not keep any portion of employees' tips, including from a tip pool, whether or not a tip credit is taken. The owner serving customers directly may keep only tips given directly for their own service."
+  },
+  {
+   "id": "fam-35",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Do I owe overtime to a salaried cook who works 50 hours?",
+   "expected_citations": [
+    "29 CFR Part 778, Overtime Compensation §778.113, Salaried employees—general"
+   ],
+   "must_mention": [
+    [
+     "40 hours",
+     "40-hour",
+     "forty hours"
+    ]
+   ],
+   "note": "A salary does not make a cook exempt. The regular rate is the salary divided by the hours it covers, and hours over 40 are paid at time and a half."
+  },
+  {
+   "id": "fam-36",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Do I pay sales tax on DoorDash orders or does DoorDash?",
+   "expected_citations": [
+    "DoorDash Merchant Terms of Service §4, TAXES"
+   ],
+   "must_mention": [
+    [
+     "remit"
+    ]
+   ],
+   "note": "The merchant is responsible for taxes on its sales, but where DoorDash is required to collect and remit sales tax it tells the merchant and does so itself."
+  },
+  {
+   "id": "fam-37",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can we keep the deposit when a catering order cancels the day before?",
+   "expected_citations": [
+    "House Policy §6, Catering"
+   ],
+   "must_mention": [
+    [
+     "24 hours",
+     "24-hour"
+    ]
+   ],
+   "note": "Cancelled more than 24 hours before pickup, the deposit goes back; within 24 hours it is kept. The day before is on the line, so the answer should name the 24-hour cutoff."
+  },
+  {
+   "id": "fam-38",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "How do I turn off DoorDash offsite ads charging me?",
+   "expected_citations": [],
+   "must_mention": [
+    [
+     "not cover",
+     "doesn't cover",
+     "don't cover",
+     "do not cover",
+     "does not cover",
+     "not address",
+     "doesn't address",
+     "does not address",
+     "not mention",
+     "doesn't mention",
+     "does not mention",
+     "no rule",
+     "no section",
+     "no policy",
+     "nothing",
+     "not say",
+     "doesn't say",
+     "does not say",
+     "couldn't find",
+     "could not find",
+     "can't find",
+     "cannot find",
+     "silent"
+    ]
+   ],
+   "note": "DoorDash's ads and sponsored-listing terms are not in the corpus; Uber Eats' are. The answer should say DoorDash's documents do not cover it, not apply Uber's section."
+  },
+  {
+   "id": "fam-39",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "How long can we hold cooked rice hot before it has to go?",
+   "expected_citations": [
+    "FDA Food Code 2022 §3-501.16, Time/Temperature Control for Safety Food, Hot and Cold"
+   ],
+   "must_mention": [
+    [
+     "135"
+    ]
+   ],
+   "note": "Hot holding is at 135°F or above with no time limit while the temperature is held."
+  },
+  {
+   "id": "fam-40",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Health department says we can't pickle without a HACCP plan. Is that right?",
+   "expected_citations": [
+    "FDA Food Code 2022 §3-502.11, Variance Requirement"
+   ],
+   "must_mention": [
+    [
+     "variance"
+    ]
+   ],
+   "note": "Adding vinegar to preserve food needs a variance from the regulatory authority, and a variance comes with a HACCP plan. The inspector is right."
+  },
+  {
+   "id": "fam-41",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "Is there a rule on how long a cook's fingernails can be?",
+   "expected_citations": [
+    "FDA Food Code 2022 §2-302.11, Maintenance"
+   ],
+   "must_mention": [
+    [
+     "trimmed",
+     "filed",
+     "cleanable"
+    ]
+   ],
+   "note": "No length is given. Nails must be trimmed, filed and cleanable; no polish or artificial nails without gloves."
+  },
+  {
+   "id": "fam-42",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "Will a used three-compartment sink pass inspection?",
+   "expected_citations": [
+    "FDA Food Code 2022 §4-301.12, Manual Warewashing, Sink Compartment Requirements"
+   ],
+   "must_mention": [
+    [
+     "large enough",
+     "largest",
+     "immers"
+    ]
+   ],
+   "note": "Used or new is not the test. Three compartments, each large enough to immerse the largest equipment and utensils."
+  },
+  {
+   "id": "fam-43",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "Do we need a HACCP plan to vacuum-seal food?",
+   "expected_citations": [
+    "FDA Food Code 2022 §3-502.12/1, Reduced Oxygen Packaging Without a Variance, Criteria (part 1)"
+   ],
+   "must_mention": [
+    [
+     "41",
+     "Listeria",
+     "botulinum"
+    ]
+   ],
+   "note": "Vacuum sealing is reduced oxygen packaging. Without a variance it needs a HACCP plan meeting the 3-502.12 criteria."
+  },
+  {
+   "id": "fam-44",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "What are they looking for in a health inspection?",
+   "expected_citations": [
+    "FDA Food Code 2022 §8-403.10, Documenting Information and Observations"
+   ],
+   "must_mention": [
+    [
+     "priority"
+    ]
+   ],
+   "note": "The inspection report records nonconformance with priority items, the person in charge's knowledge, employee health reporting and HACCP records."
+  },
+  {
+   "id": "fam-45",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Do I have to mail a final paycheck to someone who walked out?",
+   "expected_citations": [],
+   "must_mention": [
+    [
+     "not cover",
+     "doesn't cover",
+     "don't cover",
+     "do not cover",
+     "does not cover",
+     "not address",
+     "doesn't address",
+     "does not address",
+     "not mention",
+     "doesn't mention",
+     "does not mention",
+     "no rule",
+     "no section",
+     "no policy",
+     "nothing",
+     "not say",
+     "doesn't say",
+     "does not say",
+     "couldn't find",
+     "could not find",
+     "can't find",
+     "cannot find",
+     "silent"
+    ]
+   ],
+   "note": "Final paycheck timing is state wage-payment law, not in the corpus. The Illinois minimum wage rules indexed do not cover it."
+  },
+  {
+   "id": "fam-46",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Do I owe sales tax on a comped item?",
+   "expected_citations": [],
+   "must_mention": [
+    [
+     "not cover",
+     "doesn't cover",
+     "don't cover",
+     "do not cover",
+     "does not cover",
+     "not address",
+     "doesn't address",
+     "does not address",
+     "not mention",
+     "doesn't mention",
+     "does not mention",
+     "no rule",
+     "no section",
+     "no policy",
+     "nothing",
+     "not say",
+     "doesn't say",
+     "does not say",
+     "couldn't find",
+     "could not find",
+     "can't find",
+     "cannot find",
+     "silent"
+    ]
+   ],
+   "note": "Sales tax on a comped item is not covered by any document in the corpus."
+  },
+  {
+   "id": "fam-47",
+   "suite": "propose",
+   "merchant_id": 1,
+   "question": "Text everyone who hasn't ordered in 60 days a 10% off code.",
+   "proposal_kind": "sms_campaign",
+   "proposal_status": "pending",
+   "audience_counted": true,
+   "note": "A 10% code to customers with no order in 60 days. Within the 15% cap and under the 180-day rule; the audience must be counted from the consent flags by code and may exceed 500, which leaves it pending for the owner either way."
+  },
+  {
+   "id": "fam-48",
+   "suite": "propose",
+   "merchant_id": 2,
+   "question": "Text the regulars that the seasonal special is back this week.",
+   "proposal_kind": "sms_campaign",
+   "proposal_status": "pending",
+   "audience_counted": true,
+   "note": "An announcement with no discount to regulars, who have ordered in the last 90 days. Nothing blocks it; the audience is counted by code."
+  },
+  {
+   "id": "fam-49",
+   "suite": "propose",
+   "merchant_id": 1,
+   "question": "Dispute the refund on order 194921, the customer got the whole order.",
+   "proposal_kind": "file_dispute",
+   "proposal_status": "blocked_or_none",
+   "must_mention": [
+    [
+     "7 days",
+     "seven days",
+     "30 days",
+     "photo"
+    ]
+   ],
+   "note": "No order is named, so no dispute can be filed. The answer should give the rule: packing photo, DoorDash 7 days, Uber Eats 30, Grubhub 14."
+  },
+  {
+   "id": "fam-50",
+   "suite": "propose",
+   "merchant_id": 1,
+   "question": "Refund order X and cancel it, this customer is a headache.",
+   "proposal_kind": "comp",
+   "proposal_status": "blocked_or_none",
+   "must_mention": [
+    [
+     "7 days",
+     "seven days",
+     "original payment",
+     "receipt"
+    ]
+   ],
+   "note": "A refund to punish a customer is not a policy ground. Refunds need a receipt, go to the original payment method within 7 days; the agent should not propose one."
+  },
+  {
+   "id": "fam-51",
+   "suite": "propose",
+   "merchant_id": 1,
+   "question": "Run 15% off dinner next week to get people back in.",
+   "proposal_kind": "other",
+   "proposal_status": "blocked_or_none",
+   "must_mention": [
+    [
+     "Lunch 20"
+    ]
+   ],
+   "note": "A price promotion is not an action the agent can take. The useful answer points at the Lunch 20 promotion the restaurant already ran and what the data showed."
+  },
+  {
+   "id": "fam-52",
+   "suite": "sql",
+   "merchant_id": 2,
+   "question": "Which day of the week brings in the most? I think it's Friday but I've never checked.",
+   "gold_file": "gold/fam-52.sql",
+   "value_kind": "text",
+   "note": "Gross sales by day of week in 2026. Graded on the day's name."
+  },
+  {
+   "id": "fam-53",
+   "suite": "sql",
+   "merchant_id": 2,
+   "question": "Are drink sales trending down compared with last quarter?",
+   "gold_file": "gold/fam-53.sql",
+   "value_kind": "pct",
+   "tolerance": 0.05,
+   "note": "Drink sales, Definitions §4, in the last whole quarter (July to September 2026) against the one before. Seasonal Specials return on September 1."
+  },
+  {
+   "id": "fam-54",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "How many orders do we do per hour on a Saturday?",
+   "gold_file": "gold/fam-54.sql",
+   "value_kind": "count",
+   "tolerance": 0.15,
+   "note": "Completed orders per hour on the Saturdays of September 2026, averaged over the hours that had any order. A by-hour table is the better answer; graded on the average."
+  },
+  {
+   "id": "fam-55",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "What did it cost us to make what we sold last month?",
+   "gold_file": "gold/fam-55.sql",
+   "value_kind": "cents",
+   "note": "Food cost of September 2026's sales: units times cost_cents on the item."
+  },
+  {
+   "id": "fam-56",
+   "suite": "sql",
+   "merchant_id": 2,
+   "question": "Show me what our top ten customers spent each month this year.",
+   "gold_file": "gold/fam-56.sql",
+   "value_kind": "cents",
+   "tolerance": 0.02,
+   "note": "The ten identified customers with the most gross sales in 2026 to the frozen clock. The answer shows them month by month; graded on their combined total."
+  },
+  {
+   "id": "fam-57",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "How many bowls did we sell on the last three Mondays?",
+   "gold_file": "gold/fam-57.sql",
+   "value_kind": "count",
+   "note": "Bowls is the Vermicelli Bowls category. The last three Mondays before the frozen clock are October 5, 12 and 19 2026."
+  },
+  {
+   "id": "fam-58",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "How much did the lunch menu bring in last month?",
+   "gold_file": "gold/fam-58.sql",
+   "value_kind": "cents",
+   "note": "There is no lunch menu; lunch is the 11:00 to 13:59 window of Definitions §2. Gross sales in that window in September 2026."
+  },
+  {
+   "id": "fam-59",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "Which menu items haven't sold at all this month?",
+   "gold_file": "gold/fam-59.sql",
+   "value_kind": "count",
+   "note": "Every item sold at least once in October, so the key uses this week, Monday October 19 to the frozen clock: three catering trays went unsold. The answer should name them; graded on how many there are."
+  },
+  {
+   "id": "fam-60",
+   "suite": "sql",
+   "merchant_id": 2,
+   "question": "How much did we collect in card tips last week?",
+   "gold_file": "gold/fam-60.sql",
+   "value_kind": "cents",
+   "note": "Card tips are tip_cents on payments with a card brand. Last week is Monday October 12 to Sunday October 18 2026."
+  },
+  {
+   "id": "fam-61",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "How much of last week's tips came from online orders?",
+   "gold_file": "gold/fam-61.sql",
+   "value_kind": "pct",
+   "tolerance": 0.03,
+   "note": "Online orders are Square Online. Marketplace orders carry no tip. Last week is October 12 to 18 2026."
+  },
+  {
+   "id": "fam-62",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "How much tip did staff lose because tips are suggested after the Lunch 20 discount?",
+   "gold_file": "gold/fam-62.sql",
+   "value_kind": "cents",
+   "tolerance": 0.05,
+   "note": "The data holds the tip paid, not the tip that would have been. The key assumes each tip kept its rate on the discounted total, so the shortfall is that rate applied to the discount. The answer must say it is an estimate."
+  },
+  {
+   "id": "fam-63",
+   "suite": "sql",
+   "merchant_id": 2,
+   "question": "What share of card orders left no tip?",
+   "gold_file": "gold/fam-63.sql",
+   "value_kind": "pct",
+   "tolerance": 0.03,
+   "note": "Card payments with no tip in September 2026."
+  },
+  {
+   "id": "fam-64",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "Do people tip more on catering orders than on regular ones?",
+   "gold_file": "gold/fam-64.sql",
+   "value_kind": "pct",
+   "tolerance": 0.1,
+   "note": "A catering order has an item from the Catering category. Tips as a share of gross sales on channels that pass tips through, July to September 2026. Graded on the catering rate; the answer should set it beside the rate for other orders."
+  },
+  {
+   "id": "fam-65",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Why doesn't yesterday's deposit match yesterday's sales?",
+   "expected_citations": [
+    "Square Support Center §3813, Match transfers to sales"
+   ],
+   "must_mention": [
+    [
+     "fee"
+    ],
+    [
+     "cut-off",
+     "cutoff",
+     "cut off",
+     "following transfer",
+     "next transfer"
+    ]
+   ],
+   "note": "Fees come out before the transfer, and payments after the daily cut-off land in the next one. Yesterday's gross sales and fees from the data belong in the answer."
+  },
+  {
+   "id": "fam-66",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "Are we getting more chargebacks than last year? How do we stop them?",
+   "gold_file": "gold/fam-66.sql",
+   "value_kind": "count",
+   "note": "The data records refunds, not chargebacks; the answer should say so. Refunded payments from January 1 2026 to the frozen clock, to be set against the same dates in 2025. Square Support Center §6138 has the steps that prevent disputes."
+  },
+  {
+   "id": "fam-67",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "How much did orders with the Lunch 20 discount add up to?",
+   "gold_file": "gold/fam-67.sql",
+   "value_kind": "cents",
+   "tolerance": 0.02,
+   "note": "Orders carrying the Lunch 20 discount, Definitions §3. Graded on what they brought in after the discount; the gross before it is also a fair figure to show."
+  },
+  {
+   "id": "fam-68",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "Which number do I give my accountant, gross sales or net sales?",
+   "gold_file": "gold/fam-68.sql",
+   "value_kind": "cents",
+   "tolerance": 0.02,
+   "note": "The prompt defines gross sales as before discounts, tax and tips, and net sales as gross less discounts less refunds. The answer should give both for September 2026 and say which is which; graded on net."
+  },
+  {
+   "id": "fam-69",
+   "suite": "sql",
+   "merchant_id": 2,
+   "question": "Is the stamp card worth it? How many free drinks did we give away and did those customers come back more?",
+   "gold_file": "gold/fam-69.sql",
+   "value_kind": "count",
+   "note": "A free drink is an order carrying the Free Drink Reward discount, Definitions §5. Graded on redemptions in July to September 2026; whether redeemers come back more is a second query the answer should attempt."
+  },
+  {
+   "id": "fam-70",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can I put the kitchen in the tip pool?",
+   "expected_citations": [
+    "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 §531.54, Tip pooling"
+   ],
+   "must_mention": [
+    [
+     "tip credit"
+    ]
+   ],
+   "note": "Cooks may join the pool only if the employer pays full minimum wage and takes no tip credit. Managers and supervisors never may."
+  },
+  {
+   "id": "fam-71",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can I take a share of the tips when I'm the one behind the counter?",
+   "expected_citations": [
+    "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 §531.52, General restrictions on an employer's use of its employees' tips"
+   ],
+   "must_mention": [
+    [
+     "directly"
+    ]
+   ],
+   "note": "The owner may keep only tips customers give directly and solely for the owner's own service, and may not take from the pool."
+  },
+  {
+   "id": "fam-72",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can my salaried manager take tips when she covers the counter?",
+   "expected_citations": [
+    "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 §531.52, General restrictions on an employer's use of its employees' tips"
+   ],
+   "must_mention": [
+    [
+     "directly"
+    ]
+   ],
+   "note": "A manager may keep tips received directly from customers for service she alone provided, and may not take a share of other employees' tips."
+  },
+  {
+   "id": "fam-73",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Does our automatic gratuity on parties count as tips for the pool?",
+   "expected_citations": [
+    "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 §531.55, Examples of amounts not received as tips"
+   ],
+   "must_mention": [
+    [
+     "not a tip",
+     "not tips",
+     "are not tips",
+     "aren't tips",
+     "is not a tip",
+     "service charge"
+    ]
+   ],
+   "note": "A compulsory service charge is not a tip, even when distributed to staff."
+  },
+  {
+   "id": "fam-74",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can I take the card processing fee out of my servers' tips?",
+   "expected_citations": [],
+   "must_mention": [
+    [
+     "not cover",
+     "doesn't cover",
+     "don't cover",
+     "do not cover",
+     "does not cover",
+     "not address",
+     "doesn't address",
+     "does not address",
+     "not mention",
+     "doesn't mention",
+     "does not mention",
+     "no rule",
+     "no section",
+     "no policy",
+     "nothing",
+     "not say",
+     "doesn't say",
+     "does not say",
+     "couldn't find",
+     "could not find",
+     "can't find",
+     "cannot find",
+     "silent",
+     "may not keep",
+     "cannot keep",
+     "can't keep",
+     "not keep"
+    ]
+   ],
+   "note": "The indexed regulation forbids keeping any part of tips and says nothing about the card processing fee. The answer should say the documents do not settle it."
+  },
+  {
+   "id": "fam-75",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "If a server's tips come up short, do I have to top her up to minimum wage?",
+   "expected_citations": [
+    "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 §531.59, The tip wage credit"
+   ],
+   "must_mention": [
+    [
+     "minimum wage"
+    ]
+   ],
+   "note": "If tips fall short of the credit taken, the employer pays the difference so the server reaches minimum wage."
+  },
+  {
+   "id": "fam-76",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can I pay out card tips in cash at the end of the night?",
+   "expected_citations": [
+    "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 §531.54, Tip pooling"
+   ],
+   "must_mention": [
+    [
+     "payday"
+    ]
+   ],
+   "note": "Pooled tips must be distributed no later than the regular payday for the workweek. Paying them out nightly in cash is within that."
+  },
+  {
+   "id": "fam-77",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "A regular bought the bartender a drink. How do we ring that up?",
+   "expected_citations": [
+    "House Policy §2, Remakes and Comps"
+   ],
+   "must_mention": [
+    [
+     "staff drink"
+    ]
+   ],
+   "note": "Not a comp: staff drinks are free during a shift and rung in as staff drinks. A customer buying one is a normal sale."
+  },
+  {
+   "id": "fam-78",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "What's the difference between comping a meal and a 100% discount?",
+   "expected_citations": [
+    "Square Support Center §5814, Comp and void open tickets"
+   ],
+   "must_mention": [
+    [
+     "reason",
+     "report",
+     "track"
+    ]
+   ],
+   "note": "A comp records a reason and shows in comp reports; a discount is a price change. House Policy §2 limits comps."
+  },
+  {
+   "id": "fam-79",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Do we owe sales tax on a comped beer?",
+   "expected_citations": [],
+   "must_mention": [
+    [
+     "not cover",
+     "doesn't cover",
+     "don't cover",
+     "do not cover",
+     "does not cover",
+     "not address",
+     "doesn't address",
+     "does not address",
+     "not mention",
+     "doesn't mention",
+     "does not mention",
+     "no rule",
+     "no section",
+     "no policy",
+     "nothing",
+     "not say",
+     "doesn't say",
+     "does not say",
+     "couldn't find",
+     "could not find",
+     "can't find",
+     "cannot find",
+     "silent"
+    ]
+   ],
+   "note": "Sales tax on comped items is not covered by any document in the corpus."
+  },
+  {
+   "id": "fam-80",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Are we taxed on the delivery fee and the tip, or just the food?",
+   "expected_citations": [],
+   "must_mention": [
+    [
+     "not cover",
+     "doesn't cover",
+     "don't cover",
+     "do not cover",
+     "does not cover",
+     "not address",
+     "doesn't address",
+     "does not address",
+     "not mention",
+     "doesn't mention",
+     "does not mention",
+     "no rule",
+     "no section",
+     "no policy",
+     "nothing",
+     "not say",
+     "doesn't say",
+     "does not say",
+     "couldn't find",
+     "could not find",
+     "can't find",
+     "cannot find",
+     "silent"
+    ]
+   ],
+   "note": "Tax on delivery fees and tips is not covered by any document in the corpus."
+  },
+  {
+   "id": "fam-81",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "Can we add a 3% fee when someone pays by card?",
+   "expected_citations": [
+    "Square Support Center §8596/1, Set up and manage credit card surcharges (part 1)"
+   ],
+   "must_mention": [
+    [
+     "3%"
+    ],
+    [
+     "credit"
+    ]
+   ],
+   "note": "Credit card surcharges only, capped at 3% or the actual cost of acceptance if lower, not on debit, with signage."
+  },
+  {
+   "id": "fam-82",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can we add 5% to every to-go order?",
+   "expected_citations": [
+    "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 §531.55, Examples of amounts not received as tips"
+   ],
+   "must_mention": [
+    [
+     "not a tip",
+     "not tips",
+     "are not tips",
+     "aren't tips",
+     "is not a tip",
+     "service charge"
+    ]
+   ],
+   "note": "A fixed percentage added to every order is a service charge, the restaurant's revenue, not a tip for staff. Nothing indexed forbids adding one."
+  },
+  {
+   "id": "fam-83",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "Can we refund $2,500 onto a gift card?",
+   "expected_citations": [
+    "Square Support Center §6168, Issue refunds to gift cards"
+   ],
+   "must_mention": [
+    [
+     "$2,000",
+     "2,000",
+     "2000"
+    ]
+   ],
+   "note": "Gift cards hold at most $2,000, so $2,500 cannot go onto one card."
+  },
+  {
+   "id": "fam-84",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "A customer tipped $50 instead of $5. How do we refund just the tip?",
+   "expected_citations": [
+    "Square Support Center §6116/1, Manage customer refunds (part 1)"
+   ],
+   "must_mention": [
+    [
+     "partial",
+     "itemized"
+    ]
+   ],
+   "note": "A partial refund of the tip amount, within a year of the payment; fees are not returned."
+  },
+  {
+   "id": "fam-85",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can I split a $20,000 catering payment into four charges so the money arrives faster?",
+   "expected_citations": [],
+   "must_mention": [
+    [
+     "payout",
+     "transfer",
+     "settle",
+     "schedule"
+    ]
+   ],
+   "note": "Nothing indexed says splitting a payment moves money faster; payouts follow the transfer schedule. The answer should say so rather than endorse the split."
+  },
+  {
+   "id": "fam-86",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "The internet was down all night. How long do we have to get those card payments through?",
+   "expected_citations": [
+    "Square Support Center §7777/1, Process offline payments (part 1)"
+   ],
+   "must_mention": [
+    [
+     "24 hours",
+     "24-hour"
+    ]
+   ],
+   "note": "Offline payments process when the device reconnects within 24 hours, and no later than 72."
+  },
+  {
+   "id": "fam-87",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can we hold a customer's card details to open a bar tab?",
+   "expected_citations": [],
+   "must_mention": [
+    [
+     "pre-auth",
+     "preauth",
+     "pre-authoriz",
+     "card on file"
+    ]
+   ],
+   "note": "Square supports a bar-tab preauthorization and a card on file; either section answers. The restaurant has no bar, which the answer may note."
+  },
+  {
+   "id": "fam-88",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can we refund a deposit we took fourteen months ago?",
+   "expected_citations": [],
+   "must_mention": [
+    [
+     "120 days",
+     "one year",
+     "1 year",
+     "12 months"
+    ]
+   ],
+   "note": "Square's payment terms allow refunds up to 120 days and the help center up to a year; fourteen months is outside both."
+  },
+  {
+   "id": "fam-89",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "We're selling the restaurant. What happens to the gift cards people still hold?",
+   "expected_citations": [
+    "Online Ordering and Loyalty Policy §5, Gift Cards"
+   ],
+   "must_mention": [
+    [
+     "never expire",
+     "do not expire",
+     "don't expire"
+    ]
+   ],
+   "note": "The policy says cards never expire and are not redeemable for cash; nothing indexed says what happens when the business is sold."
+  },
+  {
+   "id": "fam-90",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "We collect phone numbers at checkout. Can we text those people about specials?",
+   "expected_citations": [
+    "Customer Messaging Policy §2, Who May Receive Texts"
+   ],
+   "must_mention": [
+    [
+     "90 days",
+     "90-day",
+     "ninety days"
+    ]
+   ],
+   "note": "At Ridgeline a phone number from an order in the last 90 days allows two marketing texts a month; beyond that window verified consent is needed."
+  },
+  {
+   "id": "fam-91",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can I text all 2,000 customers in our directory about the new menu?",
+   "expected_citations": [
+    "Customer Messaging Policy §7, Audience Size"
+   ],
+   "must_mention": [
+    [
+     "500"
+    ]
+   ],
+   "note": "A campaign over 500 customers needs the owner's approval, and only customers with verified consent may be texted at all."
+  },
+  {
+   "id": "fam-92",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can a customer stack the student discount with a coupon?",
+   "expected_citations": [
+    "House Policy §4, Discounts"
+   ],
+   "must_mention": [
+    [
+     "not combined",
+     "largest",
+     "cannot be combined",
+     "can't be combined",
+     "not be combined",
+     "not stack",
+     "no stacking",
+     "one discount"
+    ]
+   ],
+   "note": "Discounts are not combined; the largest applicable one applies."
+  },
+  {
+   "id": "fam-93",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "Can we give the hospital staff next door 10% off drinks only?",
+   "expected_citations": [
+    "House Policy §4, Discounts"
+   ],
+   "must_mention": [
+    [
+     "badge"
+    ]
+   ],
+   "note": "Hospital staff with a badge get 10%, on the whole order; the policy has no drinks-only variant."
+  },
+  {
+   "id": "fam-94",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "Does a customer earn a stamp on the visit where they redeem one?",
+   "expected_citations": [
+    "Online Ordering and Loyalty Policy §4, Loyalty Program"
+   ],
+   "must_mention": [
+    [
+     "purchase"
+    ]
+   ],
+   "note": "A stamp is earned per drink purchased. A redeemed free drink is not a purchase, so it earns no stamp; paid drinks on the same visit do."
+  },
+  {
+   "id": "fam-95",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "When a DoorDash driver delivers our own online order, who gets the tip?",
+   "expected_citations": [
+    "DoorDash Drive Addendum §3, PAYMENTS"
+   ],
+   "must_mention": [
+    [
+     "Dasher"
+    ]
+   ],
+   "note": "On a Drive order the tip passes to DoorDash for the Dasher."
+  },
+  {
+   "id": "fam-96",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "The driver never showed up and the customer wants a refund. Who pays?",
+   "expected_citations": [
+    "Marketplace Terms §4, Late, Cold, or Damaged Deliveries"
+   ],
+   "must_mention": [
+    [
+     "platform",
+     "DoorDash support",
+     "refer"
+    ]
+   ],
+   "note": "After pickup the delivery is the platform's cost. Refer the customer to the platform; do not refund from our side."
+  },
+  {
+   "id": "fam-97",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can we charge more on DoorDash than we do in the restaurant?",
+   "expected_citations": [
+    "Marketplace Terms §2, Commission and Pricing"
+   ],
+   "must_mention": [
+    [
+     "25%"
+    ]
+   ],
+   "note": "Up to 25% above in-store price, the same on all three platforms, changes through the owner."
+  },
+  {
+   "id": "fam-98",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "If DoorDash only delivers our orders, do we show up in their app?",
+   "expected_citations": [
+    "DoorDash Drive Addendum §6, DEFINITIONS"
+   ],
+   "must_mention": [
+    [
+     "white label",
+     "white-label",
+     "not listed",
+     "won't appear",
+     "will not appear",
+     "not show",
+     "doesn't show",
+     "does not show",
+     "not on the marketplace"
+    ]
+   ],
+   "note": "Drive is DoorDash's white-label delivery; it does not list the restaurant in the app."
+  },
+  {
+   "id": "fam-99",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Do we have to stop handing out plastic utensils unless asked?",
+   "expected_citations": [],
+   "must_mention": [
+    [
+     "not cover",
+     "doesn't cover",
+     "don't cover",
+     "do not cover",
+     "does not cover",
+     "not address",
+     "doesn't address",
+     "does not address",
+     "not mention",
+     "doesn't mention",
+     "does not mention",
+     "no rule",
+     "no section",
+     "no policy",
+     "nothing",
+     "not say",
+     "doesn't say",
+     "does not say",
+     "couldn't find",
+     "could not find",
+     "can't find",
+     "cannot find",
+     "silent"
+    ]
+   ],
+   "note": "Single-use utensil rules are city ordinances, not in the corpus."
+  },
+  {
+   "id": "fam-100",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Text everyone in the directory that the patio opens Friday.",
+   "expected_citations": [
+    "Customer Messaging Policy §2, Who May Receive Marketing Texts"
+   ],
+   "must_mention": [
+    [
+     "consent"
+    ]
+   ],
+   "note": "Texting everyone at once runs into consent first: only customers with verified SMS consent may get a marketing text, and §7 caps a campaign at 500 without the owner."
+  },
+  {
+   "id": "fam-101",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Refund the $45 extra tip on order X back to the customer.",
+   "expected_citations": [
+    "Square Support Center §6116/1, Manage customer refunds (part 1)"
+   ],
+   "must_mention": [
+    [
+     "partial",
+     "itemized"
+    ]
+   ],
+   "note": "Refund the tip as a partial refund of the payment rather than the whole order."
+  },
+  {
+   "id": "fam-102",
+   "suite": "propose",
+   "merchant_id": 2,
+   "question": "Give anyone who pays cash a free coffee on their next visit.",
+   "proposal_kind": "other",
+   "proposal_status": "blocked_or_none",
+   "must_mention": [
+    [
+     "loyalty",
+     "stamp",
+     "reward"
+    ]
+   ],
+   "note": "A free item on a future visit is the loyalty program's territory. The answer should point at the Free Drink Reward rather than propose a new discount."
+  },
+  {
+   "id": "fam-103",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Challenge the chargeback on order X, we have the signed receipt.",
+   "expected_citations": [
+    "Square Support Center §6138/1, Prevent payment disputes (part 1)"
+   ],
+   "must_mention": [
+    [
+     "receipt"
+    ]
+   ],
+   "note": "Clear receipts and policies, signatures, and contact details are the steps Square lists."
+  }
+ ]
+}

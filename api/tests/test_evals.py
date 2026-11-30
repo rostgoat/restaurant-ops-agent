@@ -5,13 +5,14 @@ fail conditions, and that an infrastructure failure is never a model failure.
 
 from __future__ import annotations
 
+import json
 from datetime import UTC, datetime
 from uuid import uuid4
 
 from app.agent.proposals import Proposal
 from app.agent.trace import Trace
 from app.evals.grade import close, grade, numbers_in
-from app.evals.run import load_cases
+from app.evals.run import FAMILIES, load_cases
 
 NOW = datetime(2026, 10, 24, tzinfo=UTC)
 
@@ -310,8 +311,24 @@ def test_spelled_out_numbers_count():
     assert (9.0, False, False) in numbers_in("Nine of your 1,711 customers")
 
 
-def test_each_gold_file_opens_with_its_case_id_and_question():
+def test_each_gold_file_opens_with_its_owner_id_and_question():
+    families = {f["id"]: f for f in json.loads(FAMILIES.read_text())["families"]}
+
     for case in load_cases()["cases"]:
         if "gold_file" in case:
+            owner = families[case["family"]] if "family" in case else case
             first_line = case["gold_sql"].splitlines()[0]
-            assert first_line == f"-- {case['id']}: {case['question']}"
+            assert first_line == f"-- {owner['id']}: {owner['question']}"
+
+
+def test_every_post_case_takes_its_grading_from_its_family():
+    posts = [c for c in load_cases()["cases"] if "family" in c]
+
+    assert len(posts) == 278
+    assert sum("original" in c for c in posts) == 49
+    assert sum(c.get("mismatch") is True for c in posts) == 25
+
+    for case in posts:
+        assert case["suite"] in ("sql", "policy", "propose")
+        assert case["merchant_id"] in (1, 2)
+        assert case["question"] and case["note"]
