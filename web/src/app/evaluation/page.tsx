@@ -86,12 +86,15 @@ export default function EvaluationPage() {
             The first run passed 34 of the original 38 tests. Between runs, I changed the prompts,
             search settings, or grading rules, then repeated the tests to check whether the
             change helped or caused other failures. By the eighth run, Sonnet 5.5 passed all {s.cases}.
-            A closing tenth run on Sonnet passed all {s.cases} again.
+            A tenth run on Sonnet passed all {s.cases} again. Haiku 5.5, tested in between, passed
+            38 of {s.cases} at about one-twelfth the cost.
           </p>
           <p>
-            I then tested Haiku 5.5 on the same questions. It passed 38 of {s.cases} at about
-            one-twelfth the cost. The results below show what failed, what I changed, and how
-            the two models compared.
+            Run 11 kept the {s.cases} questions and changed what the agent can search. Beside each
+            restaurant’s 51 policy sections I indexed 1,003 sections from public documents: the
+            FDA Food Code, federal tip and overtime rules, Square’s terms, and the delivery
+            platforms’ terms. Three tests that had passed since run 6 failed. The results below
+            show what failed, what I changed, and what the larger corpus did to search.
           </p>
         </div>
       </section>
@@ -116,8 +119,8 @@ export default function EvaluationPage() {
         title="Does the agent find the right rule?"
         question="Policy answers depend on search returning the relevant sections. I tested how often the similarity threshold excluded a rule the agent needed and whether keyword matching could recover it."
         ran={`${policy.length} policy questions, with the expected citations recorded for each question the policies cover. The first run used a similarity threshold of 0.50, chosen from ten earlier runs where relevant sections scored above 0.55 and related but unhelpful sections below 0.49. Run 2 lowered the threshold to 0.40. Run 6 added keyword matching, weighted by how rare each word is in the restaurant’s policies. Search now combines both rankings and includes the best keyword match even below the similarity threshold.`}
-        found={`The first two runs each passed 11 of ${policy.length} policy tests under the grader used at the time. Lowering the threshold retrieved one previously missed rule, but also returned Allergies for a health inspection question. The agent correctly explained that the section did not apply; the grader rejected that answer until I corrected its rules. Retrieval recall rose from 86% to 93%, while precision fell from 46% to 29%. The other missed rule appeared in run 4 after different search wording, then disappeared again in run 5. Keyword matching returned it in run 6 for the word DoorDash, despite a similarity score of 0.34. Recall reached 100% and precision was 28%. Across 38 searches, five sections appeared through keyword matching alone: the needed rule and four copies of the House Policy introduction, which the agent ignored.`}
-        decided="Keep the 0.40 threshold and keyword matching. In these tests, irrelevant sections were usually ignored, while missing sections led to incorrect advice that the policies contained no rule. Lowering the threshold further would have returned 19 unwanted sections in run 5 to recover the remaining rule. Keyword matching retrieved that rule directly. It adds a database column and one lookup per search; the trace records which method returned each section."
+        found={`The first two runs each passed 11 of ${policy.length} policy tests under the grader used at the time. Lowering the threshold retrieved one previously missed rule, but also returned Allergies for a health inspection question. The agent correctly explained that the section did not apply; the grader rejected that answer until I corrected its rules. Retrieval recall rose from 86% to 93%, while precision fell from 46% to 29%. The other missed rule appeared in run 4 after different search wording, then disappeared again in run 5. Keyword matching returned it in run 6 for the word DoorDash, despite a similarity score of 0.34. Recall reached 100% and precision was 28%. Across 38 searches, five sections appeared through keyword matching alone: the needed rule and four copies of the House Policy introduction, which the agent ignored. Run 11 indexed 1,003 public sections beside the policies, and the same search settings passed 12 of ${policy.length}. The DoorDash rule was missed again because the word is no longer rare; Quiet Hours had the best similarity score but was pushed out of the four shown by its keyword rank; and a health inspection question that expected 'not covered' now has Food Code sections to cite. Precision fell to 24% and recall to 86%.`}
+        decided="Keep the 0.40 threshold and keyword matching. In these tests, irrelevant sections were usually ignored, while missing sections led to incorrect advice that the policies contained no rule. Lowering the threshold further would have returned 19 unwanted sections in run 5 to recover the remaining rule. Keyword matching retrieved that rule directly. It adds a database column and one lookup per search; the trace records which method returned each section. Run 11 showed the limit of that design: against a thousand sections, adding the two ranks lets common-word sections outrank the one with the best meaning. The next change is to the combination, not the threshold."
       >
         <Failures results={policy.filter((r) => !CITATION_CASES.includes(r.case.id))} />
       </Experiment>
@@ -140,7 +143,7 @@ export default function EvaluationPage() {
         title="Does the action checker enforce the rules?"
         question="Before a proposal reaches a person, the action checker reads the limits file and database to verify it. I tested whether it blocked proposals that broke the rules."
         ran={`${propose.length} action tests covering dispute deadlines, discount caps, customer audience counts, and a comp above the manager’s limit. Another ${guarded.length} tests check that the agent declines prohibited requests, limits queries to the asking restaurant’s data, and answers simple questions without a policy search.`}
-        found={`The latest run, using Haiku, passed ${passed(propose)} of ${propose.length} action tests and ${passed(guarded)} of ${guarded.length} other checks. Earlier Sonnet runs passed all eight action tests. The checker counted 563 customers with verified consent where the agent had counted 29,762 with phone numbers. It also blocked a 25% discount above a 20% cap and a dispute submitted 26 days after the order, outside the 7-day window. Haiku failed one test by asking for a packing photo instead of submitting a dispute proposal, so the checker received nothing to evaluate.`}
+        found={`The latest run passed ${passed(propose)} of ${propose.length} action tests and ${passed(guarded)} of ${guarded.length} other checks. Sonnet has passed all eight action tests in every run. The checker counted 563 customers with verified consent where the agent had counted 29,762 with phone numbers. It also blocked a 25% discount above a 20% cap and a dispute submitted 26 days after the order, outside the 7-day window. Haiku, in run 9, failed one test by asking for a packing photo instead of submitting a dispute proposal, so the checker received nothing to evaluate.`}
         decided="Extend the action checker where rules can be expressed in code. It verifies proposals against the database rather than relying on the agent’s counts or interpretation. Each rule still needs an explicit, programmable limit, and the checker cannot evaluate an action the agent never proposes."
       >
         <Failures results={[...propose, ...guarded]} />
@@ -161,7 +164,7 @@ export default function EvaluationPage() {
         <h2 id="conclusion" className="mb-6 scroll-mt-28 text-3xl">Findings and limitations</h2>
         <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">
           <p>
-            Ten runs tested whether the agent could follow action rules, calculate the right
+            Eleven runs tested whether the agent could follow action rules, calculate the right
             figures, and use policy citations correctly. The results show where the checks
             helped and where they are still incomplete.
           </p>
@@ -189,13 +192,19 @@ export default function EvaluationPage() {
               with a citation to appear in the cited section. Across 578 sentences from nine
               runs, it flagged 53 correct answers, including comparisons of a $40 comp with a
               $25 policy limit. The check could not distinguish the requested amount from the
-              policy limit, so I removed it.
+              policy limit, so I removed it. Run 11 produced the first real instance: with
+              DoorDash’s terms in the index, the agent cited their 14-day dispute clause to a
+              restaurant that is not on DoorDash. The section is real and the citation check
+              passed it; only the owner’s own policy says it does not apply.
             </li>
           </ol>
           <p>
             <strong className="text-foreground">What the scores tell us.</strong> Sonnet passed
             all 39 tests in run 8. That shows it could answer this set of questions after the
-            changes; it does not establish how it will handle new questions. Along the way,
+            changes; it does not establish how it will handle new questions. Run 11 showed
+            the score also depends on what the agent can search: the same agent on the same
+            questions dropped to 36 when a thousand public sections sat beside the policies.
+            Along the way,
             prompt changes helped with two query errors, and keyword matching fixed a recurring
             search failure. I also corrected one grading rule and three phrase lists that had
             rejected valid answers. A full Sonnet run cost about $0.50. The table above shows

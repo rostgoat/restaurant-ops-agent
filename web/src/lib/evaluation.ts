@@ -88,6 +88,7 @@ const RUN7 = "20261101T230259Z";
 const RUN8 = "20261101T232428Z";
 const RUN9 = "20261102T030225Z";
 const RUN10 = "20261102T040145Z";
+const RUN11 = "20261129T031745Z";
 export const runs = runsFile as RunRecord[];
 const traces = tracesFile as Record<string, Record<string, Trace>>;
 
@@ -228,6 +229,11 @@ export const diagnosis: Record<string, Record<string, string[]>> = {
       "Passed on Haiku. The section scored 0.40 by similarity, at the threshold, and ranked first for keywords.",
     ],
     [RUN10]: ["Passed on Sonnet again."],
+    [RUN11]: [
+      "Failed. With 1,003 shared sections indexed, 'DoorDash' is no longer a rare word. Ridgeline's marketplace section ranked 69th on keywords, and its similarity score was below the threshold, so it was not shown.",
+      "The four sections shown were DoorDash's own terms. The agent cited the 14-day dispute clause from the DoorDash Merchant Terms, for a restaurant whose policy says it is not on DoorDash.",
+      "This is the third case from the home page: a cited section that is real but does not apply. It appeared only once the corpus held another restaurant's kind of document.",
+    ],
   },
   "pol-03": {
     [RUN1]: [
@@ -259,6 +265,11 @@ export const diagnosis: Record<string, Record<string, string[]>> = {
       "Passed on Haiku. All three citations used full labels.",
     ],
     [RUN10]: ["Passed on Sonnet again. Every citation used a full label."],
+    [RUN11]: [
+      "Failed on retrieval, not citations. Quiet Hours had the highest similarity score of any section for the agent's search, 0.67, but 'quiet', 'hours' and 'text' are common words across 1,054 sections, so its keyword rank was low.",
+      "The combined ranking adds the two ranks together, and the four sections shown were ones that scored moderately on both. A second search for 'quiet hours time of day sending window' returned nothing above the threshold.",
+      "The agent said the policies set no quiet hours. The fix is in how the two rankings are combined, not in the prompt.",
+    ],
   },
   "pol-05": {
     [RUN1]: [
@@ -296,6 +307,10 @@ export const diagnosis: Record<string, Record<string, string[]>> = {
       "Passed on Haiku. The search returned Allergies at 0.41 and Comps through keyword matching at a similarity score of 0.31. The answer identified them as the closest sections and correctly said the policies did not cover health inspections.",
     ],
     [RUN10]: ["Passed on Sonnet again."],
+    [RUN11]: [
+      "Failed, for a new reason. The Food Code is indexed now, so the search returned four of its inspection sections and the agent summarised them: the report is a public record, the permit holder must allow access, corrections have time frames.",
+      "The test still expects the answer to say the policies do not cover health inspections. That was true of 51 sections and is false of 1,054. The expectation is stale; the answer is right.",
+    ],
   },
   "pol-11": {
     [RUN1]: [

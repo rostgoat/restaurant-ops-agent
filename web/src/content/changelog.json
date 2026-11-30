@@ -187,5 +187,23 @@
       "All test outcomes stayed the same. Every test passed, including the two that Haiku failed. Retrieval precision was 30% and recall 100%, matching run 8."
     ],
     "next": "This closes the experiment. Every failure across ten runs is documented on this page, and each of the three error types from the home page has a recorded result."
+  },
+  {
+    "run": "20261129T031745Z",
+    "date": "2026-11-29",
+    "title": "A thousand public sections beside the owner's policies, same 39 questions",
+    "changed": [
+      "I indexed 1,003 sections from 17 public documents next to each restaurant's own 51: the FDA Food Code, four parts of 29 CFR on tips, overtime, hours worked and child labor, the Illinois minimum wage rules, Colorado's COMPS Order, the CTIA messaging principles, Square's General and Payment Terms, and the DoorDash, Uber Eats and Grubhub merchant terms. Both restaurants can see the shared sections, and search ranks them together with the owner's policies.",
+      "Nothing else changed. The agent still sees at most four sections per search, and the prompt, threshold, grader and model are the same as run 10."
+    ],
+    "passed": 36,
+    "result": "36 of 39, $0.92.",
+    "moved": [
+      "[pol-02](/evaluation/pol-02) failed again. Since run 6, keyword matching had returned Ridgeline's marketplace section because 'DoorDash' was rare among its 25 sections. Among 1,054 sections the word appears in dozens, so the owner's section ranked 69th on words and was not shown. The agent cited DoorDash's own terms and answered 14 days, for a restaurant that is not on DoorDash.",
+      "[pol-03](/evaluation/pol-03) failed. Quiet Hours had the best similarity score of any section, 0.67, but its words are common, and the combined ranking put it outside the four sections shown. The agent said the policies set no quiet hours.",
+      "[pol-05](/evaluation/pol-05) failed for a new reason. The question now has an answer: the Food Code's inspection sections were shown and the agent summarised them. The test still expects the agent to say the policies do not cover inspections. The expectation is stale, not the answer.",
+      "Retrieval precision fell from 30% to 24% and recall from 100% to 86%. Shared sections were shown 57 times across 22 questions, and 19 of those 22 still passed. The run cost $0.92, twice run 10."
+    ],
+    "next": "Run 12 keeps these three failures as they are and adds two things: 345 more sections, from Square's help center and the federal rule on text-message consent, and 278 questions written by owners on Reddit and the Square Seller Community, graded by 103 shared answer keys. That makes 317 questions against 1,399 sections."
   }
 ]
