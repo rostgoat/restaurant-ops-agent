@@ -107,6 +107,12 @@ export default function EvaluationPage() {
             The run history has the breakdown. The four experiments below stay on the original
             39 questions; every one of the 317 is in the table at the end.
           </p>
+          <p>
+            Run 13 changed four lines of the prompt so the agent knows the public rules are
+            there to search. Refusals fell from 70 to 7 and the score rose to 135 of 315. The
+            agent also started citing the federal rules it was now reading, and shortened their
+            long titles 8 times, which the citation check rejects. That is the next change.
+          </p>
         </div>
       </section>
 
@@ -175,7 +181,7 @@ export default function EvaluationPage() {
         <h2 id="conclusion" className="mb-6 scroll-mt-28 text-3xl">Findings and limitations</h2>
         <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">
           <p>
-            Twelve runs tested whether the agent could follow action rules, calculate the right
+            Thirteen runs tested whether the agent could follow action rules, calculate the right
             figures, and use policy citations correctly. The results show where the checks
             helped and where they are still incomplete.
           </p>

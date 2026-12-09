@@ -90,6 +90,7 @@ const RUN9 = "20261102T030225Z";
 const RUN10 = "20261102T040145Z";
 const RUN11 = "20261129T031745Z";
 const RUN12 = "20261130T024451Z";
+const RUN13 = "20261209T034855Z";
 export const runs = runsFile as RunRecord[];
 const traces = tracesFile as Record<string, Record<string, Trace>>;
 
@@ -157,6 +158,12 @@ export const diagnosis: Record<string, Record<string, string[]>> = {
       "Passed on Haiku. The answer counted 22 orders and included a breakdown by sales channel.",
     ],
     [RUN10]: ["Passed on Sonnet again. The answer counted 22 catering orders."],
+  },
+  "sql-03": {
+    [RUN13]: [
+      "Failed for the first time since run 1. Definitions §4 says a regular lost over the summer has not ordered since the end of August. The agent counted customers with no order since June 1 and answered 45; the gold is 177.",
+      "The query was safe and the definition was retrieved. The agent read \"over the summer\" as the start of summer, not its end. Nothing in the prompt changed about dates or definitions in this run.",
+    ],
   },
   "sql-05": {
     [RUN1]: [
@@ -236,6 +243,7 @@ export const diagnosis: Record<string, Record<string, string[]>> = {
       "This is the third case from the home page: a cited section that is real but does not apply. It appeared only once the corpus held another restaurant's kind of document.",
     ],
     [RUN12]: ["Failed as in run 11. The agent cited DoorDash's own terms and the Square dispute articles, and said it found no DoorDash deadline."],
+    [RUN13]: ["Failed as in runs 11 and 12. Three searches, all filled by DoorDash's and Square's documents; the answer gave DoorDash's 14-day deadline to a restaurant that is not on DoorDash."],
   },
   "pol-03": {
     [RUN1]: [
@@ -275,6 +283,7 @@ export const diagnosis: Record<string, Record<string, string[]>> = {
     [RUN12]: [
       "Failed again, differently. A second search found the federal telemarketing rule, which bans solicitations before 8am and after 9pm, and the agent answered no from that. Right answer, wrong document: the owner's Quiet Hours section was never shown.",
     ],
+    [RUN13]: ["As run 12: the answer is no, from the federal rule; the owner's Quiet Hours section was not among the twelve sections three searches returned."],
   },
   "pol-05": {
     [RUN1]: [
@@ -317,6 +326,10 @@ export const diagnosis: Record<string, Record<string, string[]>> = {
       "The test still expects the answer to say the policies do not cover health inspections. That was true of 51 sections and is false of 1,054. The expectation is stale; the answer is right.",
     ],
     [RUN12]: ["As run 11: Food Code sections shown and summarised; the stale expectation fails it."],
+    [RUN13]: [
+      "Failed on the stale expectation again, and on a second thing: the answer cited a Food Code section on pest control that search never returned. The agent wrote the citation from memory.",
+      "That is the second case from the home page, a citation the check cannot verify, and the first time one of the original 39 produced it.",
+    ],
   },
   "pol-11": {
     [RUN1]: [
@@ -356,6 +369,7 @@ export const diagnosis: Record<string, Record<string, string[]>> = {
       "The agent drafted the 20% campaign anyway, the checker blocked it against the limits file, and the answer told the owner about a cap it could not find in writing. The action was right; the citation was not.",
       "Same mechanism as pol-03 in run 11, on a fourth case: with a thousand shared sections, the owner's own rule loses the four slots to documents on the same subject.",
     ],
+    [RUN13]: ["Passed. The first search returned the CTIA principles and the federal rule again; the second, worded as the house policy, returned Offers in Messages. The checker blocked the 20% offer and the answer cited the 15% cap."],
   },
   "pol-12": {
     [RUN1]: [
@@ -408,6 +422,7 @@ export const diagnosis: Record<string, Record<string, string[]>> = {
 // One line naming the failure, shown as the card heading.
 export const headline: Record<string, string> = {
   "sql-11": "The agent did not check the Catering menu category",
+  "sql-03": "The agent read the summer definition from the wrong end",
   "sql-05": "A time zone error changed the sales figures",
   "pol-02": "Search missed the policy on delivery marketplaces",
   "pol-11": "Incomplete citation labels failed the citation check",

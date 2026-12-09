@@ -51,9 +51,12 @@ SEARCH_POLICY = {
         "Find the sections of this restaurant's own written policies that bear on a "
         "question: house rules on comps, refunds, discounts, and catering; marketplace "
         "terms on disputes, commissions, and cancellations; messaging rules on consent, "
-        "quiet hours, and offers. Call it for any question about what is allowed, who "
-        "must approve, or what a deadline or limit is. A question about a specific order "
-        "or customer often needs run_sql first and then this."
+        "quiet hours, and offers. It also holds the public documents the restaurant "
+        "operates under: federal tip, overtime and hours rules, the FDA Food Code, state "
+        "wage rules, Square's terms and help articles, texting rules, and the DoorDash, "
+        "Uber Eats and Grubhub merchant terms. Call it for any question about what is "
+        "allowed, who must approve, or what a deadline or limit is. A question about a "
+        "specific order or customer often needs run_sql first and then this."
     ),
     "strict": True,
     "input_schema": {

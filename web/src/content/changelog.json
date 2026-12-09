@@ -227,5 +227,25 @@
       "Retrieval precision 12.5%, recall 41%. Median cost per answer $0.019, up from $0.016."
     ],
     "next": "Four candidates, one per run: the scope sentence in the prompt, so a law question gets a search before a refusal; shorter titles for the CFR documents, so the label the model writes is the label we store; keys written per post where the post asks something other than its family; and the way the two rankings are combined. The 278 posts stay as they are."
+  },
+  {
+    "run": "20261209T034855Z",
+    "date": "2026-12-09",
+    "title": "The prompt names the public rules the agent can search",
+    "changed": [
+      "In run 12 the agent refused 70 of the 278 posts, 63 of them without a single search, and 23 of those were questions on tip law or the Food Code that the indexed documents answer. The prompt's first line said the agent answers questions about \"sales data and written policies\", and the search tool's description said the same, so a law question looked out of scope.",
+      "Four edits, nothing else. The first line now also names the public rules the restaurant operates under. The decline rule says to decline only when neither the data nor the documents cover the question. The Policies paragraph lists what the shared documents are and ends with \"Search before you decline.\" The search tool's description carries the same list.",
+      "Checked first on the 23 refused law posts alone: all 23 searched, 22 answered, 8 passed. The one still refused was a post about a newspaper article, which should be refused."
+    ],
+    "passed": 135,
+    "result": "135 of 315, $8.80. Two requests hit the six-tool cap and are excluded.",
+    "moved": [
+      "Refusals among the 278 posts fell from 70 to 7. The 7 are posts about a franchise in Canada, a toy store, an HR decision, a newspaper article and a chat thread, and five of them are in the mismatch slice. Law and Food Code posts went from 14 of 49 passing to 18, and from 23 refused to 2.",
+      "39 posts moved from fail to pass, 19 of them former refusals. 21 moved from pass to fail on the same question and the same corpus: 10 cited a different section than in run 12, 4 gave a different figure, 4 used different words. A model answering prose questions does not give the same answer twice, so a single flip is noise until it repeats.",
+      "[pol-11](/evaluation/pol-11) passed again: the second search found Offers in Messages. [sql-03](/evaluation/sql-03) failed for the first time since run 1. Definitions §4 says a lost regular has not ordered since the end of August; the agent counted from June 1 and answered 45 instead of 177.",
+      "The agent cited a label that search never showed 14 times, up from 7, because it cites the CFR more now that it answers law questions. In 8 of the 14 it cut the document title to \"29 CFR Part 531\". [pol-05](/evaluation/pol-05) cited a Food Code section on pest control from memory.",
+      "The cost per answer rose to $0.022 because a refusal is one short line and an answer is not. Precision 9.8%, recall 52%."
+    ],
+    "next": "Run 14 shortens the CFR document titles so the label the model writes matches the one stored. After that, the grader: the must-mention word lists on prose rules go, and a judge model reads those answers against one question per case, calibrated first on answers I grade by hand."
   }
 ]
