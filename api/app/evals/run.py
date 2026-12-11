@@ -33,6 +33,7 @@ from app.sql.execute import PostgresRunner
 from app.sql.guard import guard
 
 from .grade import Grade, grade, trace_from_json
+from .judge import Judge, section_bodies
 
 ROOT = Path(__file__).resolve().parents[3]
 CASES = ROOT / "api" / "evals" / "cases.json"
@@ -91,6 +92,7 @@ def run_case(
     runner: PostgresRunner,
     policies: PostgresPolicySearch,
     checker: ProposalChecker,
+    judge: Judge,
     settings: Settings,
     now: datetime,
 ) -> dict[str, Any]:
@@ -106,7 +108,7 @@ def run_case(
         now=now,
     )
     served = trace.model
-    g: Grade = grade(case, trace, gold)
+    g: Grade = grade(case, trace, gold, judge)
 
     if trace.status != "error" and served != settings.model:
         g = Grade("error", [f"served by {served}, not {settings.model}"])
@@ -156,11 +158,23 @@ def summarise(
         "errors": len(errors),
         "suites": suites,
         "cost_total_usd": round(sum(r["trace"]["cost_usd"] for r in results), 4),
+        "judge": _judge_metrics(results),
         "cost_per_answered_median_usd": round(statistics.median(costs), 4) if costs else None,
         "cost_per_answered_p90_usd": round(_p(costs, 0.9), 4) if costs else None,
         "latency_median_ms": int(statistics.median(latencies)) if latencies else None,
         "latency_p90_ms": int(_p(latencies, 0.9)) if latencies else None,
         "retrieval": retrieval,
+    }
+
+
+def _judge_metrics(results: list[dict[str, Any]]) -> dict[str, Any]:
+    verdicts = [r["grade"]["judge"] for r in results if r["grade"].get("judge")]
+
+    return {
+        "model": verdicts[0]["model"] if verdicts else None,
+        "calls": len(verdicts),
+        "failed": sum(v["outcome"] == "fail" for v in verdicts),
+        "cost_usd": round(sum(v["cost_usd"] for v in verdicts), 4),
     }
 
 
@@ -228,7 +242,7 @@ def _jsonable(value: Any) -> Any:
     return str(value)
 
 
-def regrade(path: Path, cases: dict[str, Any]) -> None:
+def regrade(path: Path, cases: dict[str, Any], judge: Judge) -> None:
     run = json.loads(path.read_text())
     by_id = {c["id"]: c for c in cases["cases"]}
     settings = Settings(
@@ -241,7 +255,7 @@ def regrade(path: Path, cases: dict[str, Any]) -> None:
 
         if r["trace"].get("status") == "error" and not r["trace"].get("steps"):
             continue
-        g = grade(case, trace_from_json(r["trace"]), r.get("gold"))
+        g = grade(case, trace_from_json(r["trace"]), r.get("gold"), judge)
         r["grade"] = asdict(g) | {"expected": _jsonable(g.expected), "found": _jsonable(g.found)}
     summary = summarise(run["results"], cases, settings)
     summary["ran_at"] = run["summary"]["ran_at"]
@@ -336,6 +350,8 @@ def write_run(run: dict[str, Any], *, site_copy: bool) -> Path:
 def print_summary(s: dict[str, Any], path: Path) -> None:
     print(f"\n{s['passed']}/{s['scored']} passed, {s['errors']} errors")
     print(f"${s['cost_total_usd']} total, median ${s['cost_per_answered_median_usd']} per answer")
+    j = s["judge"]
+    print(f"  judge {j['model']}: {j['calls']} calls, {j['failed']} failed, ${j['cost_usd']}")
     print(f"p50 {s['latency_median_ms']} ms, p90 {s['latency_p90_ms']} ms")
 
     for suite, v in s["suites"].items():
@@ -352,9 +368,11 @@ def main() -> None:
         sys.exit("set EVAL_DATABASE_URL or pass --dsn")
     cases = load_cases()
     selected = [c for c in cases["cases"] if not args.only or c["id"] in args.only]
+    client = anthropic.Anthropic()
+    judge = Judge(client, section_bodies(ROOT / "data" / "policies", ROOT / "data" / "corpus"))
 
     if args.regrade:
-        regrade(args.regrade, cases)
+        regrade(args.regrade, cases, judge)
 
         return
     runner = PostgresRunner(args.dsn)
@@ -368,10 +386,11 @@ def main() -> None:
         selected,
         args.reps,
         settings,
-        client=anthropic.Anthropic(),
+        client=client,
         runner=runner,
         policies=PostgresPolicySearch(args.dsn, OpenAIEmbedder(os.environ["OPENAI_API_KEY"])),
         checker=ProposalChecker(load_limits(ROOT / "data" / "policies"), runner),
+        judge=judge,
         now=datetime.fromisoformat(cases["frozen_now"].replace("Z", "+00:00")),
     )
     summary = summarise(results, cases, settings)

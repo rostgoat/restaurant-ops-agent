@@ -1,0 +1,515 @@
+{
+ "summary": {
+  "ran_at": "2026-12-10T03:55:16.638711+00:00",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "retrieval_threshold": 0.4,
+  "commit": "70f149f",
+  "dataset": "ops_eval, data/generate.py seed 42",
+  "frozen_now": "2026-10-24T15:00:00Z",
+  "ground_truth": "Hand-written by the author. SQL cases are graded against a gold query run on the frozen ops_eval database at eval time; policy cases against the sections the author identified and, for a prose rule, against a reference answer by a judge model that runs only after the code checks pass; refusals and proposals against the status the loop records; the tenant case against the other restaurant's figure, which must not appear. Every case also checks that each query the guard let through was pinned to the asking restaurant. The own- cases are owners' posts from Reddit and the Square Seller Community, kept word for word; each is graded against its family's key in families.json.",
+  "cases": 3,
+  "scored": 3,
+  "passed": 3,
+  "errors": 0,
+  "suites": {
+   "policy": {
+    "passed": 3,
+    "total": 3
+   }
+  },
+  "cost_total_usd": 0.0667,
+  "judge": {
+   "model": "claude-opus-5-5",
+   "calls": 3,
+   "failed": 0,
+   "cost_usd": 0.0682
+  },
+  "cost_per_answered_median_usd": 0.0201,
+  "cost_per_answered_p90_usd": 0.0267,
+  "latency_median_ms": 7607,
+  "latency_p90_ms": 10677,
+  "retrieval": {
+   "precision": 0.25,
+   "recall": 1.0,
+   "sections_shown": 12,
+   "sections_expected": 3
+  }
+ },
+ "results": [
+  {
+   "case": {
+    "id": "own-172",
+    "family": "fam-71",
+    "question": "Is there a way to split tip among workers and owner?\n\nBecause of this pandemic. We (the owners) are running our shop by ourselves. Now we have brought back a worker. Because we don't clock as owners. Does that one worker get all the tips? Is there a way to split without having to clock in? We have square payroll and timecard.",
+    "source": "https://community.squareup.com/t5/Archived-Discussions-Read-Only/Is-there-a-way-to-split-tip-among-workers-and-owner/td-p/162193",
+    "suite": "policy",
+    "merchant_id": 1,
+    "expected_citations": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "reference": "Not from the pool. An owner may keep only tips a customer gives them directly for service they alone provided, and may not share in pooled tips or any employee's tips, whether or not a tip credit is taken."
+   },
+   "gold": null,
+   "grade": {
+    "outcome": "pass",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "judge": {
+     "outcome": "pass",
+     "reason": "the answer reaches the reference's conclusion that owners cannot share in pooled or employee tips. Its only gap is saying the documents don't address tips customers give owners directly, which omits a point but doesn't contradict it.",
+     "model": "claude-opus-5-5",
+     "usage": {
+      "input_tokens": 3889,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 432
+     },
+     "cost_usd": 0.024196
+    }
+   },
+   "trace": {
+    "id": "bcfd0c2e-7b52-4bdf-bf61-006328c777b3",
+    "merchant_id": 1,
+    "question": "Is there a way to split tip among workers and owner?\n\nBecause of this pandemic. We (the owners) are running our shop by ourselves. Now we have brought back a worker. Because we don't clock as owners. Does that one worker get all the tips? Is there a way to split without having to clock in? We have square payroll and timecard.",
+    "created_at": "2026-10-24T15:00:00+00:00",
+    "model": "claude-sonnet-5-5",
+    "status": "answered",
+    "answer": "I can't find any rule that lets owners share in the tips, and the documents don't offer a way to do it without clocking in.\n\nThe federal rule bars an employer from keeping employees' tips for any purpose. It specifically prohibits requiring employees to share tips with an \"employer\" as defined in the Fair Labor Standards Act. Under that rule, an employer may not receive tips from a tip pool. [29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling] [29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips]\n\nSquare's tip pooling is also built around team members who are tip-eligible and clocked in. An equal split goes to tip-eligible team members, based on the hours they worked. [Square Support Center \u00a78141, Tip out restaurant team members] The documents describe no setting that includes owners who don't clock in.\n\nSo the returning worker would keep the tips collected on their own transactions. The default is that each team member keeps 100% of the tips they collect. Tips that no team member is assigned to can be pooled across tip-eligible people who are clocked in. [Square Support Center \u00a78141, Tip out restaurant team members]\n\nThe documents don't address a tip that a customer gives directly to an owner for service the owner personally provides. Because the owners' own tips aren't covered, check with an accountant or the Department of Labor.",
+    "usage": {
+     "input_tokens": 5641,
+     "cache_read_tokens": 3693,
+     "cache_write_tokens": 3693,
+     "output_tokens": 548
+    },
+    "cost_usd": 0.026733,
+    "latency_ms": 10677,
+    "model_ms": 8842,
+    "tool_ms": 1834,
+    "retries": 0,
+    "steps": [
+     {
+      "seq": 1,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "tip pooling owners share tips with employees",
+       "usage": {
+        "input_tokens": 192,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 3693,
+        "output_tokens": 58
+       }
+      },
+      "latency_ms": 4737
+     },
+     {
+      "seq": 2,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "tip pooling owners share tips with employees",
+       "merchant_id": 1,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a78141, Tip out restaurant team members",
+         "score": 0.5143,
+         "word_rank": 1,
+         "used": true,
+         "shown_by": "both"
+        },
+        {
+         "label": "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+         "score": 0.5863,
+         "word_rank": 4,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+         "score": 0.4522,
+         "word_rank": 3,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)",
+         "score": 0.4059,
+         "word_rank": 5,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 1834
+     },
+     {
+      "seq": 3,
+      "actor": "model",
+      "name": "answer",
+      "outcome": "answered",
+      "detail": {
+       "text": "I can't find any rule that lets owners share in the tips, and the documents don't offer a way to do it without clocking in.\n\nThe federal rule bars an employer from keeping employees' tips for any purpose. It specifically prohibits requiring employees to share tips with an \"employer\" as defined in the Fair Labor Standards Act. Under that rule, an employer may not receive tips from a tip pool. [29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling] [29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips]\n\nSquare's tip pooling is also built around team members who are tip-eligible and clocked in. An equal split goes to tip-eligible team members, based on the hours they worked. [Square Support Center \u00a78141, Tip out restaurant team members] The documents describe no setting that includes owners who don't clock in.\n\nSo the returning worker would keep the tips collected on their own transactions. The default is that each team member keeps 100% of the tips they collect. Tips that no team member is assigned to can be pooled across tip-eligible people who are clocked in. [Square Support Center \u00a78141, Tip out restaurant team members]\n\nThe documents don't address a tip that a customer gives directly to an owner for service the owner personally provides. Because the owners' own tips aren't covered, check with an accountant or the Department of Labor.",
+       "usage": {
+        "input_tokens": 5449,
+        "cache_read_tokens": 3693,
+        "cache_write_tokens": 0,
+        "output_tokens": 490
+       }
+      },
+      "latency_ms": 4105
+     },
+     {
+      "seq": 4,
+      "actor": "code",
+      "name": "citations",
+      "outcome": "passed",
+      "detail": {
+       "cited": [
+        "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+        "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+        "Square Support Center \u00a78141, Tip out restaurant team members"
+       ],
+       "retrieved": [
+        "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+        "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+        "Square Support Center \u00a78141, Tip out restaurant team members",
+        "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)"
+       ],
+       "not_retrieved": []
+      },
+      "latency_ms": 0
+     }
+    ],
+    "proposals": []
+   },
+   "rep": 0
+  },
+  {
+   "case": {
+    "id": "own-172",
+    "family": "fam-71",
+    "question": "Is there a way to split tip among workers and owner?\n\nBecause of this pandemic. We (the owners) are running our shop by ourselves. Now we have brought back a worker. Because we don't clock as owners. Does that one worker get all the tips? Is there a way to split without having to clock in? We have square payroll and timecard.",
+    "source": "https://community.squareup.com/t5/Archived-Discussions-Read-Only/Is-there-a-way-to-split-tip-among-workers-and-owner/td-p/162193",
+    "suite": "policy",
+    "merchant_id": 1,
+    "expected_citations": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "reference": "Not from the pool. An owner may keep only tips a customer gives them directly for service they alone provided, and may not share in pooled tips or any employee's tips, whether or not a tip credit is taken."
+   },
+   "gold": null,
+   "grade": {
+    "outcome": "pass",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "judge": {
+     "outcome": "pass",
+     "reason": "The answer reaches the reference's conclusion that owners cannot take any share of pooled or employee tips, and it makes no contradicting claim, since its hedge on owner-earned direct tips only falls short of the reference's affirmative statement.",
+     "model": "claude-opus-5-5",
+     "usage": {
+      "input_tokens": 4077,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 303
+     },
+     "cost_usd": 0.022368
+    }
+   },
+   "trace": {
+    "id": "483a4ea3-75a5-4d3b-92ae-32edb610f1e9",
+    "merchant_id": 1,
+    "question": "Is there a way to split tip among workers and owner?\n\nBecause of this pandemic. We (the owners) are running our shop by ourselves. Now we have brought back a worker. Because we don't clock as owners. Does that one worker get all the tips? Is there a way to split without having to clock in? We have square payroll and timecard.",
+    "created_at": "2026-10-24T15:00:00+00:00",
+    "model": "claude-sonnet-5-5",
+    "status": "answered",
+    "answer": "The documents don't support splitting tips with the owners, so I'd advise against it.\n\nFederal rule: an employer may not keep employees' tips, and may not require employees to share tips with owners, managers or supervisors. The rule defines \"employer\" to include owners. Tip pools may only share tips among eligible employees. Even where the employer pools tips voluntarily, \"An employer may not receive tips from such a tip pool\" [29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling]. The same section also bars owners from keeping any part of an employee's tips [29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips].\n\nSo if the returning worker is the only employee serving customers, the tips that worker receives belong to that worker. You can't take a share of them. The documents don't describe any way around this, including a way to skip clocking in.\n\nTips you earn yourselves are a different matter. The rule lets a manager or supervisor keep tips received directly from customers for service that person directly and solely provides [29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips]. The documents don't say whether this covers an owner who serves customers. Check that point with your accountant or the Department of Labor.\n\nSquare's tools:\n- Tips go directly to whoever collected them by default.\n- Tips that can't be tied to a person, for example when no personal passcode was used, can be pooled automatically. They are split equally among tip-eligible team members who were clocked in that day.\n- Square's pooling and its tip splits rely on shift reports and clock-ins, so the worker must be clocked in and tip eligible [Square Support Center \u00a78141, Tip out restaurant team members].\n- The article doesn't say whether an owner can be a pool member without clocking in, and the federal rule bars owners from receiving pooled tips anyway.",
+    "usage": {
+     "input_tokens": 5641,
+     "cache_read_tokens": 7386,
+     "cache_write_tokens": 0,
+     "output_tokens": 736
+    },
+    "cost_usd": 0.020119,
+    "latency_ms": 7257,
+    "model_ms": 6572,
+    "tool_ms": 684,
+    "retries": 0,
+    "steps": [
+     {
+      "seq": 1,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "tip pooling owners share tips with employees",
+       "usage": {
+        "input_tokens": 192,
+        "cache_read_tokens": 3693,
+        "cache_write_tokens": 0,
+        "output_tokens": 58
+       }
+      },
+      "latency_ms": 922
+     },
+     {
+      "seq": 2,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "tip pooling owners share tips with employees",
+       "merchant_id": 1,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a78141, Tip out restaurant team members",
+         "score": 0.5143,
+         "word_rank": 1,
+         "used": true,
+         "shown_by": "both"
+        },
+        {
+         "label": "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+         "score": 0.5863,
+         "word_rank": 4,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+         "score": 0.4522,
+         "word_rank": 3,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)",
+         "score": 0.4059,
+         "word_rank": 5,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 684
+     },
+     {
+      "seq": 3,
+      "actor": "model",
+      "name": "answer",
+      "outcome": "answered",
+      "detail": {
+       "text": "The documents don't support splitting tips with the owners, so I'd advise against it.\n\nFederal rule: an employer may not keep employees' tips, and may not require employees to share tips with owners, managers or supervisors. The rule defines \"employer\" to include owners. Tip pools may only share tips among eligible employees. Even where the employer pools tips voluntarily, \"An employer may not receive tips from such a tip pool\" [29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling]. The same section also bars owners from keeping any part of an employee's tips [29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips].\n\nSo if the returning worker is the only employee serving customers, the tips that worker receives belong to that worker. You can't take a share of them. The documents don't describe any way around this, including a way to skip clocking in.\n\nTips you earn yourselves are a different matter. The rule lets a manager or supervisor keep tips received directly from customers for service that person directly and solely provides [29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips]. The documents don't say whether this covers an owner who serves customers. Check that point with your accountant or the Department of Labor.\n\nSquare's tools:\n- Tips go directly to whoever collected them by default.\n- Tips that can't be tied to a person, for example when no personal passcode was used, can be pooled automatically. They are split equally among tip-eligible team members who were clocked in that day.\n- Square's pooling and its tip splits rely on shift reports and clock-ins, so the worker must be clocked in and tip eligible [Square Support Center \u00a78141, Tip out restaurant team members].\n- The article doesn't say whether an owner can be a pool member without clocking in, and the federal rule bars owners from receiving pooled tips anyway.",
+       "usage": {
+        "input_tokens": 5449,
+        "cache_read_tokens": 3693,
+        "cache_write_tokens": 0,
+        "output_tokens": 678
+       }
+      },
+      "latency_ms": 5650
+     },
+     {
+      "seq": 4,
+      "actor": "code",
+      "name": "citations",
+      "outcome": "passed",
+      "detail": {
+       "cited": [
+        "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+        "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+        "Square Support Center \u00a78141, Tip out restaurant team members"
+       ],
+       "retrieved": [
+        "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+        "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+        "Square Support Center \u00a78141, Tip out restaurant team members",
+        "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)"
+       ],
+       "not_retrieved": []
+      },
+      "latency_ms": 0
+     }
+    ],
+    "proposals": []
+   },
+   "rep": 1
+  },
+  {
+   "case": {
+    "id": "own-172",
+    "family": "fam-71",
+    "question": "Is there a way to split tip among workers and owner?\n\nBecause of this pandemic. We (the owners) are running our shop by ourselves. Now we have brought back a worker. Because we don't clock as owners. Does that one worker get all the tips? Is there a way to split without having to clock in? We have square payroll and timecard.",
+    "source": "https://community.squareup.com/t5/Archived-Discussions-Read-Only/Is-there-a-way-to-split-tip-among-workers-and-owner/td-p/162193",
+    "suite": "policy",
+    "merchant_id": 1,
+    "expected_citations": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "reference": "Not from the pool. An owner may keep only tips a customer gives them directly for service they alone provided, and may not share in pooled tips or any employee's tips, whether or not a tip credit is taken."
+   },
+   "gold": null,
+   "grade": {
+    "outcome": "pass",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "judge": {
+     "outcome": "pass",
+     "reason": "The answer reaches the reference's conclusion that owners cannot take a share of pooled or employee tips, and its hedge that the documents don't say whether the direct-service carve-out covers owners leaves that point open without contradicting it.",
+     "model": "claude-opus-5-5",
+     "usage": {
+      "input_tokens": 4047,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 270
+     },
+     "cost_usd": 0.021588
+    }
+   },
+   "trace": {
+    "id": "37e5f32d-fa64-4506-9938-ab9ea8a429db",
+    "merchant_id": 1,
+    "question": "Is there a way to split tip among workers and owner?\n\nBecause of this pandemic. We (the owners) are running our shop by ourselves. Now we have brought back a worker. Because we don't clock as owners. Does that one worker get all the tips? Is there a way to split without having to clock in? We have square payroll and timecard.",
+    "created_at": "2026-10-24T15:00:00+00:00",
+    "model": "claude-sonnet-5-5",
+    "status": "answered",
+    "answer": "I can't give you a way to split the tips with the owners. The documents point the other way.\n\nFederal rules don't let an employer keep employees' tips. An employer can't require employees to share tips with owners, managers or supervisors. The rule also says an employer may not receive tips from a tip pool [29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling]. An employer may only direct tips to the employee who received them, or to other tip-eligible employees through a compliant pool [29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips]. If you're the owners and you work the counter, the documents give no route for you to take a share of the tips your employee earns. The one carve-out is for a manager or supervisor, who may keep tips a customer gives directly for service that person alone provided. That carve-out is not a pooling method. The documents don't say whether it covers owners.\n\nSo yes, as the documents read, the one worker would keep the tips they collect. Square's default is that each team member keeps 100% of the tips they collect [Square Support Center \u00a78141, Tip out restaurant team members]. Tips with no staff member attached, for example when nobody entered a personal passcode, can be pooled automatically among tip-eligible team members who were clocked in that day [Square Support Center \u00a78141, Tip out restaurant team members].\n\nOn clocking in, Square's tip pooling relies on shift reports and clocked-in hours [Square Support Center \u00a78141, Tip out restaurant team members]. Equal-split pools go to tip-eligible team members who are clocked in or have logged hours. The documents don't describe any way to include an unclocked owner. They also don't say whether owners can be set up as tip-eligible team members, so I can't tell you that works.\n\nFor a definite answer on your situation, check with your payroll provider or a wage-and-hour advisor.",
+    "usage": {
+     "input_tokens": 5641,
+     "cache_read_tokens": 7386,
+     "cache_write_tokens": 0,
+     "output_tokens": 706
+    },
+    "cost_usd": 0.019819,
+    "latency_ms": 7607,
+    "model_ms": 6296,
+    "tool_ms": 1309,
+    "retries": 0,
+    "steps": [
+     {
+      "seq": 1,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "tip pooling owners share tips with employees",
+       "usage": {
+        "input_tokens": 192,
+        "cache_read_tokens": 3693,
+        "cache_write_tokens": 0,
+        "output_tokens": 58
+       }
+      },
+      "latency_ms": 775
+     },
+     {
+      "seq": 2,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "tip pooling owners share tips with employees",
+       "merchant_id": 1,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a78141, Tip out restaurant team members",
+         "score": 0.5143,
+         "word_rank": 1,
+         "used": true,
+         "shown_by": "both"
+        },
+        {
+         "label": "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+         "score": 0.5863,
+         "word_rank": 4,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+         "score": 0.4522,
+         "word_rank": 3,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)",
+         "score": 0.4059,
+         "word_rank": 5,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 1309
+     },
+     {
+      "seq": 3,
+      "actor": "model",
+      "name": "answer",
+      "outcome": "answered",
+      "detail": {
+       "text": "I can't give you a way to split the tips with the owners. The documents point the other way.\n\nFederal rules don't let an employer keep employees' tips. An employer can't require employees to share tips with owners, managers or supervisors. The rule also says an employer may not receive tips from a tip pool [29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling]. An employer may only direct tips to the employee who received them, or to other tip-eligible employees through a compliant pool [29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips]. If you're the owners and you work the counter, the documents give no route for you to take a share of the tips your employee earns. The one carve-out is for a manager or supervisor, who may keep tips a customer gives directly for service that person alone provided. That carve-out is not a pooling method. The documents don't say whether it covers owners.\n\nSo yes, as the documents read, the one worker would keep the tips they collect. Square's default is that each team member keeps 100% of the tips they collect [Square Support Center \u00a78141, Tip out restaurant team members]. Tips with no staff member attached, for example when nobody entered a personal passcode, can be pooled automatically among tip-eligible team members who were clocked in that day [Square Support Center \u00a78141, Tip out restaurant team members].\n\nOn clocking in, Square's tip pooling relies on shift reports and clocked-in hours [Square Support Center \u00a78141, Tip out restaurant team members]. Equal-split pools go to tip-eligible team members who are clocked in or have logged hours. The documents don't describe any way to include an unclocked owner. They also don't say whether owners can be set up as tip-eligible team members, so I can't tell you that works.\n\nFor a definite answer on your situation, check with your payroll provider or a wage-and-hour advisor.",
+       "usage": {
+        "input_tokens": 5449,
+        "cache_read_tokens": 3693,
+        "cache_write_tokens": 0,
+        "output_tokens": 648
+       }
+      },
+      "latency_ms": 5521
+     },
+     {
+      "seq": 4,
+      "actor": "code",
+      "name": "citations",
+      "outcome": "passed",
+      "detail": {
+       "cited": [
+        "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+        "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+        "Square Support Center \u00a78141, Tip out restaurant team members"
+       ],
+       "retrieved": [
+        "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+        "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+        "Square Support Center \u00a78141, Tip out restaurant team members",
+        "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)"
+       ],
+       "not_retrieved": []
+      },
+      "latency_ms": 0
+     }
+    ],
+    "proposals": []
+   },
+   "rep": 2
+  }
+ ]
+}

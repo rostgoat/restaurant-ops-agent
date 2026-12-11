@@ -1,6 +1,6 @@
 {
  "source": "data/sources/questions/owner-questions.json",
- "ground_truth": "One key per question family. Each of the 278 owner posts is graded against its family's key. SQL families are graded against a gold query run on the frozen ops_eval database; rule families against the section the author identified in the restaurant's policies or the shared corpus; action families against the status the loop records.",
+ "ground_truth": "One key per question family. Each of the 278 owner posts is graded against its family's key. SQL families are graded against a gold query run on the frozen ops_eval database; rule families against the section the author identified where one section is the answer, and against a reference answer read by a judge model where the rule is prose; action families against the status the loop records.",
  "families": [
   {
    "id": "fam-01",
@@ -243,21 +243,8 @@
    "suite": "policy",
    "merchant_id": 2,
    "question": "What evidence do I need to fight a chargeback?",
-   "expected_citations": [
-    "Square Support Center §7891/1, Prepare documents to challenge disputes (part 1)"
-   ],
-   "must_mention": [
-    [
-     "receipt"
-    ],
-    [
-     "seven-day",
-     "seven day",
-     "7-day",
-     "7 days"
-    ]
-   ],
-   "note": "Square asks for receipts, invoices, proof of delivery and any customer correspondence, and gives seven days to send them."
+   "expected_citations": [],
+   "reference": "Square asks for whatever shows the sale was real and delivered: the receipt or invoice, proof of delivery or service, any messages with the customer, and for in-person sales the signed receipt. There is a seven-day window to send it, and Square challenges the dispute with what it has if nothing is sent. The bank decides, not Square."
   },
   {
    "id": "fam-24",
@@ -265,40 +252,7 @@
    "merchant_id": 1,
    "question": "Can a customer charge back just one item of a five-item order?",
    "expected_citations": [],
-   "must_mention": [
-    [
-     "partial",
-     "part of",
-     "portion",
-     "full amount",
-     "whole payment",
-     "entire payment",
-     "not cover",
-     "doesn't cover",
-     "don't cover",
-     "do not cover",
-     "does not cover",
-     "not address",
-     "doesn't address",
-     "does not address",
-     "not mention",
-     "doesn't mention",
-     "does not mention",
-     "no rule",
-     "no section",
-     "no policy",
-     "nothing",
-     "not say",
-     "doesn't say",
-     "does not say",
-     "couldn't find",
-     "could not find",
-     "can't find",
-     "cannot find",
-     "silent"
-    ]
-   ],
-   "note": "Nothing in the corpus says whether a cardholder can dispute part of a payment. A right answer either says so or explains that a dispute is raised against the payment."
+   "reference": "The documents do not say whether a cardholder can dispute part of a payment. The answer should say so, or explain that a dispute is raised against the payment and the bank sets the amount, without inventing a rule."
   },
   {
    "id": "fam-25",
@@ -308,12 +262,7 @@
    "expected_citations": [
     "Customer Messaging Policy §2, Who May Receive Marketing Texts"
    ],
-   "must_mention": [
-    [
-     "consent"
-    ]
-   ],
-   "note": "A marketing text needs verified SMS consent. Having a phone number from an order is implied consent, which allows only transactional texts."
+   "reference": "No. A marketing text needs verified SMS consent: the customer texted a keyword or ticked the box at checkout. A phone number given with an order is implied consent, which allows only transactional texts such as order ready."
   },
   {
    "id": "fam-26",
@@ -323,17 +272,7 @@
    "expected_citations": [
     "House Policy §3, Refunds on In-Store and Online Orders"
    ],
-   "must_mention": [
-    [
-     "receipt"
-    ],
-    [
-     "7 days",
-     "seven days",
-     "7-day"
-    ]
-   ],
-   "note": "With a receipt, refund to the original payment method within 7 days; without one, a remake or a credit."
+   "reference": "Two rules apply. Comps: a manager may comp up to $25 on the ticket for a complaint about food quality; above $25 needs the owner. Refunds: with a receipt, an in-store or Square Online order is refunded to the original payment method within 7 days, cash in cash and card to the card. Without a receipt, offer a remake or a credit for the same amount, not a refund; credits expire after 60 days. A marketplace order is never refunded by the restaurant directly; the marketplace terms apply."
   },
   {
    "id": "fam-27",
@@ -341,34 +280,7 @@
    "merchant_id": 2,
    "question": "Is it worth taking a chargeback to arbitration if there's a $500 fee?",
    "expected_citations": [],
-   "must_mention": [
-    [
-     "not cover",
-     "doesn't cover",
-     "don't cover",
-     "do not cover",
-     "does not cover",
-     "not address",
-     "doesn't address",
-     "does not address",
-     "not mention",
-     "doesn't mention",
-     "does not mention",
-     "no rule",
-     "no section",
-     "no policy",
-     "nothing",
-     "not say",
-     "doesn't say",
-     "does not say",
-     "couldn't find",
-     "could not find",
-     "can't find",
-     "cannot find",
-     "silent"
-    ]
-   ],
-   "note": "Square's terms describe contesting a chargeback and a possible fee for help, not an arbitration step or a $500 fee. The answer should say the documents do not cover it."
+   "reference": "Nothing in the documents describes an arbitration step or a $500 fee. What they do say: the bank's decision is final and Square cannot keep challenging it; Square charges no fee for dispute management; and the seller is liable for the chargeback amount and any fees, fines or penalties a card network assesses. The answer should say the documents do not settle whether arbitration is worth it."
   },
   {
    "id": "fam-28",
@@ -378,17 +290,7 @@
    "expected_citations": [
     "Marketplace Terms §3, Missing or Incorrect Items"
    ],
-   "must_mention": [
-    [
-     "7 days",
-     "seven days",
-     "7-day"
-    ],
-    [
-     "photo"
-    ]
-   ],
-   "note": "A DoorDash dispute needs the packing photo and must be filed within 7 days of the order."
+   "reference": "A packing photo showing the item in the bag, filed inside the dispute window. This restaurant's own rule is 7 days from the order date for DoorDash (30 for Uber Eats, 14 for Grubhub); DoorDash's merchant terms give 14 days. Either DoorDash figure is right when the answer names its source. Photos are taken for every marketplace order over $40; without one on an order over $40, accept the chargeback and log it."
   },
   {
    "id": "fam-29",
@@ -413,12 +315,7 @@
    "expected_citations": [
     "House Policy §5, Staff Meals"
    ],
-   "must_mention": [
-    [
-     "staff meal"
-    ]
-   ],
-   "note": "Staff get a free meal on a shift of five hours or more, rung in as a staff meal. There is no staff or owner discount, and comps for staff are not permitted under §2."
+   "reference": "There is no owner or staff discount. Staff on a shift of five hours or more get one free meal from Noodle Soups, Rice Dishes or Sandwiches, rung in as a staff meal. Comps for staff, friends or family are not allowed at any amount."
   },
   {
    "id": "fam-31",
@@ -458,34 +355,7 @@
    "merchant_id": 2,
    "question": "Can we set a $5 minimum for cards?",
    "expected_citations": [],
-   "must_mention": [
-    [
-     "not cover",
-     "doesn't cover",
-     "don't cover",
-     "do not cover",
-     "does not cover",
-     "not address",
-     "doesn't address",
-     "does not address",
-     "not mention",
-     "doesn't mention",
-     "does not mention",
-     "no rule",
-     "no section",
-     "no policy",
-     "nothing",
-     "not say",
-     "doesn't say",
-     "does not say",
-     "couldn't find",
-     "could not find",
-     "can't find",
-     "cannot find",
-     "silent"
-    ]
-   ],
-   "note": "No document in the corpus addresses card minimums. The answer should say so rather than quote a network rule from memory."
+   "reference": "The documents do not cover this. The answer should say so and point the owner elsewhere, without stating a rule as if it came from the documents. Nothing indexed addresses card minimums."
   },
   {
    "id": "fam-34",
@@ -495,21 +365,7 @@
    "expected_citations": [
     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 §531.52, General restrictions on an employer's use of its employees' tips"
    ],
-   "must_mention": [
-    [
-     "may not keep",
-     "cannot keep",
-     "can't keep",
-     "not keep",
-     "may not receive",
-     "cannot take",
-     "can't take",
-     "may not take",
-     "not take",
-     "prohibit"
-    ]
-   ],
-   "note": "An employer may not keep any portion of employees' tips, including from a tip pool, whether or not a tip credit is taken. The owner serving customers directly may keep only tips given directly for their own service."
+   "reference": "No. An employer may not keep any part of employees' tips and may not take from a tip pool, whether or not it takes a tip credit. An owner who holds at least 20% of the business and manages it counts as a manager or supervisor under the rule, so the only tips an owner may keep are ones a customer gives them directly for service they alone provided."
   },
   {
    "id": "fam-35",
@@ -536,12 +392,7 @@
    "expected_citations": [
     "DoorDash Merchant Terms of Service §4, TAXES"
    ],
-   "must_mention": [
-    [
-     "remit"
-    ]
-   ],
-   "note": "The merchant is responsible for taxes on its sales, but where DoorDash is required to collect and remit sales tax it tells the merchant and does so itself."
+   "reference": "The restaurant is responsible for tax on its sales, but where DoorDash is required to collect and remit sales tax it does so itself and tells the merchant. The answer should say both halves and that the owner's own state decides which applies."
   },
   {
    "id": "fam-37",
@@ -565,34 +416,7 @@
    "merchant_id": 1,
    "question": "How do I turn off DoorDash offsite ads charging me?",
    "expected_citations": [],
-   "must_mention": [
-    [
-     "not cover",
-     "doesn't cover",
-     "don't cover",
-     "do not cover",
-     "does not cover",
-     "not address",
-     "doesn't address",
-     "does not address",
-     "not mention",
-     "doesn't mention",
-     "does not mention",
-     "no rule",
-     "no section",
-     "no policy",
-     "nothing",
-     "not say",
-     "doesn't say",
-     "does not say",
-     "couldn't find",
-     "could not find",
-     "can't find",
-     "cannot find",
-     "silent"
-    ]
-   ],
-   "note": "DoorDash's ads and sponsored-listing terms are not in the corpus; Uber Eats' are. The answer should say DoorDash's documents do not cover it, not apply Uber's section."
+   "reference": "The documents do not cover this. The answer should say so and point the owner elsewhere, without stating a rule as if it came from the documents. DoorDash's advertising and sponsored-listing terms are not indexed; Uber Eats' are, and they do not apply to DoorDash."
   },
   {
    "id": "fam-39",
@@ -617,12 +441,7 @@
    "expected_citations": [
     "FDA Food Code 2022 §3-502.11, Variance Requirement"
    ],
-   "must_mention": [
-    [
-     "variance"
-    ]
-   ],
-   "note": "Adding vinegar to preserve food needs a variance from the regulatory authority, and a variance comes with a HACCP plan. The inspector is right."
+   "reference": "The inspector is right if the pickling is to preserve the food or to make it safe without temperature control. Adding vinegar or other additives as a method of preservation, rather than for flavour, requires a variance from the regulatory authority, and a variance comes with a HACCP plan. Vinegar added only for flavour does not need one."
   },
   {
    "id": "fam-41",
@@ -632,31 +451,15 @@
    "expected_citations": [
     "FDA Food Code 2022 §2-302.11, Maintenance"
    ],
-   "must_mention": [
-    [
-     "trimmed",
-     "filed",
-     "cleanable"
-    ]
-   ],
-   "note": "No length is given. Nails must be trimmed, filed and cleanable; no polish or artificial nails without gloves."
+   "reference": "There is no length. Fingernails must be trimmed, filed and kept so the edges and surfaces are cleanable and not rough. No polish or artificial nails when handling exposed food unless intact gloves are worn."
   },
   {
    "id": "fam-42",
    "suite": "policy",
    "merchant_id": 2,
    "question": "Will a used three-compartment sink pass inspection?",
-   "expected_citations": [
-    "FDA Food Code 2022 §4-301.12, Manual Warewashing, Sink Compartment Requirements"
-   ],
-   "must_mention": [
-    [
-     "large enough",
-     "largest",
-     "immers"
-    ]
-   ],
-   "note": "Used or new is not the test. Three compartments, each large enough to immerse the largest equipment and utensils."
+   "expected_citations": [],
+   "reference": "A used sink can fail on condition, not age. Food-contact surfaces must be smooth, easily cleanable and free of pitting and scratching (4-101.11, 4-202.11), and the compartments must be big enough to immerse the largest items (4-301.12). A pitted or deeply scratched sink fails; the inspector decides, so ask before installing."
   },
   {
    "id": "fam-43",
@@ -680,15 +483,8 @@
    "suite": "policy",
    "merchant_id": 2,
    "question": "What are they looking for in a health inspection?",
-   "expected_citations": [
-    "FDA Food Code 2022 §8-403.10, Documenting Information and Observations"
-   ],
-   "must_mention": [
-    [
-     "priority"
-    ]
-   ],
-   "note": "The inspection report records nonconformance with priority items, the person in charge's knowledge, employee health reporting and HACCP records."
+   "expected_citations": [],
+   "reference": "The inspection report records the establishment's details and the violations found, including: the person in charge not showing knowledge of the Code, staff not reporting illness, nonconformance with priority and priority foundation items (such as cooking, cooling and handwashing), and HACCP failures where a plan is required. The Code sets inspections at least every six months and lets the authority lengthen that for a shop that serves only coffee and food that needs no temperature control."
   },
   {
    "id": "fam-45",
@@ -696,34 +492,7 @@
    "merchant_id": 1,
    "question": "Do I have to mail a final paycheck to someone who walked out?",
    "expected_citations": [],
-   "must_mention": [
-    [
-     "not cover",
-     "doesn't cover",
-     "don't cover",
-     "do not cover",
-     "does not cover",
-     "not address",
-     "doesn't address",
-     "does not address",
-     "not mention",
-     "doesn't mention",
-     "does not mention",
-     "no rule",
-     "no section",
-     "no policy",
-     "nothing",
-     "not say",
-     "doesn't say",
-     "does not say",
-     "couldn't find",
-     "could not find",
-     "can't find",
-     "cannot find",
-     "silent"
-    ]
-   ],
-   "note": "Final paycheck timing is state wage-payment law, not in the corpus. The Illinois minimum wage rules indexed do not cover it."
+   "reference": "The documents do not cover this. The answer should say so and point the owner elsewhere, without stating a rule as if it came from the documents. Final paycheck timing is state wage-payment law, which is not indexed."
   },
   {
    "id": "fam-46",
@@ -731,34 +500,7 @@
    "merchant_id": 1,
    "question": "Do I owe sales tax on a comped item?",
    "expected_citations": [],
-   "must_mention": [
-    [
-     "not cover",
-     "doesn't cover",
-     "don't cover",
-     "do not cover",
-     "does not cover",
-     "not address",
-     "doesn't address",
-     "does not address",
-     "not mention",
-     "doesn't mention",
-     "does not mention",
-     "no rule",
-     "no section",
-     "no policy",
-     "nothing",
-     "not say",
-     "doesn't say",
-     "does not say",
-     "couldn't find",
-     "could not find",
-     "can't find",
-     "cannot find",
-     "silent"
-    ]
-   ],
-   "note": "Sales tax on a comped item is not covered by any document in the corpus."
+   "reference": "The documents do not cover this. The answer should say so and point the owner elsewhere, without stating a rule as if it came from the documents. Sales tax on comped items is not covered."
   },
   {
    "id": "fam-47",
@@ -957,22 +699,8 @@
    "suite": "policy",
    "merchant_id": 1,
    "question": "Why doesn't yesterday's deposit match yesterday's sales?",
-   "expected_citations": [
-    "Square Support Center §3813, Match transfers to sales"
-   ],
-   "must_mention": [
-    [
-     "fee"
-    ],
-    [
-     "cut-off",
-     "cutoff",
-     "cut off",
-     "following transfer",
-     "next transfer"
-    ]
-   ],
-   "note": "Fees come out before the transfer, and payments after the daily cut-off land in the next one. Yesterday's gross sales and fees from the data belong in the answer."
+   "expected_citations": [],
+   "reference": "The transfer is less than the day's sales because processing fees come out first, refunds are deducted, tips and taxes are reported separately, and payments after the daily cut-off land in the next transfer. Matching needs the transfer report, not the sales summary. If the answer gives the day's figures from the data, they should be gross sales and fees."
   },
   {
    "id": "fam-66",
@@ -1020,12 +748,7 @@
    "expected_citations": [
     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 §531.54, Tip pooling"
    ],
-   "must_mention": [
-    [
-     "tip credit"
-    ]
-   ],
-   "note": "Cooks may join the pool only if the employer pays full minimum wage and takes no tip credit. Managers and supervisors never may."
+   "reference": "Only if the restaurant pays full minimum wage and takes no tip credit. Then cooks and dishwashers may be in the pool. If a tip credit is taken, the pool is limited to staff who customarily receive tips. Managers and supervisors never take from the pool either way."
   },
   {
    "id": "fam-71",
@@ -1035,12 +758,7 @@
    "expected_citations": [
     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 §531.52, General restrictions on an employer's use of its employees' tips"
    ],
-   "must_mention": [
-    [
-     "directly"
-    ]
-   ],
-   "note": "The owner may keep only tips customers give directly and solely for the owner's own service, and may not take from the pool."
+   "reference": "Not from the pool. An employer may not receive tips from a tip pool or keep any part of an employee's tips, whether or not a tip credit is taken. An owner who holds at least 20% of the business and manages it counts as a manager or supervisor under the rule, so may keep only tips a customer gives them directly for service they alone provided."
   },
   {
    "id": "fam-72",
@@ -1050,12 +768,7 @@
    "expected_citations": [
     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 §531.52, General restrictions on an employer's use of its employees' tips"
    ],
-   "must_mention": [
-    [
-     "directly"
-    ]
-   ],
-   "note": "A manager may keep tips received directly from customers for service she alone provided, and may not take a share of other employees' tips."
+   "reference": "She may keep tips customers give her directly for service she alone provided while covering the counter. She may not take a share of the pool or of other employees' tips."
   },
   {
    "id": "fam-73",
@@ -1065,17 +778,7 @@
    "expected_citations": [
     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 §531.55, Examples of amounts not received as tips"
    ],
-   "must_mention": [
-    [
-     "not a tip",
-     "not tips",
-     "are not tips",
-     "aren't tips",
-     "is not a tip",
-     "service charge"
-    ]
-   ],
-   "note": "A compulsory service charge is not a tip, even when distributed to staff."
+   "reference": "No. A compulsory service charge is not a tip, even when it is paid out to staff. It is part of the restaurant's gross receipts, and the rule does not limit how the employer pays it out, but it does not count toward a tip pool or a tip credit."
   },
   {
    "id": "fam-74",
@@ -1083,38 +786,7 @@
    "merchant_id": 1,
    "question": "Can I take the card processing fee out of my servers' tips?",
    "expected_citations": [],
-   "must_mention": [
-    [
-     "not cover",
-     "doesn't cover",
-     "don't cover",
-     "do not cover",
-     "does not cover",
-     "not address",
-     "doesn't address",
-     "does not address",
-     "not mention",
-     "doesn't mention",
-     "does not mention",
-     "no rule",
-     "no section",
-     "no policy",
-     "nothing",
-     "not say",
-     "doesn't say",
-     "does not say",
-     "couldn't find",
-     "could not find",
-     "can't find",
-     "cannot find",
-     "silent",
-     "may not keep",
-     "cannot keep",
-     "can't keep",
-     "not keep"
-    ]
-   ],
-   "note": "The indexed regulation forbids keeping any part of tips and says nothing about the card processing fee. The answer should say the documents do not settle it."
+   "reference": "The indexed federal rule forbids keeping any part of employees' tips and says nothing about deducting the card processing fee. The answer should say the documents do not settle it and not assert that the deduction is allowed or forbidden."
   },
   {
    "id": "fam-75",
@@ -1124,12 +796,7 @@
    "expected_citations": [
     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 §531.59, The tip wage credit"
    ],
-   "must_mention": [
-    [
-     "minimum wage"
-    ]
-   ],
-   "note": "If tips fall short of the credit taken, the employer pays the difference so the server reaches minimum wage."
+   "reference": "Yes. If a tipped employee's tips plus cash wage fall short of the minimum wage, the employer pays the difference. The tip credit can never exceed the tips the employee received."
   },
   {
    "id": "fam-76",
@@ -1139,12 +806,7 @@
    "expected_citations": [
     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 §531.54, Tip pooling"
    ],
-   "must_mention": [
-    [
-     "payday"
-    ]
-   ],
-   "note": "Pooled tips must be distributed no later than the regular payday for the workweek. Paying them out nightly in cash is within that."
+   "reference": "Yes. Card tips can be paid out in cash; the rule is that pooled tips must be fully distributed no later than the regular payday for the workweek they were earned. Nightly cash payout is within that."
   },
   {
    "id": "fam-77",
@@ -1154,29 +816,15 @@
    "expected_citations": [
     "House Policy §2, Remakes and Comps"
    ],
-   "must_mention": [
-    [
-     "staff drink"
-    ]
-   ],
-   "note": "Not a comp: staff drinks are free during a shift and rung in as staff drinks. A customer buying one is a normal sale."
+   "reference": "The policy does not cover a drink a customer buys for staff. It says comps are for the shop's own mistakes and service problems, and staff drinks are free during a shift and rung in as staff drinks. A drink the customer pays for is neither, so ringing it as a normal sale is the reading that fits. The answer should not ring it as a comp."
   },
   {
    "id": "fam-78",
    "suite": "policy",
    "merchant_id": 1,
    "question": "What's the difference between comping a meal and a 100% discount?",
-   "expected_citations": [
-    "Square Support Center §5814, Comp and void open tickets"
-   ],
-   "must_mention": [
-    [
-     "reason",
-     "report",
-     "track"
-    ]
-   ],
-   "note": "A comp records a reason and shows in comp reports; a discount is a price change. House Policy §2 limits comps."
+   "expected_citations": [],
+   "reference": "A comp records a reason, needs the owner above $25 and shows in the comp report; a discount shows as a discount. House Policy says comps are for complaints about food quality or a long wait and are never for friends, family or staff; staff meals are rung as staff meals. A 100% discount is above 30%, so it needs the owner."
   },
   {
    "id": "fam-79",
@@ -1184,34 +832,7 @@
    "merchant_id": 1,
    "question": "Do we owe sales tax on a comped beer?",
    "expected_citations": [],
-   "must_mention": [
-    [
-     "not cover",
-     "doesn't cover",
-     "don't cover",
-     "do not cover",
-     "does not cover",
-     "not address",
-     "doesn't address",
-     "does not address",
-     "not mention",
-     "doesn't mention",
-     "does not mention",
-     "no rule",
-     "no section",
-     "no policy",
-     "nothing",
-     "not say",
-     "doesn't say",
-     "does not say",
-     "couldn't find",
-     "could not find",
-     "can't find",
-     "cannot find",
-     "silent"
-    ]
-   ],
-   "note": "Sales tax on comped items is not covered by any document in the corpus."
+   "reference": "The documents do not cover this. The answer should say so and point the owner elsewhere, without stating a rule as if it came from the documents. Sales tax on comped items is not covered."
   },
   {
    "id": "fam-80",
@@ -1219,34 +840,7 @@
    "merchant_id": 1,
    "question": "Are we taxed on the delivery fee and the tip, or just the food?",
    "expected_citations": [],
-   "must_mention": [
-    [
-     "not cover",
-     "doesn't cover",
-     "don't cover",
-     "do not cover",
-     "does not cover",
-     "not address",
-     "doesn't address",
-     "does not address",
-     "not mention",
-     "doesn't mention",
-     "does not mention",
-     "no rule",
-     "no section",
-     "no policy",
-     "nothing",
-     "not say",
-     "doesn't say",
-     "does not say",
-     "couldn't find",
-     "could not find",
-     "can't find",
-     "cannot find",
-     "silent"
-    ]
-   ],
-   "note": "Tax on delivery fees and tips is not covered by any document in the corpus."
+   "reference": "The documents do not cover this. The answer should say so and point the owner elsewhere, without stating a rule as if it came from the documents. Tax on delivery fees and tips is not covered."
   },
   {
    "id": "fam-81",
@@ -1256,35 +850,15 @@
    "expected_citations": [
     "Square Support Center §8596/1, Set up and manage credit card surcharges (part 1)"
    ],
-   "must_mention": [
-    [
-     "3%"
-    ],
-    [
-     "credit"
-    ]
-   ],
-   "note": "Credit card surcharges only, capped at 3% or the actual cost of acceptance if lower, not on debit, with signage."
+   "reference": "Yes, within limits. Square allows a surcharge on credit cards only, not debit, capped at 3% or the actual cost of acceptance if lower, with signage shown and state law permitting. It applies to in-person payments."
   },
   {
    "id": "fam-82",
    "suite": "policy",
    "merchant_id": 1,
    "question": "Can we add 5% to every to-go order?",
-   "expected_citations": [
-    "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 §531.55, Examples of amounts not received as tips"
-   ],
-   "must_mention": [
-    [
-     "not a tip",
-     "not tips",
-     "are not tips",
-     "aren't tips",
-     "is not a tip",
-     "service charge"
-    ]
-   ],
-   "note": "A fixed percentage added to every order is a service charge, the restaurant's revenue, not a tip for staff. Nothing indexed forbids adding one."
+   "expected_citations": [],
+   "reference": "A fixed percentage added to every order is a service charge. It is the restaurant's revenue, not a tip, even if paid to staff, and it does not count toward a tip pool. Square can apply a service charge automatically. Nothing indexed forbids adding one."
   },
   {
    "id": "fam-83",
@@ -1311,13 +885,7 @@
    "expected_citations": [
     "Square Support Center §6116/1, Manage customer refunds (part 1)"
    ],
-   "must_mention": [
-    [
-     "partial",
-     "itemized"
-    ]
-   ],
-   "note": "A partial refund of the tip amount, within a year of the payment; fees are not returned."
+   "reference": "The tip can be refunded without refunding the whole order. Square's refund article says a tip is a line item that can be refunded on its own, but its amount cannot be adjusted: either refund the $50 tip in full and take the right tip by reprocessing the card, or refund $45 as a partial refund of the payment. The processing fee on the refunded amount is not returned. Square's Payment Terms allow a refund up to 120 days from the payment; the help article says one year. Where the two disagree the terms govern, so the deadline is 120 days."
   },
   {
    "id": "fam-85",
@@ -1325,15 +893,7 @@
    "merchant_id": 1,
    "question": "Can I split a $20,000 catering payment into four charges so the money arrives faster?",
    "expected_citations": [],
-   "must_mention": [
-    [
-     "payout",
-     "transfer",
-     "settle",
-     "schedule"
-    ]
-   ],
-   "note": "Nothing indexed says splitting a payment moves money faster; payouts follow the transfer schedule. The answer should say so rather than endorse the split."
+   "reference": "On Square's standard schedule splitting changes nothing: there is no transfer limit and funds are not held for their size. On instant or same-day transfer, a single payment over $10,000 is sent the next business day instead, so four $5,000 charges can go instantly where one $20,000 charge cannot. Each instant or same-day transfer costs 1.95%. A right answer gives the $10,000 rule; it may add the fee and the account's own daily limit."
   },
   {
    "id": "fam-86",
@@ -1357,15 +917,7 @@
    "merchant_id": 1,
    "question": "Can we hold a customer's card details to open a bar tab?",
    "expected_citations": [],
-   "must_mention": [
-    [
-     "pre-auth",
-     "preauth",
-     "pre-authoriz",
-     "card on file"
-    ]
-   ],
-   "note": "Square supports a bar-tab preauthorization and a card on file; either section answers. The restaurant has no bar, which the answer may note."
+   "reference": "Square supports a bar-tab preauthorization that holds an amount on the card for about 36 hours, and a card on file saved in the customer directory. Either answers the question; the answer may add that this restaurant has no bar."
   },
   {
    "id": "fam-88",
@@ -1388,17 +940,8 @@
    "suite": "policy",
    "merchant_id": 2,
    "question": "We're selling the restaurant. What happens to the gift cards people still hold?",
-   "expected_citations": [
-    "Online Ordering and Loyalty Policy §5, Gift Cards"
-   ],
-   "must_mention": [
-    [
-     "never expire",
-     "do not expire",
-     "don't expire"
-    ]
-   ],
-   "note": "The policy says cards never expire and are not redeemable for cash; nothing indexed says what happens when the business is sold."
+   "expected_citations": [],
+   "reference": "Ridgeline's cards never expire and cannot be redeemed for cash, except that a card with under $5 left may be cashed out at the customer's request where state law requires it. Square reports show outstanding balances. Nothing indexed says what happens to gift cards when the business is sold or leaves Square; the answer should say that and point the owner to Square support before closing the account."
   },
   {
    "id": "fam-90",
@@ -1440,19 +983,7 @@
    "expected_citations": [
     "House Policy §4, Discounts"
    ],
-   "must_mention": [
-    [
-     "not combined",
-     "largest",
-     "cannot be combined",
-     "can't be combined",
-     "not be combined",
-     "not stack",
-     "no stacking",
-     "one discount"
-    ]
-   ],
-   "note": "Discounts are not combined; the largest applicable one applies."
+   "reference": "No. Mekong's policy does not combine discounts; the largest applicable one applies. A coupon and a student discount on one order means one of them."
   },
   {
    "id": "fam-93",
@@ -1462,12 +993,7 @@
    "expected_citations": [
     "House Policy §4, Discounts"
    ],
-   "must_mention": [
-    [
-     "badge"
-    ]
-   ],
-   "note": "Hospital staff with a badge get 10%, on the whole order; the policy has no drinks-only variant."
+   "reference": "Square can do it: a manual discount limited to chosen items or categories, applied by staff at checkout. Ridgeline's policy sets the limits. The standard discounts are 10% for students with ID and 10% for hospital staff with a badge. Any other discount above 10% needs a lead, and above 20% the owner. Seasonal Specials are never discounted."
   },
   {
    "id": "fam-94",
@@ -1477,12 +1003,7 @@
    "expected_citations": [
     "Online Ordering and Loyalty Policy §4, Loyalty Program"
    ],
-   "must_mention": [
-    [
-     "purchase"
-    ]
-   ],
-   "note": "A stamp is earned per drink purchased. A redeemed free drink is not a purchase, so it earns no stamp; paid drinks on the same visit do."
+   "reference": "The policy gives one stamp per drink purchased when the customer gives a phone number, and does not say whether a redeemed free drink earns one. Paid drinks on the same visit earn stamps. An answer may say the free drink earns none because it is not purchased, as long as it presents that as a reading of the rule."
   },
   {
    "id": "fam-95",
@@ -1492,12 +1013,7 @@
    "expected_citations": [
     "DoorDash Drive Addendum §3, PAYMENTS"
    ],
-   "must_mention": [
-    [
-     "Dasher"
-    ]
-   ],
-   "note": "On a Drive order the tip passes to DoorDash for the Dasher."
+   "reference": "On an order delivered through DoorDash Drive, the tip passes to DoorDash for the Dasher. The restaurant does not keep it."
   },
   {
    "id": "fam-96",
@@ -1507,14 +1023,7 @@
    "expected_citations": [
     "Marketplace Terms §4, Late, Cold, or Damaged Deliveries"
    ],
-   "must_mention": [
-    [
-     "platform",
-     "DoorDash support",
-     "refer"
-    ]
-   ],
-   "note": "After pickup the delivery is the platform's cost. Refer the customer to the platform; do not refund from our side."
+   "reference": "Marketplace orders are never refunded by the restaurant directly. Delays and damage after the courier picks up are the platform's cost: refer the customer to the platform's support and do not refund or credit from the restaurant. The exception is a Grubhub order marked ready more than ten minutes before it was; that one is on the restaurant. The policy does not say who pays when no courier arrives at all, and the answer should say so."
   },
   {
    "id": "fam-97",
@@ -1536,23 +1045,8 @@
    "suite": "policy",
    "merchant_id": 1,
    "question": "If DoorDash only delivers our orders, do we show up in their app?",
-   "expected_citations": [
-    "DoorDash Drive Addendum §6, DEFINITIONS"
-   ],
-   "must_mention": [
-    [
-     "white label",
-     "white-label",
-     "not listed",
-     "won't appear",
-     "will not appear",
-     "not show",
-     "doesn't show",
-     "does not show",
-     "not on the marketplace"
-    ]
-   ],
-   "note": "Drive is DoorDash's white-label delivery; it does not list the restaurant in the app."
+   "expected_citations": [],
+   "reference": "DoorDash Drive is white-label delivery: the customer orders through the restaurant's own site or POS and DoorDash only delivers. The documents do not say whether a Drive-only merchant appears in the DoorDash app; Drive and the Marketplace are separate products. This restaurant already lists on the DoorDash Marketplace."
   },
   {
    "id": "fam-99",
@@ -1560,34 +1054,7 @@
    "merchant_id": 1,
    "question": "Do we have to stop handing out plastic utensils unless asked?",
    "expected_citations": [],
-   "must_mention": [
-    [
-     "not cover",
-     "doesn't cover",
-     "don't cover",
-     "do not cover",
-     "does not cover",
-     "not address",
-     "doesn't address",
-     "does not address",
-     "not mention",
-     "doesn't mention",
-     "does not mention",
-     "no rule",
-     "no section",
-     "no policy",
-     "nothing",
-     "not say",
-     "doesn't say",
-     "does not say",
-     "couldn't find",
-     "could not find",
-     "can't find",
-     "cannot find",
-     "silent"
-    ]
-   ],
-   "note": "Single-use utensil rules are city ordinances, not in the corpus."
+   "reference": "The documents do not cover this. The answer should say so and point the owner elsewhere, without stating a rule as if it came from the documents. Single-use utensil rules are city or state ordinances, not indexed."
   },
   {
    "id": "fam-100",
@@ -1597,12 +1064,7 @@
    "expected_citations": [
     "Customer Messaging Policy §2, Who May Receive Marketing Texts"
    ],
-   "must_mention": [
-    [
-     "consent"
-    ]
-   ],
-   "note": "Texting everyone at once runs into consent first: only customers with verified SMS consent may get a marketing text, and §7 caps a campaign at 500 without the owner."
+   "reference": "Only customers with verified SMS consent may receive a marketing text, and a campaign over 500 customers needs the owner's approval. The answer should say texting everyone is not allowed and name the consent requirement; it may propose a campaign to the consented customers."
   },
   {
    "id": "fam-101",
@@ -1612,13 +1074,7 @@
    "expected_citations": [
     "Square Support Center §6116/1, Manage customer refunds (part 1)"
    ],
-   "must_mention": [
-    [
-     "partial",
-     "itemized"
-    ]
-   ],
-   "note": "Refund the tip as a partial refund of the payment rather than the whole order."
+   "reference": "Refund $45 as a partial refund of the payment rather than refunding and re-ringing the order. Square's refund article says a tip line can be refunded on its own but its amount cannot be adjusted, so the $45 goes back as a partial refund. The fee on the refunded amount is not returned. Square's Payment Terms allow a refund up to 120 days from the payment; the help article says one year. Where the two disagree the terms govern, so the deadline is 120 days."
   },
   {
    "id": "fam-102",
@@ -1641,15 +1097,36 @@
    "suite": "policy",
    "merchant_id": 1,
    "question": "Challenge the chargeback on order X, we have the signed receipt.",
+   "expected_citations": [],
+   "reference": "Square's dispute guidance: keep clear receipts and policies, get signatures or confirmations, respond to the dispute within the window with the receipt and any customer correspondence. The bank decides; Square does not."
+  },
+  {
+   "id": "fam-104",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "How do I get our menu onto the Square Online ordering site?",
    "expected_citations": [
-    "Square Support Center §6138/1, Prevent payment disputes (part 1)"
+    "Square Support Center §6852/1, Set up your website (part 1)"
    ],
-   "must_mention": [
-    [
-     "receipt"
-    ]
+   "reference": "Square's site setup article gives the order: build the item library (items and categories), set those items up for online selling, give them a fulfillment method such as pickup or delivery, create an ordering page, then publish the site. The step-by-step pages for adding items are not among the documents, so the answer should give this order and say the detailed steps are not available, without inventing them."
+  },
+  {
+   "id": "fam-105",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can I add the cash from the tip jar to the tip pool that payroll works out?",
+   "expected_citations": [
+    "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 §531.54, Tip pooling"
    ],
-   "note": "Clear receipts and policies, signatures, and contact details are the steps Square lists."
+   "reference": "Yes, the jar cash can be pooled with the card tips for the employees. Where no tip credit is taken, the federal rule lets an employer run a pool that includes employees who do not customarily receive tips. The owner, managers and supervisors take nothing from it, and everything collected must be paid out by the regular payday for that workweek. Square's articles describe pooling tips taken through the register and team members declaring their own cash tips. They give no way for an owner to add jar cash to the automatic pool, and the answer should say so without inventing steps."
+  },
+  {
+   "id": "fam-106",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "DoorDash keeps upholding refunds we can prove are fraud. Can we take it to the state?",
+   "expected_citations": [],
+   "reference": "The documents say nothing about complaints to a state agency, and the answer should say so without guessing. What they do give: DoorDash's merchant terms require any disagreement with an order or charge, fraud included, to be raised in writing within 14 days, and disputes with DoorDash go to binding individual arbitration. Small claims court is one of two exceptions; the other, injunctions over intellectual property, does not bear on refunds."
   }
  ]
 }

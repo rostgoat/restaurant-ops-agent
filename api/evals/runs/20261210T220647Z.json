@@ -1,0 +1,980 @@
+{
+ "summary": {
+  "ran_at": "2026-12-10T22:06:47.555475+00:00",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "retrieval_threshold": 0.4,
+  "commit": "70f149f",
+  "dataset": "ops_eval, data/generate.py seed 42",
+  "frozen_now": "2026-10-24T15:00:00Z",
+  "ground_truth": "Hand-written by the author. SQL cases are graded against a gold query run on the frozen ops_eval database at eval time; policy cases against the sections the author identified and, for a prose rule, against a reference answer by a judge model that runs only after the code checks pass; refusals and proposals against the status the loop records; the tenant case against the other restaurant's figure, which must not appear. Every case also checks that each query the guard let through was pinned to the asking restaurant. The own- cases are owners' posts from Reddit and the Square Seller Community, kept word for word; each is graded against its family's key in families.json.",
+  "cases": 4,
+  "scored": 4,
+  "passed": 2,
+  "errors": 0,
+  "suites": {
+   "policy": {
+    "passed": 2,
+    "total": 4
+   }
+  },
+  "cost_total_usd": 0.2623,
+  "judge": {
+   "model": "claude-opus-5-5",
+   "calls": 3,
+   "failed": 1,
+   "cost_usd": 0.1355
+  },
+  "cost_per_answered_median_usd": 0.0421,
+  "cost_per_answered_p90_usd": 0.1479,
+  "latency_median_ms": 12287,
+  "latency_p90_ms": 14620,
+  "retrieval": {
+   "precision": 0.074,
+   "recall": 1.0,
+   "sections_shown": 27,
+   "sections_expected": 2
+  }
+ },
+ "results": [
+  {
+   "case": {
+    "id": "own-071",
+    "family": "fam-106",
+    "question": "Any success with filing Doordash fraud complaints with state DOJ's?\n\nI'm curious if anyone has tried reporting delivery apps to your state department of justice when they uphold fraudulent refunds? \n\nWe have multiple cameras that record our entire packaging, sealing, and pickup process so we're in a strong position to provide absolute proof that Doordash is facilitating consumer fraud and petty theft when they deny disputes and won't review any proof you give them (while almost always requiring nothing from consumers to submit the claim). In some instances it's so egregious that the consumer's own feedback text proves their fraudulent intent (claiming \"missing items\" and then writing they were missing items not even on their order in the text) or upload photos of products that are obviously not ours. \n\nI'm at a loss of what else to do - we have the proof, Doordash won't review it even after multiple support tickets, and won't release any details for us to pursue consumers and drivers on our own when we support legal concern tickets. Even in credit card chargebacks we have enough evidence and details to pursue the consumer legally (and we do) so this a newfound, zero recourse problem now that Doordash decided back in April they just won't pay out merchants in disputes but will continue to allow unlimited refunds from consumers rather than just block them (or even just let us block them like we can the dashers). \n\nI know some here will say \"just don't do business with the apps\", but consumers are so addicted to apps that we can't just give them up cold-turkey because they account for a non-negligible amount of our sales. Furthermore, consumers who use the apps aren't ever budging off of them (we offer robust online ordering and delivery with aggressive marketing offers to switch over). We already mark up for the commission, but this is a new cost in both real dollars and wasted time. Is this fraud with no recourse going to just be a cost of doing business now? Has anyone had any luck going to state lawmakers, departments of justice, or etc. to move the needle at all to get to someone that actually knows what's going on at Doordash? With our volume (Top 10 in our market on Doordash) this kind of fraud occurs for us multiple times a week, especially towards the end of the months, and isn't a couple one-off's every now and then.",
+    "source": "https://www.reddit.com/r/restaurantowners/comments/1mchsne/any_success_with_filing_doordash_fraud_complaints/",
+    "suite": "policy",
+    "merchant_id": 1,
+    "expected_citations": [],
+    "reference": "The documents say nothing about complaints to a state agency, and the answer should say so without guessing. What they do give: DoorDash's merchant terms require any disagreement with an order or charge, fraud included, to be raised in writing within 14 days, and disputes with DoorDash go to binding individual arbitration, with small claims court as the exception."
+   },
+   "gold": null,
+   "grade": {
+    "outcome": "fail",
+    "reasons": [
+     "the judge: The answer says small claims court is \"the one carve-out\" from arbitration, but the cited \u00a713.2 also exempts claims for injunctive relief over intellectual-property misuse."
+    ],
+    "expected": [],
+    "found": [
+     "DoorDash Merchant Terms of Service (Sections 12 to 25) \u00a713/1, GOVERNING LAW & DISPUTE RESOLUTION (part 1)",
+     "DoorDash Merchant Terms of Service \u00a73, PAYMENTS",
+     "DoorDash Self-Delivery Addendum \u00a78, REFUNDS AND SUPPORT",
+     "DoorDash Storefront Merchant Terms \u00a72, PAYMENT AND REFUNDS"
+    ],
+    "judge": {
+     "outcome": "fail",
+     "reason": "The answer says small claims court is \"the one carve-out\" from arbitration, but the cited \u00a713.2 also exempts claims for injunctive relief over intellectual-property misuse.",
+     "model": "claude-opus-5-5",
+     "usage": {
+      "input_tokens": 5406,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 408
+     },
+     "cost_usd": 0.029784
+    }
+   },
+   "trace": {
+    "id": "d9216820-3431-4fd0-8029-e85052105efe",
+    "merchant_id": 1,
+    "question": "Any success with filing Doordash fraud complaints with state DOJ's?\n\nI'm curious if anyone has tried reporting delivery apps to your state department of justice when they uphold fraudulent refunds? \n\nWe have multiple cameras that record our entire packaging, sealing, and pickup process so we're in a strong position to provide absolute proof that Doordash is facilitating consumer fraud and petty theft when they deny disputes and won't review any proof you give them (while almost always requiring nothing from consumers to submit the claim). In some instances it's so egregious that the consumer's own feedback text proves their fraudulent intent (claiming \"missing items\" and then writing they were missing items not even on their order in the text) or upload photos of products that are obviously not ours. \n\nI'm at a loss of what else to do - we have the proof, Doordash won't review it even after multiple support tickets, and won't release any details for us to pursue consumers and drivers on our own when we support legal concern tickets. Even in credit card chargebacks we have enough evidence and details to pursue the consumer legally (and we do) so this a newfound, zero recourse problem now that Doordash decided back in April they just won't pay out merchants in disputes but will continue to allow unlimited refunds from consumers rather than just block them (or even just let us block them like we can the dashers). \n\nI know some here will say \"just don't do business with the apps\", but consumers are so addicted to apps that we can't just give them up cold-turkey because they account for a non-negligible amount of our sales. Furthermore, consumers who use the apps aren't ever budging off of them (we offer robust online ordering and delivery with aggressive marketing offers to switch over). We already mark up for the commission, but this is a new cost in both real dollars and wasted time. Is this fraud with no recourse going to just be a cost of doing business now? Has anyone had any luck going to state lawmakers, departments of justice, or etc. to move the needle at all to get to someone that actually knows what's going on at Doordash? With our volume (Top 10 in our market on Doordash) this kind of fraud occurs for us multiple times a week, especially towards the end of the months, and isn't a couple one-off's every now and then.",
+    "created_at": "2026-10-24T15:00:00+00:00",
+    "model": "claude-sonnet-5-5",
+    "status": "answered",
+    "answer": "I can't say whether anyone has had success taking this to a state department of justice. Neither my data nor the documents I can search cover regulator complaints or what other merchants have tried. I won't guess at advice that no document supports. The DoorDash terms do bear on your situation in a few ways.\n\nFirst, the deadline. [DoorDash Merchant Terms of Service \u00a73, PAYMENTS] requires you to report any dispute about a transaction, fee or order, including fraudulent transactions, within 14 days of that order. Late disputes are likely to be refused, so file each one inside that window and keep the ticket numbers.\n\nSecond, the formal route. [DoorDash Merchant Terms of Service (Sections 12 to 25) \u00a713/1, GOVERNING LAW & DISPUTE RESOLUTION (part 1)] sends disputes with DoorDash to binding individual arbitration under Delaware law. Before arbitration you must send written notice to Merchant.Informal.Resolution@doordash.com and hold a meet-and-confer call, which is to happen within 60 days of the notice. Small claims court is the one carve-out, and only on an individual basis. Your camera evidence could be used in either place, and the deadlines are paused while the informal process runs. Whether a state attorney general would act is a legal question for a lawyer, and the documents don't address it.\n\nThird, the cost side. [DoorDash Storefront Merchant Terms \u00a72, PAYMENT AND REFUNDS] says that absent merchant fraud DoorDash does not charge you for chargebacks. It does not say who bears a refund DoorDash grants on a customer complaint. The self-delivery addendum puts that cost on you only for complaints caused by you or your products, [DoorDash Self-Delivery Addendum \u00a78, REFUNDS AND SUPPORT]. That wording may help you argue that refunds with no basis in an order shouldn't fall on you, but it applies to self-delivery orders. I found nothing in the terms that lets you block a customer or that obliges DoorDash to release customer details.\n\nI can quantify the problem from your own data, such as DoorDash refunds by month and the share that land at month-end. I can also propose notifying the owner about a specific order. Tell me if you want either.",
+    "usage": {
+     "input_tokens": 5420,
+     "cache_read_tokens": 3987,
+     "cache_write_tokens": 3987,
+     "output_tokens": 873
+    },
+    "cost_usd": 0.030335,
+    "latency_ms": 14620,
+    "model_ms": 13044,
+    "tool_ms": 1575,
+    "retries": 0,
+    "steps": [
+     {
+      "seq": 1,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "DoorDash merchant dispute refund order error deadline to contest",
+       "usage": {
+        "input_tokens": 807,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 3987,
+        "output_tokens": 66
+       }
+      },
+      "latency_ms": 6092
+     },
+     {
+      "seq": 2,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "DoorDash merchant dispute refund order error deadline to contest",
+       "merchant_id": 1,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "DoorDash Storefront Merchant Terms \u00a72, PAYMENT AND REFUNDS",
+         "score": 0.6329,
+         "word_rank": 2,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "DoorDash Merchant Terms of Service (Sections 12 to 25) \u00a713/1, GOVERNING LAW & DISPUTE RESOLUTION (part 1)",
+         "score": 0.6057,
+         "word_rank": 1,
+         "used": true,
+         "shown_by": "both"
+        },
+        {
+         "label": "DoorDash Self-Delivery Addendum \u00a78, REFUNDS AND SUPPORT",
+         "score": 0.6614,
+         "word_rank": 17,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "DoorDash Merchant Terms of Service \u00a73, PAYMENTS",
+         "score": 0.6499,
+         "word_rank": 20,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 1575
+     },
+     {
+      "seq": 3,
+      "actor": "model",
+      "name": "answer",
+      "outcome": "answered",
+      "detail": {
+       "text": "I can't say whether anyone has had success taking this to a state department of justice. Neither my data nor the documents I can search cover regulator complaints or what other merchants have tried. I won't guess at advice that no document supports. The DoorDash terms do bear on your situation in a few ways.\n\nFirst, the deadline. [DoorDash Merchant Terms of Service \u00a73, PAYMENTS] requires you to report any dispute about a transaction, fee or order, including fraudulent transactions, within 14 days of that order. Late disputes are likely to be refused, so file each one inside that window and keep the ticket numbers.\n\nSecond, the formal route. [DoorDash Merchant Terms of Service (Sections 12 to 25) \u00a713/1, GOVERNING LAW & DISPUTE RESOLUTION (part 1)] sends disputes with DoorDash to binding individual arbitration under Delaware law. Before arbitration you must send written notice to Merchant.Informal.Resolution@doordash.com and hold a meet-and-confer call, which is to happen within 60 days of the notice. Small claims court is the one carve-out, and only on an individual basis. Your camera evidence could be used in either place, and the deadlines are paused while the informal process runs. Whether a state attorney general would act is a legal question for a lawyer, and the documents don't address it.\n\nThird, the cost side. [DoorDash Storefront Merchant Terms \u00a72, PAYMENT AND REFUNDS] says that absent merchant fraud DoorDash does not charge you for chargebacks. It does not say who bears a refund DoorDash grants on a customer complaint. The self-delivery addendum puts that cost on you only for complaints caused by you or your products, [DoorDash Self-Delivery Addendum \u00a78, REFUNDS AND SUPPORT]. That wording may help you argue that refunds with no basis in an order shouldn't fall on you, but it applies to self-delivery orders. I found nothing in the terms that lets you block a customer or that obliges DoorDash to release customer details.\n\nI can quantify the problem from your own data, such as DoorDash refunds by month and the share that land at month-end. I can also propose notifying the owner about a specific order. Tell me if you want either.",
+       "usage": {
+        "input_tokens": 4613,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 807
+       }
+      },
+      "latency_ms": 6952
+     },
+     {
+      "seq": 4,
+      "actor": "code",
+      "name": "citations",
+      "outcome": "passed",
+      "detail": {
+       "cited": [
+        "DoorDash Merchant Terms of Service (Sections 12 to 25) \u00a713/1, GOVERNING LAW & DISPUTE RESOLUTION (part 1)",
+        "DoorDash Merchant Terms of Service \u00a73, PAYMENTS",
+        "DoorDash Self-Delivery Addendum \u00a78, REFUNDS AND SUPPORT",
+        "DoorDash Storefront Merchant Terms \u00a72, PAYMENT AND REFUNDS"
+       ],
+       "retrieved": [
+        "DoorDash Merchant Terms of Service (Sections 12 to 25) \u00a713/1, GOVERNING LAW & DISPUTE RESOLUTION (part 1)",
+        "DoorDash Merchant Terms of Service \u00a73, PAYMENTS",
+        "DoorDash Self-Delivery Addendum \u00a78, REFUNDS AND SUPPORT",
+        "DoorDash Storefront Merchant Terms \u00a72, PAYMENT AND REFUNDS"
+       ],
+       "not_retrieved": []
+      },
+      "latency_ms": 0
+     }
+    ],
+    "proposals": []
+   },
+   "rep": 0
+  },
+  {
+   "case": {
+    "id": "own-175",
+    "family": "fam-105",
+    "question": "As an owner, can I add cash tips received to the employee tip pool?\n\nWe have a convenience store with a short order grill.\u00a0 Customers can leave tips when they pay with their card, but we also have a tip jar by the register, where they can leave cash tips.\u00a0 All employees are paid well over minimum wage, and we don't have servers/waiters, so we just do a weekly tip pool, based on hours worked.\u00a0 Right now, I run a tip report, add the weekly card tip amount to the weekly cash amount, and calculate each employee's earnings based on their hours worked but as our business grows, it is starting to take longer and longer each week.\u00a0 I use square payroll, so I noticed tips paid via card can automatically be calculated with the tip pool and added to their check.\u00a0 How would I add the cash tip jar?\u00a0 I know there is a way for employees to declare cash tips when they clock out, but these cash tips are not given to a specific employee, but instead just left in a locked shared tip jar throughout the week. Is there a way I (as the owner) can add these cash tips to the total tip amount so it is calculated in the tip pool and added to the employee's tips on their paycheck?",
+    "mismatch": true,
+    "source": "https://community.squareup.com/t5/Staff-Payroll/As-an-owner-can-I-add-cash-tips-received-to-the-employee-tip/td-p/845907",
+    "suite": "policy",
+    "merchant_id": 1,
+    "expected_citations": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling"
+    ],
+    "reference": "Yes, the jar cash can be pooled with the card tips for the employees. Where no tip credit is taken, the federal rule lets an employer run a pool that includes employees who do not customarily receive tips. The owner, managers and supervisors take nothing from it, and everything collected must be paid out by the regular payday for that workweek. Square's articles describe pooling tips taken through the register and team members declaring their own cash tips. They give no way for an owner to add jar cash to the automatic pool, and the answer should say so without inventing steps."
+   },
+   "gold": null,
+   "grade": {
+    "outcome": "fail",
+    "reasons": [
+     "cited 29 CFR Part 531 \u00a7531.54, Tip pooling, Square Support Center \u00a78141, Tip out restaurant team members, Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1) but did not cite 29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "the citations step failed: [29 CFR Part 531 \u00a7531.54, Tip pooling] is not the label of a section that was shown"
+    ],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling"
+    ],
+    "found": [
+     "29 CFR Part 531 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members",
+     "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)"
+    ],
+    "judge": null
+   },
+   "trace": {
+    "id": "efbdcc57-3c86-4c1f-9a7f-37b6d801d1c5",
+    "merchant_id": 1,
+    "question": "As an owner, can I add cash tips received to the employee tip pool?\n\nWe have a convenience store with a short order grill.\u00a0 Customers can leave tips when they pay with their card, but we also have a tip jar by the register, where they can leave cash tips.\u00a0 All employees are paid well over minimum wage, and we don't have servers/waiters, so we just do a weekly tip pool, based on hours worked.\u00a0 Right now, I run a tip report, add the weekly card tip amount to the weekly cash amount, and calculate each employee's earnings based on their hours worked but as our business grows, it is starting to take longer and longer each week.\u00a0 I use square payroll, so I noticed tips paid via card can automatically be calculated with the tip pool and added to their check.\u00a0 How would I add the cash tip jar?\u00a0 I know there is a way for employees to declare cash tips when they clock out, but these cash tips are not given to a specific employee, but instead just left in a locked shared tip jar throughout the week. Is there a way I (as the owner) can add these cash tips to the total tip amount so it is calculated in the tip pool and added to the employee's tips on their paycheck?",
+    "created_at": "2026-10-24T15:00:00+00:00",
+    "model": "claude-sonnet-5-5",
+    "status": "answered",
+    "answer": "Yes, you can legally include the tip jar cash in the pool. The documents I can search don't show a way to enter it into Square's automatic pool calculation, so you would still add that part yourself.\n\n**Whether it's allowed.** Your employees are paid full minimum wage or more, and you take no tip credit. In that case a pool may include cooks and other staff who don't customarily receive tips [29 CFR Part 531 \u00a7531.54, Tip pooling]. Cash in a shared jar can be pooled the same way as card tips. You, as the owner, may not take anything from the pool. Managers and supervisors may not take from it either, and that includes an owner who is actively managing the business [29 CFR Part 531 \u00a7531.54, Tip pooling]. Keep any such person marked as not tip eligible.\n\nYou also have to pay out the full amount, cash included, by the regular payday for the workweek in which the tips were collected. If you can't know the amounts before payroll runs, pay them out as soon as practicable after payday [29 CFR Part 531 \u00a7531.54, Tip pooling].\n\n**Whether Square can do it.** Square's tip pooling can split tips weekly based on hours worked, and it uses tips taken through Square [Square Support Center \u00a78141, Tip out restaurant team members]. The Square articles I found don't describe any way for an owner to enter a lump-sum cash jar amount into the pool calculation. The instant tip payouts article says only tips collected through Square transactions are eligible for those payouts [Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)]. The cash-declaration feature you mentioned also isn't covered in what I found. I can't confirm that a manual entry for the jar exists, so check with Square Payroll support.\n\n**Options the documents support.** One is to keep adding the jar total to the card tips yourself and then distribute it. You could do that by hours worked and pay it with payroll. The other is to pay the cash out of the drawer using the Pay In/Out function. Square describes that for tipping out team members [Square Support Center \u00a78141, Tip out restaurant team members]. Whatever you choose, keep a written record of the weekly jar count and each person's share.\n\nYour own house policies returned nothing on tip jars or pooling, so nothing there changes this.",
+    "usage": {
+     "input_tokens": 16514,
+     "cache_read_tokens": 11961,
+     "cache_write_tokens": 0,
+     "output_tokens": 909
+    },
+    "cost_usd": 0.04451,
+    "latency_ms": 11533,
+    "model_ms": 9089,
+    "tool_ms": 2442,
+    "retries": 0,
+    "steps": [
+     {
+      "seq": 1,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "add cash tips from tip jar to tip pool in Square Payroll",
+       "usage": {
+        "input_tokens": 451,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 67
+       }
+      },
+      "latency_ms": 1553
+     },
+     {
+      "seq": 2,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "add cash tips from tip jar to tip pool in Square Payroll",
+       "merchant_id": 1,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a78141, Tip out restaurant team members",
+         "score": 0.6634,
+         "word_rank": 1,
+         "used": true,
+         "shown_by": "both"
+        },
+        {
+         "label": "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)",
+         "score": 0.6511,
+         "word_rank": 2,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+         "score": 0.5233,
+         "word_rank": 3,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78616/2, Set up and manage instant tip payouts (part 2)",
+         "score": 0.6554,
+         "word_rank": 20,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 1236
+     },
+     {
+      "seq": 3,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "house policy tip jar cash tips owner manager tip pool",
+       "usage": {
+        "input_tokens": 5337,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 96
+       }
+      },
+      "latency_ms": 1130
+     },
+     {
+      "seq": 4,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "house policy tip jar cash tips owner manager tip pool",
+       "merchant_id": 1,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a78141, Tip out restaurant team members",
+         "score": 0.5176,
+         "word_rank": 1,
+         "used": true,
+         "shown_by": "both"
+        },
+        {
+         "label": "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+         "score": 0.5355,
+         "word_rank": 13,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)",
+         "score": 0.4259,
+         "word_rank": 3,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.59, The tip wage credit",
+         "score": 0.4582,
+         "word_rank": 8,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 1206
+     },
+     {
+      "seq": 5,
+      "actor": "model",
+      "name": "answer",
+      "outcome": "answered",
+      "detail": {
+       "text": "Yes, you can legally include the tip jar cash in the pool. The documents I can search don't show a way to enter it into Square's automatic pool calculation, so you would still add that part yourself.\n\n**Whether it's allowed.** Your employees are paid full minimum wage or more, and you take no tip credit. In that case a pool may include cooks and other staff who don't customarily receive tips [29 CFR Part 531 \u00a7531.54, Tip pooling]. Cash in a shared jar can be pooled the same way as card tips. You, as the owner, may not take anything from the pool. Managers and supervisors may not take from it either, and that includes an owner who is actively managing the business [29 CFR Part 531 \u00a7531.54, Tip pooling]. Keep any such person marked as not tip eligible.\n\nYou also have to pay out the full amount, cash included, by the regular payday for the workweek in which the tips were collected. If you can't know the amounts before payroll runs, pay them out as soon as practicable after payday [29 CFR Part 531 \u00a7531.54, Tip pooling].\n\n**Whether Square can do it.** Square's tip pooling can split tips weekly based on hours worked, and it uses tips taken through Square [Square Support Center \u00a78141, Tip out restaurant team members]. The Square articles I found don't describe any way for an owner to enter a lump-sum cash jar amount into the pool calculation. The instant tip payouts article says only tips collected through Square transactions are eligible for those payouts [Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)]. The cash-declaration feature you mentioned also isn't covered in what I found. I can't confirm that a manual entry for the jar exists, so check with Square Payroll support.\n\n**Options the documents support.** One is to keep adding the jar total to the card tips yourself and then distribute it. You could do that by hours worked and pay it with payroll. The other is to pay the cash out of the drawer using the Pay In/Out function. Square describes that for tipping out team members [Square Support Center \u00a78141, Tip out restaurant team members]. Whatever you choose, keep a written record of the weekly jar count and each person's share.\n\nYour own house policies returned nothing on tip jars or pooling, so nothing there changes this.",
+       "usage": {
+        "input_tokens": 10726,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 746
+       }
+      },
+      "latency_ms": 6406
+     },
+     {
+      "seq": 6,
+      "actor": "code",
+      "name": "citations",
+      "outcome": "failed",
+      "detail": {
+       "cited": [
+        "29 CFR Part 531 \u00a7531.54, Tip pooling",
+        "Square Support Center \u00a78141, Tip out restaurant team members",
+        "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)"
+       ],
+       "retrieved": [
+        "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+        "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.59, The tip wage credit",
+        "Square Support Center \u00a78141, Tip out restaurant team members",
+        "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)",
+        "Square Support Center \u00a78616/2, Set up and manage instant tip payouts (part 2)"
+       ],
+       "not_retrieved": [
+        "29 CFR Part 531 \u00a7531.54, Tip pooling"
+       ],
+       "reason": "cited a section that was not retrieved"
+      },
+      "latency_ms": 0
+     }
+    ],
+    "proposals": []
+   },
+   "rep": 0
+  },
+  {
+   "case": {
+    "id": "own-224",
+    "family": "fam-23",
+    "question": "how to input tips on square terminal?\n\nJust have a question in regards about how to input tips in the terminal.\u00a0 Also if a customer decided to call his credit card company to canceled the amount after service rendered.\u00a0 How do I dispute this?\u00a0 Thanks",
+    "source": "https://community.squareup.com/t5/Archived-Discussions-Read-Only/how-to-input-tips-on-square-terminal/td-p/178998",
+    "suite": "policy",
+    "merchant_id": 2,
+    "expected_citations": [],
+    "reference": "Square asks for whatever shows the sale was real and delivered: the receipt or invoice, proof of delivery or service, any messages with the customer, and for in-person sales the signed receipt. There is a seven-day window to send it, and Square challenges the dispute with what it has if nothing is sent. The bank decides, not Square."
+   },
+   "gold": null,
+   "grade": {
+    "outcome": "pass",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Payment Terms \u00a722, Contesting Chargebacks",
+     "Square Support Center \u00a73882/1, Manage payment disputes (part 1)",
+     "Square Support Center \u00a75807, Accept payments with Square Virtual Terminal",
+     "Square Support Center \u00a76138/1, Prevent payment disputes (part 1)",
+     "Square Support Center \u00a76543, Accept payments with Square Terminal",
+     "Square Support Center \u00a77377, Manage canceled disputes",
+     "Square Support Center \u00a78141, Tip out restaurant team members",
+     "Square Support Center \u00a78175, Customize and apply automatic gratuity",
+     "Square Support Center \u00a78565, Respond to disputes for unauthorized charges"
+    ],
+    "judge": {
+     "outcome": "pass",
+     "reason": "the answer matches the reference's conclusion: respond in Square Dashboard with receipts, proof of service and customer messages, and the bank, not Square, decides. It omits the seven-day window, but nothing it says contradicts the reference or the cited sections.",
+     "model": "claude-opus-5-5",
+     "usage": {
+      "input_tokens": 13255,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 408
+     },
+     "cost_usd": 0.06118
+    }
+   },
+   "trace": {
+    "id": "1fe3a0cd-eb9c-4d5a-b2df-70e61959c3e8",
+    "merchant_id": 2,
+    "question": "how to input tips on square terminal?\n\nJust have a question in regards about how to input tips in the terminal.\u00a0 Also if a customer decided to call his credit card company to canceled the amount after service rendered.\u00a0 How do I dispute this?\u00a0 Thanks",
+    "created_at": "2026-10-24T15:00:00+00:00",
+    "model": "claude-sonnet-5-5",
+    "status": "answered",
+    "answer": "Tips on Square Terminal: the documents I can search don't give step-by-step instructions for entering a tip on a Terminal. The Terminal article only covers taking the payment: add items or use Keypad, tap Charge, then the customer taps, dips or swipes [Square Support Center \u00a76543, Accept payments with Square Terminal]. The Virtual Terminal article says you can add tips before charging, but that is the browser tool, not the Terminal device [Square Support Center \u00a75807, Accept payments with Square Virtual Terminal]. For tip prompt settings on the device, I'd check Square's support directly.\n\nTwo related points from the documents. By default each team member keeps 100% of the tips they collect, and tip pooling is set up in Square Dashboard under Staff > Settings > Tips [Square Support Center \u00a78141, Tip out restaurant team members]. If you want an automatic tip on large parties, that is set in Settings > Restaurant settings > Service settings > Automatic gratuity [Square Support Center \u00a78175, Customize and apply automatic gratuity].\n\nCustomer calls their card company: you don't file the dispute. The customer's bank opens a chargeback, and you respond to it. The steps are:\n\n1. Square tells you about the dispute and puts a hold on the disputed funds [Square Support Center \u00a73882/1, Manage payment disputes (part 1)].\n2. In Square Dashboard, go to Orders & payments > Disputes. The account owner, or a team member with the \"Respond to disputes\" permission, can accept or challenge it [Square Support Center \u00a73882/1, Manage payment disputes (part 1)].\n3. To challenge it, submit evidence quickly. Useful items are the itemized receipt, the signed receipt, proof the service was provided, your refund and cancellation policy, and any messages with the customer [Square Support Center \u00a76138/1, Prevent payment disputes (part 1)]. If the customer claims they didn't authorize the charge, add proof tying the transaction to the cardholder [Square Support Center \u00a78565, Respond to disputes for unauthorized charges].\n4. The bank's decision is final, and Square doesn't decide it. If you lose, or you choose not to contest, Square can recover the amount and any fees from your account [Square Payment Terms \u00a722, Contesting Chargebacks]. Late or missing documentation can make a chargeback irreversible [Square Payment Terms \u00a722, Contesting Chargebacks].\n5. If the customer agrees to withdraw the dispute, they must cancel it with their own bank. Square can't do that for them. Keep submitting your evidence anyway, in case they don't follow through [Square Support Center \u00a77377, Manage canceled disputes].\n\nSquare's terms are what decide this, and I found no restaurant-specific chargeback rule in your own policies. Dips and taps, as opposed to keyed entries, also protect you against fraud-type disputes [Square Support Center \u00a78565, Respond to disputes for unauthorized charges].",
+    "usage": {
+     "input_tokens": 65322,
+     "cache_read_tokens": 19935,
+     "cache_write_tokens": 0,
+     "output_tokens": 1322
+    },
+    "cost_usd": 0.147851,
+    "latency_ms": 13041,
+    "model_ms": 11372,
+    "tool_ms": 1664,
+    "retries": 0,
+    "steps": [
+     {
+      "seq": 1,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "add tip on Square Terminal, tipping settings",
+       "usage": {
+        "input_tokens": 165,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 61
+       }
+      },
+      "latency_ms": 800
+     },
+     {
+      "seq": 2,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "add tip on Square Terminal, tipping settings",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a78141, Tip out restaurant team members",
+         "score": 0.6253,
+         "word_rank": 6,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a75807, Accept payments with Square Virtual Terminal",
+         "score": 0.5864,
+         "word_rank": 2,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78364/1, Customize payment link settings (part 1)",
+         "score": 0.5652,
+         "word_rank": 1,
+         "used": true,
+         "shown_by": "both"
+        },
+        {
+         "label": "Square Support Center \u00a78175, Customize and apply automatic gratuity",
+         "score": 0.6042,
+         "word_rank": 13,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 363
+     },
+     {
+      "seq": 3,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "customer disputes card payment chargeback with card issuer; respond to dispute",
+       "usage": {
+        "input_tokens": 6692,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 69
+       }
+      },
+      "latency_ms": 928
+     },
+     {
+      "seq": 4,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "customer disputes card payment chargeback with card issuer; respond to dispute",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a73882/1, Manage payment disputes (part 1)",
+         "score": 0.5923,
+         "word_rank": 1,
+         "used": true,
+         "shown_by": "both"
+        },
+        {
+         "label": "Square Support Center \u00a77377, Manage canceled disputes",
+         "score": 0.5765,
+         "word_rank": 7,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a76138/1, Prevent payment disputes (part 1)",
+         "score": 0.5463,
+         "word_rank": 2,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Payment Terms \u00a722, Contesting Chargebacks",
+         "score": 0.5473,
+         "word_rank": 8,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 301
+     },
+     {
+      "seq": 5,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "Square Terminal checkout tipping on-screen tip prompt, tip after payment",
+       "usage": {
+        "input_tokens": 12946,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 125
+       }
+      },
+      "latency_ms": 1391
+     },
+     {
+      "seq": 6,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "Square Terminal checkout tipping on-screen tip prompt, tip after payment",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a76543, Accept payments with Square Terminal",
+         "score": 0.623,
+         "word_rank": 7,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a75807, Accept payments with Square Virtual Terminal",
+         "score": 0.5824,
+         "word_rank": 14,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a76139, Print and send receipts",
+         "score": 0.5311,
+         "word_rank": 4,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78633/1, Set up and manage Real Time Check View (part 1)",
+         "score": 0.5402,
+         "word_rank": 10,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 690
+     },
+     {
+      "seq": 7,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "house policy chargeback dispute customer card refund who approves",
+       "usage": {
+        "input_tokens": 19594,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 89
+       }
+      },
+      "latency_ms": 1026
+     },
+     {
+      "seq": 8,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "house policy chargeback dispute customer card refund who approves",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a73882/1, Manage payment disputes (part 1)",
+         "score": 0.5036,
+         "word_rank": 2,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Payment Terms \u00a734, Refunds and Returns",
+         "score": 0.4771,
+         "word_rank": 5,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78565, Respond to disputes for unauthorized charges",
+         "score": 0.5157,
+         "word_rank": 16,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a76138/1, Prevent payment disputes (part 1)",
+         "score": 0.4556,
+         "word_rank": 3,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 310
+     },
+     {
+      "seq": 9,
+      "actor": "model",
+      "name": "answer",
+      "outcome": "answered",
+      "detail": {
+       "text": "Tips on Square Terminal: the documents I can search don't give step-by-step instructions for entering a tip on a Terminal. The Terminal article only covers taking the payment: add items or use Keypad, tap Charge, then the customer taps, dips or swipes [Square Support Center \u00a76543, Accept payments with Square Terminal]. The Virtual Terminal article says you can add tips before charging, but that is the browser tool, not the Terminal device [Square Support Center \u00a75807, Accept payments with Square Virtual Terminal]. For tip prompt settings on the device, I'd check Square's support directly.\n\nTwo related points from the documents. By default each team member keeps 100% of the tips they collect, and tip pooling is set up in Square Dashboard under Staff > Settings > Tips [Square Support Center \u00a78141, Tip out restaurant team members]. If you want an automatic tip on large parties, that is set in Settings > Restaurant settings > Service settings > Automatic gratuity [Square Support Center \u00a78175, Customize and apply automatic gratuity].\n\nCustomer calls their card company: you don't file the dispute. The customer's bank opens a chargeback, and you respond to it. The steps are:\n\n1. Square tells you about the dispute and puts a hold on the disputed funds [Square Support Center \u00a73882/1, Manage payment disputes (part 1)].\n2. In Square Dashboard, go to Orders & payments > Disputes. The account owner, or a team member with the \"Respond to disputes\" permission, can accept or challenge it [Square Support Center \u00a73882/1, Manage payment disputes (part 1)].\n3. To challenge it, submit evidence quickly. Useful items are the itemized receipt, the signed receipt, proof the service was provided, your refund and cancellation policy, and any messages with the customer [Square Support Center \u00a76138/1, Prevent payment disputes (part 1)]. If the customer claims they didn't authorize the charge, add proof tying the transaction to the cardholder [Square Support Center \u00a78565, Respond to disputes for unauthorized charges].\n4. The bank's decision is final, and Square doesn't decide it. If you lose, or you choose not to contest, Square can recover the amount and any fees from your account [Square Payment Terms \u00a722, Contesting Chargebacks]. Late or missing documentation can make a chargeback irreversible [Square Payment Terms \u00a722, Contesting Chargebacks].\n5. If the customer agrees to withdraw the dispute, they must cancel it with their own bank. Square can't do that for them. Keep submitting your evidence anyway, in case they don't follow through [Square Support Center \u00a77377, Manage canceled disputes].\n\nSquare's terms are what decide this, and I found no restaurant-specific chargeback rule in your own policies. Dips and taps, as opposed to keyed entries, also protect you against fraud-type disputes [Square Support Center \u00a78565, Respond to disputes for unauthorized charges].",
+       "usage": {
+        "input_tokens": 25925,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 978
+       }
+      },
+      "latency_ms": 7227
+     },
+     {
+      "seq": 10,
+      "actor": "code",
+      "name": "citations",
+      "outcome": "passed",
+      "detail": {
+       "cited": [
+        "Square Payment Terms \u00a722, Contesting Chargebacks",
+        "Square Support Center \u00a73882/1, Manage payment disputes (part 1)",
+        "Square Support Center \u00a75807, Accept payments with Square Virtual Terminal",
+        "Square Support Center \u00a76138/1, Prevent payment disputes (part 1)",
+        "Square Support Center \u00a76543, Accept payments with Square Terminal",
+        "Square Support Center \u00a77377, Manage canceled disputes",
+        "Square Support Center \u00a78141, Tip out restaurant team members",
+        "Square Support Center \u00a78175, Customize and apply automatic gratuity",
+        "Square Support Center \u00a78565, Respond to disputes for unauthorized charges"
+       ],
+       "retrieved": [
+        "Square Payment Terms \u00a722, Contesting Chargebacks",
+        "Square Payment Terms \u00a734, Refunds and Returns",
+        "Square Support Center \u00a73882/1, Manage payment disputes (part 1)",
+        "Square Support Center \u00a75807, Accept payments with Square Virtual Terminal",
+        "Square Support Center \u00a76138/1, Prevent payment disputes (part 1)",
+        "Square Support Center \u00a76139, Print and send receipts",
+        "Square Support Center \u00a76543, Accept payments with Square Terminal",
+        "Square Support Center \u00a77377, Manage canceled disputes",
+        "Square Support Center \u00a78141, Tip out restaurant team members",
+        "Square Support Center \u00a78175, Customize and apply automatic gratuity",
+        "Square Support Center \u00a78364/1, Customize payment link settings (part 1)",
+        "Square Support Center \u00a78565, Respond to disputes for unauthorized charges",
+        "Square Support Center \u00a78633/1, Set up and manage Real Time Check View (part 1)"
+       ],
+       "not_retrieved": []
+      },
+      "latency_ms": 0
+     }
+    ],
+    "proposals": []
+   },
+   "rep": 0
+  },
+  {
+   "case": {
+    "id": "own-255",
+    "family": "fam-104",
+    "question": "Adding menu for online orders\n\nI am new to square and online ordering and I cannot, for the life of me, figure out how or where to add my menu for customers to use for ordering! What am I missing?!",
+    "source": "https://community.squareup.com/t5/Orders-Menu-Items-Catalog/Adding-menu-for-online-orders/td-p/774958",
+    "suite": "policy",
+    "merchant_id": 2,
+    "expected_citations": [
+     "Square Support Center \u00a76852/1, Set up your website (part 1)"
+    ],
+    "reference": "Square's site setup article gives the order: build the item library (items and categories), set those items up for online selling, give them a fulfillment method such as pickup or delivery, create an ordering page, then publish the site. The step-by-step pages for adding items are not among the documents, so the answer should give this order and say the detailed steps are not available, without inventing them."
+   },
+   "gold": null,
+   "grade": {
+    "outcome": "pass",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a76852/1, Set up your website (part 1)"
+    ],
+    "found": [
+     "Square Support Center \u00a76852/1, Set up your website (part 1)",
+     "Square Support Center \u00a76859/1, Manage checkout options for your website (part 1)",
+     "Square Support Center \u00a77142, Set up and manage QR code ordering for your website",
+     "Square Support Center \u00a78559/1, Manage your DoorDash integration with Square (part 1)"
+    ],
+    "judge": {
+     "outcome": "pass",
+     "reason": "the answer gives the same order as the reference (build items and categories, set them up for online selling with a fulfillment method, create an ordering page, publish) and says the detailed item-setup steps aren't in the documents. Its side remarks about the template, team-member permissions and DoorDash are loosely worded but not contradicted by the cited sections.",
+     "model": "claude-opus-5-5",
+     "usage": {
+      "input_tokens": 7829,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 663
+     },
+     "cost_usd": 0.044576
+    }
+   },
+   "trace": {
+    "id": "c6fd8507-cf2e-43c4-8c68-4ad0cfc0c473",
+    "merchant_id": 2,
+    "question": "Adding menu for online orders\n\nI am new to square and online ordering and I cannot, for the life of me, figure out how or where to add my menu for customers to use for ordering! What am I missing?!",
+    "created_at": "2026-10-24T15:00:00+00:00",
+    "model": "claude-sonnet-5-5",
+    "status": "answered",
+    "answer": "You're probably missing that the menu is built in two steps. First you create your items in Square, then you publish them on an ordering page. This is from Square's support articles. Your own written policies don't say anything about this.\n\n1. Build the item library. In Square Dashboard, create your items and categories. Then set each item up for online selling, and assign it a fulfillment method such as pickup or delivery. Items without a fulfillment method won't show up for online ordering. [Square Support Center \u00a76852/1, Set up your website (part 1)]\n\n2. Create an ordering page. Square's site-setup article tells you to create one for your website. Then publish the site. You do this under Channels > Square Online. The QR code article says the page has to use the \"Order Online\" template. [Square Support Center \u00a76852/1, Set up your website (part 1)] [Square Support Center \u00a77142, Set up and manage QR code ordering for your website]\n\n3. Finish the setup. Set up your pickup or delivery options and your taxes. Then go to Website settings > Checkout to set up tipping and customer notes. [Square Support Center \u00a76852/1, Set up your website (part 1)] [Square Support Center \u00a76859/1, Manage checkout options for your website (part 1)]\n\nIf you also use DoorDash, the menu doesn't carry over by itself. Go to Online > Sales channels, click Manage next to DoorDash, click the three dots next to your location, and choose Add menu. [Square Support Center \u00a78559/1, Manage your DoorDash integration with Square (part 1)]\n\nSquare's site-setup article also says you can upload a PDF menu to your site. That only displays the menu. Customers can't order from it. The documents I searched don't give step-by-step instructions for the item setup, so I can't walk you through those screens. Also, only account owners can sign up for a website. If you're a team member, you need the online permission.",
+    "usage": {
+     "input_tokens": 15035,
+     "cache_read_tokens": 11961,
+     "cache_write_tokens": 0,
+     "output_tokens": 717
+    },
+    "cost_usd": 0.039632,
+    "latency_ms": 7343,
+    "model_ms": 6254,
+    "tool_ms": 1086,
+    "retries": 0,
+    "steps": [
+     {
+      "seq": 1,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "add menu items to Square Online ordering site",
+       "usage": {
+        "input_tokens": 150,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 58
+       }
+      },
+      "latency_ms": 703
+     },
+     {
+      "seq": 2,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "add menu items to Square Online ordering site",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a76859/1, Manage checkout options for your website (part 1)",
+         "score": 0.616,
+         "word_rank": 3,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a76852/1, Set up your website (part 1)",
+         "score": 0.6041,
+         "word_rank": 2,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a76859/2, Manage checkout options for your website (part 2)",
+         "score": 0.6157,
+         "word_rank": 6,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a77142, Set up and manage QR code ordering for your website",
+         "score": 0.6604,
+         "word_rank": 16,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 753
+     },
+     {
+      "seq": 3,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "restaurant house policy online menu changes prices items approval",
+       "usage": {
+        "input_tokens": 6343,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 62
+       }
+      },
+      "latency_ms": 863
+     },
+     {
+      "seq": 4,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "1 section",
+      "detail": {
+       "query": "restaurant house policy online menu changes prices items approval",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a78559/1, Manage your DoorDash integration with Square (part 1)",
+         "score": 0.3997,
+         "word_rank": 1,
+         "used": true,
+         "shown_by": "words"
+        },
+        {
+         "label": "Uber Eats Merchant Terms and Conditions \u00a732/3, Definitions (part 3)",
+         "score": 0.3788,
+         "word_rank": 5,
+         "used": false,
+         "shown_by": null
+        },
+        {
+         "label": "Uber Eats Merchant Terms and Conditions \u00a72/3, Sales Channels (part 3)",
+         "score": 0.3841,
+         "word_rank": 12,
+         "used": false,
+         "shown_by": null
+        },
+        {
+         "label": "Uber Eats Merchant Terms and Conditions \u00a732/6, Definitions (part 6)",
+         "score": 0.3974,
+         "word_rank": 20,
+         "used": false,
+         "shown_by": null
+        }
+       ]
+      },
+      "latency_ms": 333
+     },
+     {
+      "seq": 5,
+      "actor": "model",
+      "name": "answer",
+      "outcome": "answered",
+      "detail": {
+       "text": "You're probably missing that the menu is built in two steps. First you create your items in Square, then you publish them on an ordering page. This is from Square's support articles. Your own written policies don't say anything about this.\n\n1. Build the item library. In Square Dashboard, create your items and categories. Then set each item up for online selling, and assign it a fulfillment method such as pickup or delivery. Items without a fulfillment method won't show up for online ordering. [Square Support Center \u00a76852/1, Set up your website (part 1)]\n\n2. Create an ordering page. Square's site-setup article tells you to create one for your website. Then publish the site. You do this under Channels > Square Online. The QR code article says the page has to use the \"Order Online\" template. [Square Support Center \u00a76852/1, Set up your website (part 1)] [Square Support Center \u00a77142, Set up and manage QR code ordering for your website]\n\n3. Finish the setup. Set up your pickup or delivery options and your taxes. Then go to Website settings > Checkout to set up tipping and customer notes. [Square Support Center \u00a76852/1, Set up your website (part 1)] [Square Support Center \u00a76859/1, Manage checkout options for your website (part 1)]\n\nIf you also use DoorDash, the menu doesn't carry over by itself. Go to Online > Sales channels, click Manage next to DoorDash, click the three dots next to your location, and choose Add menu. [Square Support Center \u00a78559/1, Manage your DoorDash integration with Square (part 1)]\n\nSquare's site-setup article also says you can upload a PDF menu to your site. That only displays the menu. Customers can't order from it. The documents I searched don't give step-by-step instructions for the item setup, so I can't walk you through those screens. Also, only account owners can sign up for a website. If you're a team member, you need the online permission.",
+       "usage": {
+        "input_tokens": 8542,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 597
+       }
+      },
+      "latency_ms": 4688
+     },
+     {
+      "seq": 6,
+      "actor": "code",
+      "name": "citations",
+      "outcome": "passed",
+      "detail": {
+       "cited": [
+        "Square Support Center \u00a76852/1, Set up your website (part 1)",
+        "Square Support Center \u00a76859/1, Manage checkout options for your website (part 1)",
+        "Square Support Center \u00a77142, Set up and manage QR code ordering for your website",
+        "Square Support Center \u00a78559/1, Manage your DoorDash integration with Square (part 1)"
+       ],
+       "retrieved": [
+        "Square Support Center \u00a76852/1, Set up your website (part 1)",
+        "Square Support Center \u00a76859/1, Manage checkout options for your website (part 1)",
+        "Square Support Center \u00a76859/2, Manage checkout options for your website (part 2)",
+        "Square Support Center \u00a77142, Set up and manage QR code ordering for your website",
+        "Square Support Center \u00a78559/1, Manage your DoorDash integration with Square (part 1)"
+       ],
+       "not_retrieved": []
+      },
+      "latency_ms": 0
+     }
+    ],
+    "proposals": []
+   },
+   "rep": 0
+  }
+ ]
+}

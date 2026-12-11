@@ -39,6 +39,7 @@ class Settings:
 DEFAULT = Settings()
 
 _CITATION = re.compile(r"\[([^\[\]]*§\s*\d+[^\[\]]*)\]")
+_DOCUMENT_AND_NUMBER = re.compile(r"^(.*?)\s*§\s*([\w./-]+)")
 
 
 @dataclass
@@ -369,10 +370,48 @@ def citations_in(text: str) -> set[str]:
     }
 
 
+def cited_sections(text: str, shown: set[str]) -> dict[str, str]:
+    """Each label as the answer wrote it, mapped to the shown section it points at. A label
+    worded differently counts when one shown section, and only one, has its section number
+    and a document name starting the same way; any other label maps to itself."""
+
+    return {written: _shown_as(written, shown) for written in citations_in(text)}
+
+
+def _shown_as(written: str, shown: set[str]) -> str:
+    if written in shown:
+        return written
+
+    fits = [label for label in shown if _same_section(written, label)]
+
+    return fits[0] if len(fits) == 1 else written
+
+
+def _same_section(written: str, shown: str) -> bool:
+    w, s = _document_and_number(written), _document_and_number(shown)
+
+    return w is not None and s is not None and w[1] == s[1] and s[0].startswith(w[0])
+
+
+def _document_and_number(label: str) -> tuple[str, str] | None:
+    m = _DOCUMENT_AND_NUMBER.match(label.replace("’", "'"))
+
+    if not m:
+        return None
+
+    return m.group(1).rstrip(", ").casefold(), m.group(2).rstrip(".").casefold()
+
+
 def _check_citations(trace: Trace, text: str, retrieved: set[str]) -> None:
-    cited = citations_in(text)
+    read = cited_sections(text, retrieved)
+    cited = set(read.values())
     missing = sorted(cited - retrieved)
-    detail = {"cited": sorted(cited), "retrieved": sorted(retrieved), "not_retrieved": missing}
+    detail = {
+        "cited": sorted(cited),
+        "retrieved": sorted(retrieved),
+        "not_retrieved": missing,
+        "read_as": {written: label for written, label in read.items() if written != label},
+    }
 
     if not retrieved:
         outcome = "failed" if cited else "passed"

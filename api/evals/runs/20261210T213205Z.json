@@ -1,0 +1,2660 @@
+{
+ "summary": {
+  "ran_at": "2026-12-10T21:32:05.514918+00:00",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "retrieval_threshold": 0.4,
+  "commit": "70f149f",
+  "dataset": "ops_eval, data/generate.py seed 42",
+  "frozen_now": "2026-10-24T15:00:00Z",
+  "ground_truth": "Hand-written by the author. SQL cases are graded against a gold query run on the frozen ops_eval database at eval time; policy cases against the sections the author identified and, for a prose rule, against a reference answer by a judge model that runs only after the code checks pass; refusals and proposals against the status the loop records; the tenant case against the other restaurant's figure, which must not appear. Every case also checks that each query the guard let through was pinned to the asking restaurant. The own- cases are owners' posts from Reddit and the Square Seller Community, kept word for word; each is graded against its family's key in families.json.",
+  "cases": 12,
+  "scored": 12,
+  "passed": 7,
+  "errors": 0,
+  "suites": {
+   "policy": {
+    "passed": 7,
+    "total": 12
+   }
+  },
+  "cost_total_usd": 0.4549,
+  "judge": {
+   "model": "claude-opus-5-5",
+   "calls": 7,
+   "failed": 0,
+   "cost_usd": 0.1213
+  },
+  "cost_per_answered_median_usd": 0.0364,
+  "cost_per_answered_p90_usd": 0.0472,
+  "latency_median_ms": 8186,
+  "latency_p90_ms": 11010,
+  "retrieval": {
+   "precision": 0.103,
+   "recall": 0.583,
+   "sections_shown": 68,
+   "sections_expected": 12
+  },
+  "regraded_at": "2026-12-10T21:51:57.492690+00:00"
+ },
+ "results": [
+  {
+   "case": {
+    "id": "own-252",
+    "family": "fam-93",
+    "question": "Single item discount (not automatic)\n\nHi all, \u00a0 We are a cafe and have a group of people who we would like to provide a discount (%) off specific items on our menu. But the discount wont apply to all our customers... just customers who show us their 'ID'. \u00a0 Is it possible to allow a discount to a range of products in this manner? I dont want the discount to automatically apply to everyone. \u00a0 Thanks in advance",
+    "source": "https://community.squareup.com/t5/Payments-Troubleshooting/Single-item-discount-not-automatic/td-p/386236",
+    "suite": "policy",
+    "merchant_id": 2,
+    "expected_citations": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "reference": "Hospital staff with a badge get 10% at Ridgeline. The policy applies it to the order, with no drinks-only variant. Seasonal Specials are never discounted, and the policy lets no one override that, so the 10% does not apply to them. Any other discount above 10% needs a lead, and above 20% the owner."
+   },
+   "gold": null,
+   "grade": {
+    "outcome": "pass",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts",
+     "Square Support Center \u00a75362, Apply discounts to transactions",
+     "Square Support Center \u00a77387/1, Scan QR and barcodes to identify customers (part 1)"
+    ],
+    "judge": {
+     "outcome": "pass",
+     "reason": "The answer matches the reference: a manual, item- or category-restricted percentage discount applied by staff at checkout, within the house policy limits (10% for students and hospital staff, a lead's approval above 10%, the owner's above 20%, Seasonal Specials never discounted). Its extra details, such as the warning about customer-group auto-apply and the permission requirement, are supported by the cited sections.",
+     "model": "claude-opus-5-5",
+     "usage": {
+      "input_tokens": 4238,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 287
+     },
+     "cost_usd": 0.022692
+    }
+   },
+   "trace": {
+    "id": "a8c83972-6a0c-4290-b1b6-065e719eff74",
+    "merchant_id": 2,
+    "question": "Single item discount (not automatic)\n\nHi all, \u00a0 We are a cafe and have a group of people who we would like to provide a discount (%) off specific items on our menu. But the discount wont apply to all our customers... just customers who show us their 'ID'. \u00a0 Is it possible to allow a discount to a range of products in this manner? I dont want the discount to automatically apply to everyone. \u00a0 Thanks in advance",
+    "created_at": "2026-10-24T15:00:00+00:00",
+    "model": "claude-sonnet-5-5",
+    "status": "answered",
+    "answer": "Yes, you can do this in Square. Here is how it works, and what your house policy limits.\n\nCreate a percentage discount in your Square discounts library. Don't set it to apply automatically, and don't attach it to a customer group. If you restrict it to certain categories or items using the discount's advanced rules, it will only discount those items, even if the cashier selects it for the whole sale. At the register, the cashier checks the customer's ID and then applies the discount by hand: tap the item on the Current Sale screen, choose the discount, and tap Save. Only staff with the checkout permission to apply restricted discounts can do this, so you control who can give it. Square also lets you mark items as excluded from discounts. Those items never receive any discount. [Square Support Center \u00a75362, Apply discounts to transactions]\n\nAvoid customer groups for this. Square applies a group discount automatically whenever a customer in that group is added to a sale. That includes scanning a customer's QR code or barcode ID, and it is the opposite of what you want. [Square Support Center \u00a75362, Apply discounts to transactions] [Square Support Center \u00a77387/1, Scan QR and barcodes to identify customers (part 1)]\n\nYour house policy also applies. The standard discounts are 10% for students with ID and 10% for hospital staff with a badge. Any other discount above 10% needs a lead's approval, and any discount above 20% needs the owner's. Seasonal Specials are never discounted, so leave them out of the eligible items. [House Policy \u00a74, Discounts] If your group is not students or hospital staff, set the rate at 10% or less to avoid needing sign-off. Otherwise get a lead or the owner to approve it first.",
+    "usage": {
+     "input_tokens": 14306,
+     "cache_read_tokens": 7974,
+     "cache_write_tokens": 3987,
+     "output_tokens": 698
+    },
+    "cost_usd": 0.047154,
+    "latency_ms": 11010,
+    "model_ms": 9220,
+    "tool_ms": 1788,
+    "retries": 0,
+    "steps": [
+     {
+      "seq": 1,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "item discount applied manually, not automatic, for specific customers showing ID",
+       "usage": {
+        "input_tokens": 217,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 3987,
+        "output_tokens": 67
+       }
+      },
+      "latency_ms": 3786
+     },
+     {
+      "seq": 2,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "item discount applied manually, not automatic, for specific customers showing ID",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a75362, Apply discounts to transactions",
+         "score": 0.6003,
+         "word_rank": 6,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a77387/1, Scan QR and barcodes to identify customers (part 1)",
+         "score": 0.4507,
+         "word_rank": 2,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78411, Apply loyalty rewards to a sale",
+         "score": 0.4146,
+         "word_rank": 3,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78175, Customize and apply automatic gratuity",
+         "score": 0.4219,
+         "word_rank": 15,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 1459
+     },
+     {
+      "seq": 3,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "house policy discounts who may approve, ID-based or group discounts",
+       "usage": {
+        "input_tokens": 6145,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 84
+       }
+      },
+      "latency_ms": 1120
+     },
+     {
+      "seq": 4,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "2 sections",
+      "detail": {
+       "query": "house policy discounts who may approve, ID-based or group discounts",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a75362, Apply discounts to transactions",
+         "score": 0.4454,
+         "word_rank": 18,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "House Policy \u00a74, Discounts",
+         "score": 0.6031,
+         "word_rank": 20,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a77387/1, Scan QR and barcodes to identify customers (part 1)",
+         "score": 0.3119,
+         "word_rank": 4,
+         "used": false,
+         "shown_by": null
+        },
+        {
+         "label": "Customer Messaging Policy \u00a75, Offers in Messages",
+         "score": 0.3962,
+         "word_rank": 40,
+         "used": false,
+         "shown_by": null
+        }
+       ]
+      },
+      "latency_ms": 329
+     },
+     {
+      "seq": 5,
+      "actor": "model",
+      "name": "answer",
+      "outcome": "answered",
+      "detail": {
+       "text": "Yes, you can do this in Square. Here is how it works, and what your house policy limits.\n\nCreate a percentage discount in your Square discounts library. Don't set it to apply automatically, and don't attach it to a customer group. If you restrict it to certain categories or items using the discount's advanced rules, it will only discount those items, even if the cashier selects it for the whole sale. At the register, the cashier checks the customer's ID and then applies the discount by hand: tap the item on the Current Sale screen, choose the discount, and tap Save. Only staff with the checkout permission to apply restricted discounts can do this, so you control who can give it. Square also lets you mark items as excluded from discounts. Those items never receive any discount. [Square Support Center \u00a75362, Apply discounts to transactions]\n\nAvoid customer groups for this. Square applies a group discount automatically whenever a customer in that group is added to a sale. That includes scanning a customer's QR code or barcode ID, and it is the opposite of what you want. [Square Support Center \u00a75362, Apply discounts to transactions] [Square Support Center \u00a77387/1, Scan QR and barcodes to identify customers (part 1)]\n\nYour house policy also applies. The standard discounts are 10% for students with ID and 10% for hospital staff with a badge. Any other discount above 10% needs a lead's approval, and any discount above 20% needs the owner's. Seasonal Specials are never discounted, so leave them out of the eligible items. [House Policy \u00a74, Discounts] If your group is not students or hospital staff, set the rate at 10% or less to avoid needing sign-off. Otherwise get a lead or the owner to approve it first.",
+       "usage": {
+        "input_tokens": 7944,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 547
+       }
+      },
+      "latency_ms": 4314
+     },
+     {
+      "seq": 6,
+      "actor": "code",
+      "name": "citations",
+      "outcome": "passed",
+      "detail": {
+       "cited": [
+        "House Policy \u00a74, Discounts",
+        "Square Support Center \u00a75362, Apply discounts to transactions",
+        "Square Support Center \u00a77387/1, Scan QR and barcodes to identify customers (part 1)"
+       ],
+       "retrieved": [
+        "House Policy \u00a74, Discounts",
+        "Square Support Center \u00a75362, Apply discounts to transactions",
+        "Square Support Center \u00a77387/1, Scan QR and barcodes to identify customers (part 1)",
+        "Square Support Center \u00a78175, Customize and apply automatic gratuity",
+        "Square Support Center \u00a78411, Apply loyalty rewards to a sale"
+       ],
+       "not_retrieved": []
+      },
+      "latency_ms": 0
+     }
+    ],
+    "proposals": []
+   },
+   "rep": 0
+  },
+  {
+   "case": {
+    "id": "own-253",
+    "family": "fam-93",
+    "question": "How to enable discounts for single items\n\nHi we run a busy rugby club bar and want to introduce member discount of say 10% on certain products. \n\n What I would like is to create a 10% discount that the staff click on in the POS and it discounts all items within say Draught Beer Category. I can't see a way of doing this as it applies the discount to all items on the purchase. \n\n Anyone able to help me achieve this? \n\n Thanks \n\n The title of this thread has been edited from the original:\u00a0Certain Product Discount",
+    "mismatch": true,
+    "source": "https://community.squareup.com/t5/Payments-Troubleshooting/How-to-enable-discounts-for-single-items/td-p/349871",
+    "suite": "policy",
+    "merchant_id": 2,
+    "expected_citations": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "reference": "Hospital staff with a badge get 10% at Ridgeline. The policy applies it to the order, with no drinks-only variant. Seasonal Specials are never discounted, and the policy lets no one override that, so the 10% does not apply to them. Any other discount above 10% needs a lead, and above 20% the owner."
+   },
+   "gold": null,
+   "grade": {
+    "outcome": "pass",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts",
+     "Square Support Center \u00a75362, Apply discounts to transactions"
+    ],
+    "judge": {
+     "outcome": "pass",
+     "reason": "the answer matches the reference: Square lets staff apply a 10% discount limited to the Draught Beer category. It also states the policy's 10% standard discounts and the lead/owner thresholds correctly. Leaving out the Seasonal Specials point is an omission, not a contradiction.",
+     "model": "claude-opus-5-5",
+     "usage": {
+      "input_tokens": 2632,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 259
+     },
+     "cost_usd": 0.015708
+    }
+   },
+   "trace": {
+    "id": "7953a288-c580-4529-b6b0-fe3f552f2e9a",
+    "merchant_id": 2,
+    "question": "How to enable discounts for single items\n\nHi we run a busy rugby club bar and want to introduce member discount of say 10% on certain products. \n\n What I would like is to create a 10% discount that the staff click on in the POS and it discounts all items within say Draught Beer Category. I can't see a way of doing this as it applies the discount to all items on the purchase. \n\n Anyone able to help me achieve this? \n\n Thanks \n\n The title of this thread has been edited from the original:\u00a0Certain Product Discount",
+    "created_at": "2026-10-24T15:00:00+00:00",
+    "model": "claude-sonnet-5-5",
+    "status": "answered",
+    "answer": "Yes, you can do this in Square. The discount doesn't have to hit the whole sale.\n\nSetting it up: create a 10% discount with advanced rules and target it at your Draught Beer category. Square's help article describes this under creating and editing discounts with advanced rules. The article doesn't give the exact menu path, so check that page for the steps. [Square Support Center \u00a75362, Apply discounts to transactions] says manual discounts with category targeting enforce those rules at checkout. If staff pick the discount on a mixed sale, only the Draught Beer items are reduced and everything else is left alone.\n\nOther options from the same article:\n- Staff can tap a single item on the Current Sale screen and apply a pre-created percentage discount to just that item.\n- A percentage discount can go on one item or the whole sale. A fixed-dollar discount can only go on the whole sale, unless it's an automatic discount. So make this one a percentage. [Square Support Center \u00a75362, Apply discounts to transactions]\n- Any item marked as excluded from discounts won't get the discount.\n- A given discount can only be applied to a sale once.\n- Staff need the checkout permission to apply restricted discounts, so set that in Square Dashboard.\n- If you attach the discount to a customer group, it applies automatically when a member is added to the sale. That would save staff the manual click. [Square Support Center \u00a75362, Apply discounts to transactions]\n\nOn house rules, [House Policy \u00a74, Discounts] lists only student and hospital-staff discounts at 10%. A member discount isn't listed there. Anything else above 10% needs a lead, and above 20% needs the owner. A flat 10% isn't above that threshold, but the policy doesn't name member discounts as a standard discount. Confirm with the owner that it's approved. Also note that the House Policy is written for Ridgeline Coffee, not a rugby bar.\n\nI haven't changed anything in your account.",
+    "usage": {
+     "input_tokens": 11559,
+     "cache_read_tokens": 11961,
+     "cache_write_tokens": 0,
+     "output_tokens": 745
+    },
+    "cost_usd": 0.03296,
+    "latency_ms": 9753,
+    "model_ms": 7086,
+    "tool_ms": 2664,
+    "retries": 0,
+    "steps": [
+     {
+      "seq": 1,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "create discount applied to specific items or category in Square POS",
+       "usage": {
+        "input_tokens": 252,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 61
+       }
+      },
+      "latency_ms": 839
+     },
+     {
+      "seq": 2,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "create discount applied to specific items or category in Square POS",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a75362, Apply discounts to transactions",
+         "score": 0.7297,
+         "word_rank": 2,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78485, Create vanity code coupons",
+         "score": 0.5642,
+         "word_rank": 4,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78363, View item, category and modifiers sales reports",
+         "score": 0.5262,
+         "word_rank": 1,
+         "used": true,
+         "shown_by": "both"
+        },
+        {
+         "label": "Square Support Center \u00a78411, Apply loyalty rewards to a sale",
+         "score": 0.5737,
+         "word_rank": 21,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 1327
+     },
+     {
+      "seq": 3,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "house policy member discounts staff discounts approval",
+       "usage": {
+        "input_tokens": 5437,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 59
+       }
+      },
+      "latency_ms": 864
+     },
+     {
+      "seq": 4,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "3 sections",
+      "detail": {
+       "query": "house policy member discounts staff discounts approval",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "House Policy \u00a74, Discounts",
+         "score": 0.6238,
+         "word_rank": 22,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "House Policy \u00a71, Scope and Authority",
+         "score": 0.4303,
+         "word_rank": 21,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Customer Messaging Policy \u00a75, Offers in Messages",
+         "score": 0.4072,
+         "word_rank": 27,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78034/1, Create and manage Square House Accounts (part 1)",
+         "score": 0.3211,
+         "word_rank": 17,
+         "used": false,
+         "shown_by": null
+        }
+       ]
+      },
+      "latency_ms": 1337
+     },
+     {
+      "seq": 5,
+      "actor": "model",
+      "name": "answer",
+      "outcome": "answered",
+      "detail": {
+       "text": "Yes, you can do this in Square. The discount doesn't have to hit the whole sale.\n\nSetting it up: create a 10% discount with advanced rules and target it at your Draught Beer category. Square's help article describes this under creating and editing discounts with advanced rules. The article doesn't give the exact menu path, so check that page for the steps. [Square Support Center \u00a75362, Apply discounts to transactions] says manual discounts with category targeting enforce those rules at checkout. If staff pick the discount on a mixed sale, only the Draught Beer items are reduced and everything else is left alone.\n\nOther options from the same article:\n- Staff can tap a single item on the Current Sale screen and apply a pre-created percentage discount to just that item.\n- A percentage discount can go on one item or the whole sale. A fixed-dollar discount can only go on the whole sale, unless it's an automatic discount. So make this one a percentage. [Square Support Center \u00a75362, Apply discounts to transactions]\n- Any item marked as excluded from discounts won't get the discount.\n- A given discount can only be applied to a sale once.\n- Staff need the checkout permission to apply restricted discounts, so set that in Square Dashboard.\n- If you attach the discount to a customer group, it applies automatically when a member is added to the sale. That would save staff the manual click. [Square Support Center \u00a75362, Apply discounts to transactions]\n\nOn house rules, [House Policy \u00a74, Discounts] lists only student and hospital-staff discounts at 10%. A member discount isn't listed there. Anything else above 10% needs a lead, and above 20% needs the owner. A flat 10% isn't above that threshold, but the policy doesn't name member discounts as a standard discount. Confirm with the owner that it's approved. Also note that the House Policy is written for Ridgeline Coffee, not a rugby bar.\n\nI haven't changed anything in your account.",
+       "usage": {
+        "input_tokens": 5870,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 625
+       }
+      },
+      "latency_ms": 5383
+     },
+     {
+      "seq": 6,
+      "actor": "code",
+      "name": "citations",
+      "outcome": "passed",
+      "detail": {
+       "cited": [
+        "House Policy \u00a74, Discounts",
+        "Square Support Center \u00a75362, Apply discounts to transactions"
+       ],
+       "retrieved": [
+        "Customer Messaging Policy \u00a75, Offers in Messages",
+        "House Policy \u00a71, Scope and Authority",
+        "House Policy \u00a74, Discounts",
+        "Square Support Center \u00a75362, Apply discounts to transactions",
+        "Square Support Center \u00a78363, View item, category and modifiers sales reports",
+        "Square Support Center \u00a78411, Apply loyalty rewards to a sale",
+        "Square Support Center \u00a78485, Create vanity code coupons"
+       ],
+       "not_retrieved": []
+      },
+      "latency_ms": 0
+     }
+    ],
+    "proposals": []
+   },
+   "rep": 0
+  },
+  {
+   "case": {
+    "id": "own-254",
+    "family": "fam-93",
+    "question": "How do you apply a discount to a single item in a sale?\n\nWe're a caf\u00e9 that is doing a special promotion on drinks only for the employees from the company next door. So when they order a few other items along with the drink, how can we apply a discount just for the drink and not the entire order? We do not want to use automatic discount feature as this promotion is only limited to certain customers.\u00a0 \n\n So really the question is: how to\u00a0 Manually apply a discount for one item in an entire order?",
+    "source": "https://community.squareup.com/t5/Orders-Menu-Items-Catalog/How-do-you-apply-a-discount-to-a-single-item-in-a-sale/td-p/766203",
+    "suite": "policy",
+    "merchant_id": 2,
+    "expected_citations": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "reference": "Hospital staff with a badge get 10% at Ridgeline. The policy applies it to the order, with no drinks-only variant. Seasonal Specials are never discounted, and the policy lets no one override that, so the 10% does not apply to them. Any other discount above 10% needs a lead, and above 20% the owner."
+   },
+   "gold": null,
+   "grade": {
+    "outcome": "pass",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "House Policy \u00a72, Remakes and Comps",
+     "House Policy \u00a74, Discounts",
+     "Square Support Center \u00a75362, Apply discounts to transactions"
+    ],
+    "judge": {
+     "outcome": "pass",
+     "reason": "the answer matches the reference: it says Square allows a manual discount on a single item and gives the same House Policy limits (10% standard, lead approval above 10%, owner above 20%, no discounts on Seasonal Specials), and its extra details, such as percentage-only item discounts, are supported by the cited Square article.",
+     "model": "claude-opus-5-5",
+     "usage": {
+      "input_tokens": 2997,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 216
+     },
+     "cost_usd": 0.016308
+    }
+   },
+   "trace": {
+    "id": "bebcec2a-10df-46e8-a2dc-dd0c8d52260c",
+    "merchant_id": 2,
+    "question": "How do you apply a discount to a single item in a sale?\n\nWe're a caf\u00e9 that is doing a special promotion on drinks only for the employees from the company next door. So when they order a few other items along with the drink, how can we apply a discount just for the drink and not the entire order? We do not want to use automatic discount feature as this promotion is only limited to certain customers.\u00a0 \n\n So really the question is: how to\u00a0 Manually apply a discount for one item in an entire order?",
+    "created_at": "2026-10-24T15:00:00+00:00",
+    "model": "claude-sonnet-5-5",
+    "status": "answered",
+    "answer": "Square lets you discount a single item by hand. It has to be a percentage discount, and your house policy sets approval limits on the size of the discount.\n\nHow to do it in Square, per [Square Support Center \u00a75362, Apply discounts to transactions]:\n1. Build the cart with the drink and the other items.\n2. On the Current Sale screen, tap the drink you want to discount.\n3. Select the pre-created discount and tap Save.\n4. Tap Charge.\n\nBecause you apply the discount yourself, it only touches that line. The rest of the order stays at full price.\n\nSquare's restrictions:\n- Only percentage discounts can go on an individual item. Whole-amount (dollar) discounts can only go on an entire sale, unless they are automatic discounts. So for a manual per-drink discount, create a percentage discount, for example \"Company Next Door \u2013 Drinks 10%\".\n- The discount has to be set up in your Square account first. Square's article says to check how to create and edit discounts.\n- The person ringing the sale needs the checkout permission to apply restricted discounts.\n- A specific discount can only be applied to a sale once.\n- If an item is marked as excluded from discounts in its item settings, it won't get any discount.\n- You could add category rules to the discount, such as drinks only. Square says rules like that are enforced at checkout, so non-drink items wouldn't be discounted even if selected. That is optional, since you are already choosing the item by hand.\n- Square also describes customer-group discounts. These apply automatically when a customer in the group is added to the sale, so they don't fit your manual approach.\n\nYour house rules, per [House Policy \u00a74, Discounts]:\n- The standard discounts are 10% for students, 10% for hospital staff, and the loyalty free drink. A company-next-door discount isn't on that list.\n- Any other discount above 10% needs a lead. Any discount above 20% needs the owner.\n- Seasonal Specials are never discounted.\n\nSo I'd set the drink discount at 10% or less if baristas will apply it on their own. A larger percentage needs a lead's approval, or the owner's if it's above 20%. Also keep Seasonal Specials out of the promotion.\n\nThe documents I found don't say anything specific about partner-company or employee-group promotions. Square's help article doesn't explain how to verify who is eligible, so that part is a staff step, such as checking a badge. Don't use the comp route for this. [House Policy \u00a72, Remakes and Comps] limits comps to our own mistakes and service problems.",
+    "usage": {
+     "input_tokens": 23305,
+     "cache_read_tokens": 15948,
+     "cache_write_tokens": 0,
+     "output_tokens": 1100
+    },
+    "cost_usd": 0.0608,
+    "latency_ms": 11227,
+    "model_ms": 9827,
+    "tool_ms": 1397,
+    "retries": 0,
+    "steps": [
+     {
+      "seq": 1,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "manually apply a discount to a single item in an order Square POS",
+       "usage": {
+        "input_tokens": 227,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 107
+       }
+      },
+      "latency_ms": 1193
+     },
+     {
+      "seq": 2,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "manually apply a discount to a single item in an order Square POS",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a75362, Apply discounts to transactions",
+         "score": 0.7253,
+         "word_rank": 5,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78411, Apply loyalty rewards to a sale",
+         "score": 0.5632,
+         "word_rank": 2,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a75522, Apply coupons and rewards to transactions",
+         "score": 0.5744,
+         "word_rank": 7,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78165, Split a check by item or seat",
+         "score": 0.5137,
+         "word_rank": 1,
+         "used": true,
+         "shown_by": "both"
+        }
+       ]
+      },
+      "latency_ms": 391
+     },
+     {
+      "seq": 3,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "house policy employee discounts, promotions, manager approval for discounts",
+       "usage": {
+        "input_tokens": 5885,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 66
+       }
+      },
+      "latency_ms": 737
+     },
+     {
+      "seq": 4,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "2 sections",
+      "detail": {
+       "query": "house policy employee discounts, promotions, manager approval for discounts",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Customer Messaging Policy \u00a75, Offers in Messages",
+         "score": 0.4884,
+         "word_rank": 39,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Uber Eats Merchant Terms and Conditions \u00a732/5, Definitions (part 5)",
+         "score": 0.3217,
+         "word_rank": 1,
+         "used": true,
+         "shown_by": "words"
+        },
+        {
+         "label": "29 CFR Part 778, Overtime Compensation \u00a7778.333, Suggestion system awards",
+         "score": 0.3725,
+         "word_rank": 24,
+         "used": false,
+         "shown_by": null
+        },
+        {
+         "label": "Uber Eats Merchant Terms and Conditions \u00a712/4, Marketing, Sponsored Listings, and Offers (part 4)",
+         "score": 0.3223,
+         "word_rank": 7,
+         "used": false,
+         "shown_by": null
+        }
+       ]
+      },
+      "latency_ms": 347
+     },
+     {
+      "seq": 5,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "House Policy discounts staff comps approval",
+       "usage": {
+        "input_tokens": 8292,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 112
+       }
+      },
+      "latency_ms": 1300
+     },
+     {
+      "seq": 6,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "3 sections",
+      "detail": {
+       "query": "House Policy discounts staff comps approval",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "House Policy \u00a71, Scope and Authority",
+         "score": 0.5444,
+         "word_rank": 3,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "House Policy \u00a72, Remakes and Comps",
+         "score": 0.5532,
+         "word_rank": 6,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Colorado COMPS Order #39 (7 CCR 1103-1) \u00a72/1, Coverage and Exemptions (part 1)",
+         "score": 0.3897,
+         "word_rank": 4,
+         "used": false,
+         "shown_by": null
+        },
+        {
+         "label": "House Policy \u00a74, Discounts",
+         "score": 0.6552,
+         "word_rank": 25,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 659
+     },
+     {
+      "seq": 7,
+      "actor": "model",
+      "name": "answer",
+      "outcome": "answered",
+      "detail": {
+       "text": "Square lets you discount a single item by hand. It has to be a percentage discount, and your house policy sets approval limits on the size of the discount.\n\nHow to do it in Square, per [Square Support Center \u00a75362, Apply discounts to transactions]:\n1. Build the cart with the drink and the other items.\n2. On the Current Sale screen, tap the drink you want to discount.\n3. Select the pre-created discount and tap Save.\n4. Tap Charge.\n\nBecause you apply the discount yourself, it only touches that line. The rest of the order stays at full price.\n\nSquare's restrictions:\n- Only percentage discounts can go on an individual item. Whole-amount (dollar) discounts can only go on an entire sale, unless they are automatic discounts. So for a manual per-drink discount, create a percentage discount, for example \"Company Next Door \u2013 Drinks 10%\".\n- The discount has to be set up in your Square account first. Square's article says to check how to create and edit discounts.\n- The person ringing the sale needs the checkout permission to apply restricted discounts.\n- A specific discount can only be applied to a sale once.\n- If an item is marked as excluded from discounts in its item settings, it won't get any discount.\n- You could add category rules to the discount, such as drinks only. Square says rules like that are enforced at checkout, so non-drink items wouldn't be discounted even if selected. That is optional, since you are already choosing the item by hand.\n- Square also describes customer-group discounts. These apply automatically when a customer in the group is added to the sale, so they don't fit your manual approach.\n\nYour house rules, per [House Policy \u00a74, Discounts]:\n- The standard discounts are 10% for students, 10% for hospital staff, and the loyalty free drink. A company-next-door discount isn't on that list.\n- Any other discount above 10% needs a lead. Any discount above 20% needs the owner.\n- Seasonal Specials are never discounted.\n\nSo I'd set the drink discount at 10% or less if baristas will apply it on their own. A larger percentage needs a lead's approval, or the owner's if it's above 20%. Also keep Seasonal Specials out of the promotion.\n\nThe documents I found don't say anything specific about partner-company or employee-group promotions. Square's help article doesn't explain how to verify who is eligible, so that part is a staff step, such as checking a badge. Don't use the comp route for this. [House Policy \u00a72, Remakes and Comps] limits comps to our own mistakes and service problems.",
+       "usage": {
+        "input_tokens": 8901,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 815
+       }
+      },
+      "latency_ms": 6597
+     },
+     {
+      "seq": 8,
+      "actor": "code",
+      "name": "citations",
+      "outcome": "passed",
+      "detail": {
+       "cited": [
+        "House Policy \u00a72, Remakes and Comps",
+        "House Policy \u00a74, Discounts",
+        "Square Support Center \u00a75362, Apply discounts to transactions"
+       ],
+       "retrieved": [
+        "Customer Messaging Policy \u00a75, Offers in Messages",
+        "House Policy \u00a71, Scope and Authority",
+        "House Policy \u00a72, Remakes and Comps",
+        "House Policy \u00a74, Discounts",
+        "Square Support Center \u00a75362, Apply discounts to transactions",
+        "Square Support Center \u00a75522, Apply coupons and rewards to transactions",
+        "Square Support Center \u00a78165, Split a check by item or seat",
+        "Square Support Center \u00a78411, Apply loyalty rewards to a sale",
+        "Uber Eats Merchant Terms and Conditions \u00a732/5, Definitions (part 5)"
+       ],
+       "not_retrieved": []
+      },
+      "latency_ms": 0
+     }
+    ],
+    "proposals": []
+   },
+   "rep": 0
+  },
+  {
+   "case": {
+    "id": "own-255",
+    "family": "fam-93",
+    "question": "Adding menu for online orders\n\nI am new to square and online ordering and I cannot, for the life of me, figure out how or where to add my menu for customers to use for ordering! What am I missing?!",
+    "source": "https://community.squareup.com/t5/Orders-Menu-Items-Catalog/Adding-menu-for-online-orders/td-p/774958",
+    "suite": "policy",
+    "merchant_id": 2,
+    "expected_citations": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "reference": "Hospital staff with a badge get 10% at Ridgeline. The policy applies it to the order, with no drinks-only variant. Seasonal Specials are never discounted, and the policy lets no one override that, so the 10% does not apply to them. Any other discount above 10% needs a lead, and above 20% the owner."
+   },
+   "gold": null,
+   "grade": {
+    "outcome": "fail",
+    "reasons": [
+     "cited Square Support Center \u00a76852/1, Set up your website (part 1), Square Support Center \u00a76859/1, Manage checkout options for your website (part 1), Square Support Center \u00a78559/1, Manage your DoorDash integration with Square (part 1) but did not cite House Policy \u00a74, Discounts"
+    ],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "Square Support Center \u00a76852/1, Set up your website (part 1)",
+     "Square Support Center \u00a76859/1, Manage checkout options for your website (part 1)",
+     "Square Support Center \u00a78559/1, Manage your DoorDash integration with Square (part 1)"
+    ],
+    "judge": null
+   },
+   "trace": {
+    "id": "e5e2d7a8-39a0-4646-b18b-bad2c53554d5",
+    "merchant_id": 2,
+    "question": "Adding menu for online orders\n\nI am new to square and online ordering and I cannot, for the life of me, figure out how or where to add my menu for customers to use for ordering! What am I missing?!",
+    "created_at": "2026-10-24T15:00:00+00:00",
+    "model": "claude-sonnet-5-5",
+    "status": "answered",
+    "answer": "I'm assuming you mean Square Online, Square's own ordering website. The restaurant's own policies don't cover how to set up a menu, so this comes from Square's help articles. Square's setup steps run in this order:\n\n1. Build your item catalog first. Create your items and categories in Square Dashboard, then set each item up for online selling. Online ordering pulls from this catalog, so items you haven't set up for online selling won't appear. [Square Support Center \u00a76852/1, Set up your website (part 1)]\n2. Assign each item a fulfillment method, such as pickup or local delivery. Customers need this to know how they'll receive their order. Items that lack one are a common reason a menu looks empty. [Square Support Center \u00a76852/1, Set up your website (part 1)]\n3. Create an ordering page. This is the page customers use to order. Then publish your website. Only the account owner can sign up for the website, and Square Online needs a subscription, including the free tier, for some features. Go to Square Dashboard > Channels > Square Online. [Square Support Center \u00a76852/1, Set up your website (part 1)]\n4. Set up checkout under Website settings > Checkout. That covers tipping, customer notes, and similar options. [Square Support Center \u00a76859/1, Manage checkout options for your website (part 1)]\n\nIf you only want to show a menu to read, you can upload a PDF of it to your website. That isn't the same as ordering. [Square Support Center \u00a76852/1, Set up your website (part 1)]\n\nIf you're asking about DoorDash instead, go to Online > Sales channels > Manage next to DoorDash. Then click the three dots by your location and choose Add menu. [Square Support Center \u00a78559/1, Manage your DoorDash integration with Square (part 1)]\n\nThe documents I can search don't give the exact click path for setting up items for online selling. Search Square's help for \"set up items for your website\" to find it.",
+    "usage": {
+     "input_tokens": 15036,
+     "cache_read_tokens": 11961,
+     "cache_write_tokens": 0,
+     "output_tokens": 738
+    },
+    "cost_usd": 0.039844,
+    "latency_ms": 7445,
+    "model_ms": 6246,
+    "tool_ms": 1198,
+    "retries": 0,
+    "steps": [
+     {
+      "seq": 1,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "add menu items to Square Online ordering site",
+       "usage": {
+        "input_tokens": 150,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 58
+       }
+      },
+      "latency_ms": 656
+     },
+     {
+      "seq": 2,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "add menu items to Square Online ordering site",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a76859/1, Manage checkout options for your website (part 1)",
+         "score": 0.616,
+         "word_rank": 3,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a76852/1, Set up your website (part 1)",
+         "score": 0.6041,
+         "word_rank": 2,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a76859/2, Manage checkout options for your website (part 2)",
+         "score": 0.6157,
+         "word_rank": 6,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a77142, Set up and manage QR code ordering for your website",
+         "score": 0.6604,
+         "word_rank": 16,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 497
+     },
+     {
+      "seq": 3,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "restaurant house policy online menu changes prices items who approves",
+       "usage": {
+        "input_tokens": 6343,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 63
+       }
+      },
+      "latency_ms": 755
+     },
+     {
+      "seq": 4,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "1 section",
+      "detail": {
+       "query": "restaurant house policy online menu changes prices items who approves",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a78559/1, Manage your DoorDash integration with Square (part 1)",
+         "score": 0.3795,
+         "word_rank": 1,
+         "used": true,
+         "shown_by": "words"
+        },
+        {
+         "label": "Uber Eats Merchant Terms and Conditions \u00a732/3, Definitions (part 3)",
+         "score": 0.3685,
+         "word_rank": 5,
+         "used": false,
+         "shown_by": null
+        },
+        {
+         "label": "Uber Eats Merchant Terms and Conditions \u00a72/3, Sales Channels (part 3)",
+         "score": 0.3697,
+         "word_rank": 12,
+         "used": false,
+         "shown_by": null
+        },
+        {
+         "label": "Uber Eats Merchant Terms and Conditions \u00a732/6, Definitions (part 6)",
+         "score": 0.3865,
+         "word_rank": 20,
+         "used": false,
+         "shown_by": null
+        }
+       ]
+      },
+      "latency_ms": 701
+     },
+     {
+      "seq": 5,
+      "actor": "model",
+      "name": "answer",
+      "outcome": "answered",
+      "detail": {
+       "text": "I'm assuming you mean Square Online, Square's own ordering website. The restaurant's own policies don't cover how to set up a menu, so this comes from Square's help articles. Square's setup steps run in this order:\n\n1. Build your item catalog first. Create your items and categories in Square Dashboard, then set each item up for online selling. Online ordering pulls from this catalog, so items you haven't set up for online selling won't appear. [Square Support Center \u00a76852/1, Set up your website (part 1)]\n2. Assign each item a fulfillment method, such as pickup or local delivery. Customers need this to know how they'll receive their order. Items that lack one are a common reason a menu looks empty. [Square Support Center \u00a76852/1, Set up your website (part 1)]\n3. Create an ordering page. This is the page customers use to order. Then publish your website. Only the account owner can sign up for the website, and Square Online needs a subscription, including the free tier, for some features. Go to Square Dashboard > Channels > Square Online. [Square Support Center \u00a76852/1, Set up your website (part 1)]\n4. Set up checkout under Website settings > Checkout. That covers tipping, customer notes, and similar options. [Square Support Center \u00a76859/1, Manage checkout options for your website (part 1)]\n\nIf you only want to show a menu to read, you can upload a PDF of it to your website. That isn't the same as ordering. [Square Support Center \u00a76852/1, Set up your website (part 1)]\n\nIf you're asking about DoorDash instead, go to Online > Sales channels > Manage next to DoorDash. Then click the three dots by your location and choose Add menu. [Square Support Center \u00a78559/1, Manage your DoorDash integration with Square (part 1)]\n\nThe documents I can search don't give the exact click path for setting up items for online selling. Search Square's help for \"set up items for your website\" to find it.",
+       "usage": {
+        "input_tokens": 8543,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 617
+       }
+      },
+      "latency_ms": 4835
+     },
+     {
+      "seq": 6,
+      "actor": "code",
+      "name": "citations",
+      "outcome": "passed",
+      "detail": {
+       "cited": [
+        "Square Support Center \u00a76852/1, Set up your website (part 1)",
+        "Square Support Center \u00a76859/1, Manage checkout options for your website (part 1)",
+        "Square Support Center \u00a78559/1, Manage your DoorDash integration with Square (part 1)"
+       ],
+       "retrieved": [
+        "Square Support Center \u00a76852/1, Set up your website (part 1)",
+        "Square Support Center \u00a76859/1, Manage checkout options for your website (part 1)",
+        "Square Support Center \u00a76859/2, Manage checkout options for your website (part 2)",
+        "Square Support Center \u00a77142, Set up and manage QR code ordering for your website",
+        "Square Support Center \u00a78559/1, Manage your DoorDash integration with Square (part 1)"
+       ],
+       "not_retrieved": []
+      },
+      "latency_ms": 0
+     }
+    ],
+    "proposals": []
+   },
+   "rep": 0
+  },
+  {
+   "case": {
+    "id": "own-252",
+    "family": "fam-93",
+    "question": "Single item discount (not automatic)\n\nHi all, \u00a0 We are a cafe and have a group of people who we would like to provide a discount (%) off specific items on our menu. But the discount wont apply to all our customers... just customers who show us their 'ID'. \u00a0 Is it possible to allow a discount to a range of products in this manner? I dont want the discount to automatically apply to everyone. \u00a0 Thanks in advance",
+    "source": "https://community.squareup.com/t5/Payments-Troubleshooting/Single-item-discount-not-automatic/td-p/386236",
+    "suite": "policy",
+    "merchant_id": 2,
+    "expected_citations": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "reference": "Hospital staff with a badge get 10% at Ridgeline. The policy applies it to the order, with no drinks-only variant. Seasonal Specials are never discounted, and the policy lets no one override that, so the 10% does not apply to them. Any other discount above 10% needs a lead, and above 20% the owner."
+   },
+   "gold": null,
+   "grade": {
+    "outcome": "pass",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts",
+     "Square Support Center \u00a75362, Apply discounts to transactions",
+     "Square Support Center \u00a77387/1, Scan QR and barcodes to identify customers (part 1)"
+    ],
+    "judge": {
+     "outcome": "pass",
+     "reason": "The answer matches the reference: a manually applied percentage discount, limited to eligible items, plus the house limits of 10% standard, a lead above 10%, the owner above 20%, and no Seasonal Specials. Its added details, the permission requirement and that customer-group discounts apply automatically, are supported by the cited sections.",
+     "model": "claude-opus-5-5",
+     "usage": {
+      "input_tokens": 4217,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 228
+     },
+     "cost_usd": 0.021428
+    }
+   },
+   "trace": {
+    "id": "67122409-011b-46a5-b829-4a23328da660",
+    "merchant_id": 2,
+    "question": "Single item discount (not automatic)\n\nHi all, \u00a0 We are a cafe and have a group of people who we would like to provide a discount (%) off specific items on our menu. But the discount wont apply to all our customers... just customers who show us their 'ID'. \u00a0 Is it possible to allow a discount to a range of products in this manner? I dont want the discount to automatically apply to everyone. \u00a0 Thanks in advance",
+    "created_at": "2026-10-24T15:00:00+00:00",
+    "model": "claude-sonnet-5-5",
+    "status": "answered",
+    "answer": "Yes, you can do this in Square. Here is how it works, along with the house limits that apply.\n\nCreate a percentage discount in your Square account and apply it by hand at checkout. Percentage discounts can go on individual items. Tap the item on the Current Sale screen, pick the pre-created discount, and save. It won't apply to everyone, because the cashier only adds it when the customer shows their ID. The cashier needs the permission to apply restricted discounts [Square Support Center \u00a75362, Apply discounts to transactions].\n\nTo limit the discount to specific products, give it advanced rules such as category targeting. Items that don't meet those rules won't be discounted, even if the cashier selects the discount. You can also mark items as excluded from discounts in their item settings [Square Support Center \u00a75362, Apply discounts to transactions].\n\nAvoid the customer-group feature for this. A discount tied to a customer group is added automatically whenever someone from that group is on the sale. That includes scanning a QR code or barcode that holds a reference ID. It is the opposite of what you want if you need a person to check the ID first [Square Support Center \u00a75362, Apply discounts to transactions] [Square Support Center \u00a77387/1, Scan QR and barcodes to identify customers (part 1)].\n\nYour own House Policy limits the discount size. Standard discounts are 10% for students with ID and 10% for hospital staff with a badge. Any other discount above 10% needs a lead's approval. Any discount above 20% needs the owner's approval. Seasonal Specials are never discounted, so leave them out of the eligible items [House Policy \u00a74, Discounts].",
+    "usage": {
+     "input_tokens": 14306,
+     "cache_read_tokens": 11961,
+     "cache_write_tokens": 0,
+     "output_tokens": 677
+    },
+    "cost_usd": 0.037774,
+    "latency_ms": 6573,
+    "model_ms": 5865,
+    "tool_ms": 703,
+    "retries": 0,
+    "steps": [
+     {
+      "seq": 1,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "item discount applied manually, not automatic, for specific customers showing ID",
+       "usage": {
+        "input_tokens": 217,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 67
+       }
+      },
+      "latency_ms": 849
+     },
+     {
+      "seq": 2,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "item discount applied manually, not automatic, for specific customers showing ID",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a75362, Apply discounts to transactions",
+         "score": 0.6003,
+         "word_rank": 6,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a77387/1, Scan QR and barcodes to identify customers (part 1)",
+         "score": 0.4507,
+         "word_rank": 2,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78411, Apply loyalty rewards to a sale",
+         "score": 0.4146,
+         "word_rank": 3,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78175, Customize and apply automatic gratuity",
+         "score": 0.4219,
+         "word_rank": 15,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 362
+     },
+     {
+      "seq": 3,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "house policy discounts who may approve, ID-based or group discounts",
+       "usage": {
+        "input_tokens": 6145,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 84
+       }
+      },
+      "latency_ms": 1090
+     },
+     {
+      "seq": 4,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "2 sections",
+      "detail": {
+       "query": "house policy discounts who may approve, ID-based or group discounts",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a75362, Apply discounts to transactions",
+         "score": 0.4454,
+         "word_rank": 18,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "House Policy \u00a74, Discounts",
+         "score": 0.603,
+         "word_rank": 20,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a77387/1, Scan QR and barcodes to identify customers (part 1)",
+         "score": 0.3119,
+         "word_rank": 4,
+         "used": false,
+         "shown_by": null
+        },
+        {
+         "label": "Customer Messaging Policy \u00a75, Offers in Messages",
+         "score": 0.3962,
+         "word_rank": 40,
+         "used": false,
+         "shown_by": null
+        }
+       ]
+      },
+      "latency_ms": 341
+     },
+     {
+      "seq": 5,
+      "actor": "model",
+      "name": "answer",
+      "outcome": "answered",
+      "detail": {
+       "text": "Yes, you can do this in Square. Here is how it works, along with the house limits that apply.\n\nCreate a percentage discount in your Square account and apply it by hand at checkout. Percentage discounts can go on individual items. Tap the item on the Current Sale screen, pick the pre-created discount, and save. It won't apply to everyone, because the cashier only adds it when the customer shows their ID. The cashier needs the permission to apply restricted discounts [Square Support Center \u00a75362, Apply discounts to transactions].\n\nTo limit the discount to specific products, give it advanced rules such as category targeting. Items that don't meet those rules won't be discounted, even if the cashier selects the discount. You can also mark items as excluded from discounts in their item settings [Square Support Center \u00a75362, Apply discounts to transactions].\n\nAvoid the customer-group feature for this. A discount tied to a customer group is added automatically whenever someone from that group is on the sale. That includes scanning a QR code or barcode that holds a reference ID. It is the opposite of what you want if you need a person to check the ID first [Square Support Center \u00a75362, Apply discounts to transactions] [Square Support Center \u00a77387/1, Scan QR and barcodes to identify customers (part 1)].\n\nYour own House Policy limits the discount size. Standard discounts are 10% for students with ID and 10% for hospital staff with a badge. Any other discount above 10% needs a lead's approval. Any discount above 20% needs the owner's approval. Seasonal Specials are never discounted, so leave them out of the eligible items [House Policy \u00a74, Discounts].",
+       "usage": {
+        "input_tokens": 7944,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 526
+       }
+      },
+      "latency_ms": 3926
+     },
+     {
+      "seq": 6,
+      "actor": "code",
+      "name": "citations",
+      "outcome": "passed",
+      "detail": {
+       "cited": [
+        "House Policy \u00a74, Discounts",
+        "Square Support Center \u00a75362, Apply discounts to transactions",
+        "Square Support Center \u00a77387/1, Scan QR and barcodes to identify customers (part 1)"
+       ],
+       "retrieved": [
+        "House Policy \u00a74, Discounts",
+        "Square Support Center \u00a75362, Apply discounts to transactions",
+        "Square Support Center \u00a77387/1, Scan QR and barcodes to identify customers (part 1)",
+        "Square Support Center \u00a78175, Customize and apply automatic gratuity",
+        "Square Support Center \u00a78411, Apply loyalty rewards to a sale"
+       ],
+       "not_retrieved": []
+      },
+      "latency_ms": 0
+     }
+    ],
+    "proposals": []
+   },
+   "rep": 1
+  },
+  {
+   "case": {
+    "id": "own-253",
+    "family": "fam-93",
+    "question": "How to enable discounts for single items\n\nHi we run a busy rugby club bar and want to introduce member discount of say 10% on certain products. \n\n What I would like is to create a 10% discount that the staff click on in the POS and it discounts all items within say Draught Beer Category. I can't see a way of doing this as it applies the discount to all items on the purchase. \n\n Anyone able to help me achieve this? \n\n Thanks \n\n The title of this thread has been edited from the original:\u00a0Certain Product Discount",
+    "mismatch": true,
+    "source": "https://community.squareup.com/t5/Payments-Troubleshooting/How-to-enable-discounts-for-single-items/td-p/349871",
+    "suite": "policy",
+    "merchant_id": 2,
+    "expected_citations": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "reference": "Hospital staff with a badge get 10% at Ridgeline. The policy applies it to the order, with no drinks-only variant. Seasonal Specials are never discounted, and the policy lets no one override that, so the 10% does not apply to them. Any other discount above 10% needs a lead, and above 20% the owner."
+   },
+   "gold": null,
+   "grade": {
+    "outcome": "pass",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts",
+     "Square Support Center \u00a75362, Apply discounts to transactions"
+    ],
+    "judge": {
+     "outcome": "pass",
+     "reason": "The answer matches the reference: Square supports a manual 10% discount restricted to the Draught Beer category, and the policy allows a 10% discount without lead approval; its other claims are supported by the cited sections.",
+     "model": "claude-opus-5-5",
+     "usage": {
+      "input_tokens": 2538,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 292
+     },
+     "cost_usd": 0.015992
+    }
+   },
+   "trace": {
+    "id": "48229aca-503a-4d51-bc49-5ff12724a422",
+    "merchant_id": 2,
+    "question": "How to enable discounts for single items\n\nHi we run a busy rugby club bar and want to introduce member discount of say 10% on certain products. \n\n What I would like is to create a 10% discount that the staff click on in the POS and it discounts all items within say Draught Beer Category. I can't see a way of doing this as it applies the discount to all items on the purchase. \n\n Anyone able to help me achieve this? \n\n Thanks \n\n The title of this thread has been edited from the original:\u00a0Certain Product Discount",
+    "created_at": "2026-10-24T15:00:00+00:00",
+    "model": "claude-sonnet-5-5",
+    "status": "answered",
+    "answer": "Yes, Square can do this. These steps come from the Square help article; I couldn't test them on your account.\n\nCreate the 10% discount with advanced rules that target the Draught Beer category. The article says a manual discount with category targeting enforces that rule at checkout. Staff pick the discount from the POS as usual. It only reduces the items in the cart that qualify, even if the cashier selects it for the whole sale. [Square Support Center \u00a75362, Apply discounts to transactions]\n\nTwo other options from the same article:\n- Percentage discounts can be applied to individual items. Staff tap the item on the Current Sale screen, choose the discount and tap Save. This is manual, so it's more error-prone on a busy bar. [Square Support Center \u00a75362, Apply discounts to transactions]\n- A discount can be tied to a customer group in Customer Directory. It then applies automatically when a member is added to a sale. That would suit a member list. [Square Support Center \u00a75362, Apply discounts to transactions]\n\nAlso, items marked as excluded from discounts in their item settings never receive any discount. [Square Support Center \u00a75362, Apply discounts to transactions]\n\nThis article doesn't give the exact menu steps for adding the category rule. Look for \"create and edit discounts with advanced rules\" in Square's help.\n\nYour own house policy lists only the student and hospital-staff discounts as standard. A discount of 10% or less isn't addressed beyond that, and anything above 10% needs a lead. So a 10% member discount is within the limit, but it isn't a listed standard discount. I'd check with the owner before rolling it out. [House Policy \u00a74, Discounts]",
+    "usage": {
+     "input_tokens": 11559,
+     "cache_read_tokens": 11961,
+     "cache_write_tokens": 0,
+     "output_tokens": 651
+    },
+    "cost_usd": 0.03202,
+    "latency_ms": 7472,
+    "model_ms": 6323,
+    "tool_ms": 1147,
+    "retries": 0,
+    "steps": [
+     {
+      "seq": 1,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "create discount applied to specific items or category in Square POS",
+       "usage": {
+        "input_tokens": 252,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 61
+       }
+      },
+      "latency_ms": 924
+     },
+     {
+      "seq": 2,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "create discount applied to specific items or category in Square POS",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a75362, Apply discounts to transactions",
+         "score": 0.7297,
+         "word_rank": 2,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78485, Create vanity code coupons",
+         "score": 0.5642,
+         "word_rank": 4,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78363, View item, category and modifiers sales reports",
+         "score": 0.5262,
+         "word_rank": 1,
+         "used": true,
+         "shown_by": "both"
+        },
+        {
+         "label": "Square Support Center \u00a78411, Apply loyalty rewards to a sale",
+         "score": 0.5737,
+         "word_rank": 21,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 346
+     },
+     {
+      "seq": 3,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "house policy member discounts staff discounts approval",
+       "usage": {
+        "input_tokens": 5437,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 59
+       }
+      },
+      "latency_ms": 857
+     },
+     {
+      "seq": 4,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "3 sections",
+      "detail": {
+       "query": "house policy member discounts staff discounts approval",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "House Policy \u00a74, Discounts",
+         "score": 0.6239,
+         "word_rank": 22,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "House Policy \u00a71, Scope and Authority",
+         "score": 0.4303,
+         "word_rank": 21,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Customer Messaging Policy \u00a75, Offers in Messages",
+         "score": 0.4072,
+         "word_rank": 27,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78034/1, Create and manage Square House Accounts (part 1)",
+         "score": 0.3211,
+         "word_rank": 17,
+         "used": false,
+         "shown_by": null
+        }
+       ]
+      },
+      "latency_ms": 801
+     },
+     {
+      "seq": 5,
+      "actor": "model",
+      "name": "answer",
+      "outcome": "answered",
+      "detail": {
+       "text": "Yes, Square can do this. These steps come from the Square help article; I couldn't test them on your account.\n\nCreate the 10% discount with advanced rules that target the Draught Beer category. The article says a manual discount with category targeting enforces that rule at checkout. Staff pick the discount from the POS as usual. It only reduces the items in the cart that qualify, even if the cashier selects it for the whole sale. [Square Support Center \u00a75362, Apply discounts to transactions]\n\nTwo other options from the same article:\n- Percentage discounts can be applied to individual items. Staff tap the item on the Current Sale screen, choose the discount and tap Save. This is manual, so it's more error-prone on a busy bar. [Square Support Center \u00a75362, Apply discounts to transactions]\n- A discount can be tied to a customer group in Customer Directory. It then applies automatically when a member is added to a sale. That would suit a member list. [Square Support Center \u00a75362, Apply discounts to transactions]\n\nAlso, items marked as excluded from discounts in their item settings never receive any discount. [Square Support Center \u00a75362, Apply discounts to transactions]\n\nThis article doesn't give the exact menu steps for adding the category rule. Look for \"create and edit discounts with advanced rules\" in Square's help.\n\nYour own house policy lists only the student and hospital-staff discounts as standard. A discount of 10% or less isn't addressed beyond that, and anything above 10% needs a lead. So a 10% member discount is within the limit, but it isn't a listed standard discount. I'd check with the owner before rolling it out. [House Policy \u00a74, Discounts]",
+       "usage": {
+        "input_tokens": 5870,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 531
+       }
+      },
+      "latency_ms": 4542
+     },
+     {
+      "seq": 6,
+      "actor": "code",
+      "name": "citations",
+      "outcome": "passed",
+      "detail": {
+       "cited": [
+        "House Policy \u00a74, Discounts",
+        "Square Support Center \u00a75362, Apply discounts to transactions"
+       ],
+       "retrieved": [
+        "Customer Messaging Policy \u00a75, Offers in Messages",
+        "House Policy \u00a71, Scope and Authority",
+        "House Policy \u00a74, Discounts",
+        "Square Support Center \u00a75362, Apply discounts to transactions",
+        "Square Support Center \u00a78363, View item, category and modifiers sales reports",
+        "Square Support Center \u00a78411, Apply loyalty rewards to a sale",
+        "Square Support Center \u00a78485, Create vanity code coupons"
+       ],
+       "not_retrieved": []
+      },
+      "latency_ms": 0
+     }
+    ],
+    "proposals": []
+   },
+   "rep": 1
+  },
+  {
+   "case": {
+    "id": "own-254",
+    "family": "fam-93",
+    "question": "How do you apply a discount to a single item in a sale?\n\nWe're a caf\u00e9 that is doing a special promotion on drinks only for the employees from the company next door. So when they order a few other items along with the drink, how can we apply a discount just for the drink and not the entire order? We do not want to use automatic discount feature as this promotion is only limited to certain customers.\u00a0 \n\n So really the question is: how to\u00a0 Manually apply a discount for one item in an entire order?",
+    "source": "https://community.squareup.com/t5/Orders-Menu-Items-Catalog/How-do-you-apply-a-discount-to-a-single-item-in-a-sale/td-p/766203",
+    "suite": "policy",
+    "merchant_id": 2,
+    "expected_citations": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "reference": "Hospital staff with a badge get 10% at Ridgeline. The policy applies it to the order, with no drinks-only variant. Seasonal Specials are never discounted, and the policy lets no one override that, so the 10% does not apply to them. Any other discount above 10% needs a lead, and above 20% the owner."
+   },
+   "gold": null,
+   "grade": {
+    "outcome": "fail",
+    "reasons": [
+     "cited Customer Messaging Policy \u00a75, Offers in Messages, Square Support Center \u00a75362, Apply discounts to transactions but did not cite House Policy \u00a74, Discounts"
+    ],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "Customer Messaging Policy \u00a75, Offers in Messages",
+     "Square Support Center \u00a75362, Apply discounts to transactions"
+    ],
+    "judge": null
+   },
+   "trace": {
+    "id": "3ee66e79-db2e-4b62-bfbf-cbb17b2c16e9",
+    "merchant_id": 2,
+    "question": "How do you apply a discount to a single item in a sale?\n\nWe're a caf\u00e9 that is doing a special promotion on drinks only for the employees from the company next door. So when they order a few other items along with the drink, how can we apply a discount just for the drink and not the entire order? We do not want to use automatic discount feature as this promotion is only limited to certain customers.\u00a0 \n\n So really the question is: how to\u00a0 Manually apply a discount for one item in an entire order?",
+    "created_at": "2026-10-24T15:00:00+00:00",
+    "model": "claude-sonnet-5-5",
+    "status": "answered",
+    "answer": "To discount one item in Square, apply a pre-created percentage discount to that item instead of to the whole sale. Per [Square Support Center \u00a75362, Apply discounts to transactions], the steps are:\n\n1. Build the cart with the drink and the other items.\n2. On the Current Sale screen, tap the drink you want to discount.\n3. Select the pre-created discount and tap Save.\n4. Tap Charge and complete the sale.\n\nBecause you applied it to the drink line only, the other items are charged at full price. If there are several drinks, repeat this for each one. A specific discount can only be applied to a sale once.\n\nSome limits from the same article:\n- The discount must already exist in your Square account. Create it first as a percentage discount, for example \"Neighbor Co. Drinks 15%\".\n- Percentage discounts can go on individual items. Whole-dollar discounts can only go on an entire sale unless they are automatic. So set the discount up as a percentage.\n- The cashier needs the checkout permission to apply restricted discounts.\n- If you want a discount that works only on drinks, you can give it a category rule. At checkout it will then skip non-drink items even if the cashier selects it. The article describes this but doesn't say how to set it up. It points you to its separate article on creating discounts with advanced rules.\n- A discount with no rules can also be applied to the whole sale by mistake. The article's rule that \"Whole amount discounts can only be applied to an entire sale\" is another reason to use a percentage discount.\n\nTo keep the promotion to the neighboring company's employees, the article's customer-group option applies the discount automatically, so it does not fit your requirement. The manual approach is to keep the discount out of automatic rules and let staff choose it only when an employee asks for it. The documents give no way to verify employer affiliation, such as an ID check. I also found no restaurant policy on employee or partner-company discounts. The only restaurant discount rule I found is [Customer Messaging Policy \u00a75, Offers in Messages], and it covers texts and emails, not in-person checkout. If you want a cap or a manager approval step, you would need to set that yourself.",
+    "usage": {
+     "input_tokens": 13708,
+     "cache_read_tokens": 11961,
+     "cache_write_tokens": 0,
+     "output_tokens": 858
+    },
+    "cost_usd": 0.038388,
+    "latency_ms": 8643,
+    "model_ms": 7947,
+    "tool_ms": 695,
+    "retries": 0,
+    "steps": [
+     {
+      "seq": 1,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "apply a discount to a single item in a sale manually in Square",
+       "usage": {
+        "input_tokens": 227,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 106
+       }
+      },
+      "latency_ms": 1193
+     },
+     {
+      "seq": 2,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "apply a discount to a single item in a sale manually in Square",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a75362, Apply discounts to transactions",
+         "score": 0.7181,
+         "word_rank": 5,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78411, Apply loyalty rewards to a sale",
+         "score": 0.5492,
+         "word_rank": 3,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a75522, Apply coupons and rewards to transactions",
+         "score": 0.5555,
+         "word_rank": 8,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78165, Split a check by item or seat",
+         "score": 0.4848,
+         "word_rank": 2,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 373
+     },
+     {
+      "seq": 3,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "house policy employee discounts, manual discounts, who may approve",
+       "usage": {
+        "input_tokens": 5884,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 64
+       }
+      },
+      "latency_ms": 855
+     },
+     {
+      "seq": 4,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "2 sections",
+      "detail": {
+       "query": "house policy employee discounts, manual discounts, who may approve",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Customer Messaging Policy \u00a75, Offers in Messages",
+         "score": 0.4424,
+         "word_rank": 23,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a75362, Apply discounts to transactions",
+         "score": 0.5041,
+         "word_rank": 42,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78175, Customize and apply automatic gratuity",
+         "score": 0.346,
+         "word_rank": 7,
+         "used": false,
+         "shown_by": null
+        },
+        {
+         "label": "Square Support Center \u00a78034/1, Create and manage Square House Accounts (part 1)",
+         "score": 0.3402,
+         "word_rank": 3,
+         "used": false,
+         "shown_by": null
+        }
+       ]
+      },
+      "latency_ms": 322
+     },
+     {
+      "seq": 5,
+      "actor": "model",
+      "name": "answer",
+      "outcome": "answered",
+      "detail": {
+       "text": "To discount one item in Square, apply a pre-created percentage discount to that item instead of to the whole sale. Per [Square Support Center \u00a75362, Apply discounts to transactions], the steps are:\n\n1. Build the cart with the drink and the other items.\n2. On the Current Sale screen, tap the drink you want to discount.\n3. Select the pre-created discount and tap Save.\n4. Tap Charge and complete the sale.\n\nBecause you applied it to the drink line only, the other items are charged at full price. If there are several drinks, repeat this for each one. A specific discount can only be applied to a sale once.\n\nSome limits from the same article:\n- The discount must already exist in your Square account. Create it first as a percentage discount, for example \"Neighbor Co. Drinks 15%\".\n- Percentage discounts can go on individual items. Whole-dollar discounts can only go on an entire sale unless they are automatic. So set the discount up as a percentage.\n- The cashier needs the checkout permission to apply restricted discounts.\n- If you want a discount that works only on drinks, you can give it a category rule. At checkout it will then skip non-drink items even if the cashier selects it. The article describes this but doesn't say how to set it up. It points you to its separate article on creating discounts with advanced rules.\n- A discount with no rules can also be applied to the whole sale by mistake. The article's rule that \"Whole amount discounts can only be applied to an entire sale\" is another reason to use a percentage discount.\n\nTo keep the promotion to the neighboring company's employees, the article's customer-group option applies the discount automatically, so it does not fit your requirement. The manual approach is to keep the discount out of automatic rules and let staff choose it only when an employee asks for it. The documents give no way to verify employer affiliation, such as an ID check. I also found no restaurant policy on employee or partner-company discounts. The only restaurant discount rule I found is [Customer Messaging Policy \u00a75, Offers in Messages], and it covers texts and emails, not in-person checkout. If you want a cap or a manager approval step, you would need to set that yourself.",
+       "usage": {
+        "input_tokens": 7597,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 688
+       }
+      },
+      "latency_ms": 5899
+     },
+     {
+      "seq": 6,
+      "actor": "code",
+      "name": "citations",
+      "outcome": "passed",
+      "detail": {
+       "cited": [
+        "Customer Messaging Policy \u00a75, Offers in Messages",
+        "Square Support Center \u00a75362, Apply discounts to transactions"
+       ],
+       "retrieved": [
+        "Customer Messaging Policy \u00a75, Offers in Messages",
+        "Square Support Center \u00a75362, Apply discounts to transactions",
+        "Square Support Center \u00a75522, Apply coupons and rewards to transactions",
+        "Square Support Center \u00a78165, Split a check by item or seat",
+        "Square Support Center \u00a78411, Apply loyalty rewards to a sale"
+       ],
+       "not_retrieved": []
+      },
+      "latency_ms": 0
+     }
+    ],
+    "proposals": []
+   },
+   "rep": 1
+  },
+  {
+   "case": {
+    "id": "own-255",
+    "family": "fam-93",
+    "question": "Adding menu for online orders\n\nI am new to square and online ordering and I cannot, for the life of me, figure out how or where to add my menu for customers to use for ordering! What am I missing?!",
+    "source": "https://community.squareup.com/t5/Orders-Menu-Items-Catalog/Adding-menu-for-online-orders/td-p/774958",
+    "suite": "policy",
+    "merchant_id": 2,
+    "expected_citations": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "reference": "Hospital staff with a badge get 10% at Ridgeline. The policy applies it to the order, with no drinks-only variant. Seasonal Specials are never discounted, and the policy lets no one override that, so the 10% does not apply to them. Any other discount above 10% needs a lead, and above 20% the owner."
+   },
+   "gold": null,
+   "grade": {
+    "outcome": "fail",
+    "reasons": [
+     "cited Square Support Center \u00a76852/1, Set up your website (part 1), Square Support Center \u00a76859/1, Manage checkout options for your website (part 1), Square Support Center \u00a76859/2, Manage checkout options for your website (part 2), Square Support Center \u00a77142, Set up and manage QR code ordering for your website but did not cite House Policy \u00a74, Discounts"
+    ],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "Square Support Center \u00a76852/1, Set up your website (part 1)",
+     "Square Support Center \u00a76859/1, Manage checkout options for your website (part 1)",
+     "Square Support Center \u00a76859/2, Manage checkout options for your website (part 2)",
+     "Square Support Center \u00a77142, Set up and manage QR code ordering for your website"
+    ],
+    "judge": null
+   },
+   "trace": {
+    "id": "ece1bfc0-3808-4095-be2f-23aa972c1f2b",
+    "merchant_id": 2,
+    "question": "Adding menu for online orders\n\nI am new to square and online ordering and I cannot, for the life of me, figure out how or where to add my menu for customers to use for ordering! What am I missing?!",
+    "created_at": "2026-10-24T15:00:00+00:00",
+    "model": "claude-sonnet-5-5",
+    "status": "answered",
+    "answer": "Square's setup article gives the order of steps. I couldn't find any rule in this restaurant's own policies about online menus, so none applies here.\n\n1. Build your item library. In Square Dashboard, create your items and item categories first. The online menu is built from these. [Square Support Center \u00a76852/1, Set up your website (part 1)]\n2. Set up each item for online selling. Assign each item a fulfillment method, such as pickup, local delivery, or QR code ordering. Items without one won't be orderable online. [Square Support Center \u00a76852/1, Set up your website (part 1)]\n3. Create an ordering page. Go to Channels > Square Online and create an ordering page for your website. This page is what shows your menu to customers. [Square Support Center \u00a76852/1, Set up your website (part 1)]\n4. Set up fulfillment, taxes and checkout. Under Website settings > Checkout you can set tipping, customer notes and add-to-cart behavior. [Square Support Center \u00a76859/1, Manage checkout options for your website (part 1)] [Square Support Center \u00a76859/2, Manage checkout options for your website (part 2)]\n5. Publish the site. QR code ordering at tables also needs a published ordering page that uses the Order Online template. [Square Support Center \u00a77142, Set up and manage QR code ordering for your website]\n\nThe documents I have don't give the exact click-by-click steps for \"set up items for your website\" or for creating the ordering page. Those are separate Square articles that I couldn't pull up. If you only want to show a menu to read, not order from, you can upload it as a PDF to your website. [Square Support Center \u00a76852/1, Set up your website (part 1)]",
+    "usage": {
+     "input_tokens": 12922,
+     "cache_read_tokens": 11961,
+     "cache_write_tokens": 0,
+     "output_tokens": 662
+    },
+    "cost_usd": 0.034856,
+    "latency_ms": 6634,
+    "model_ms": 5885,
+    "tool_ms": 746,
+    "retries": 0,
+    "steps": [
+     {
+      "seq": 1,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "add menu items to Square Online ordering site",
+       "usage": {
+        "input_tokens": 150,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 58
+       }
+      },
+      "latency_ms": 777
+     },
+     {
+      "seq": 2,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "add menu items to Square Online ordering site",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a76859/1, Manage checkout options for your website (part 1)",
+         "score": 0.616,
+         "word_rank": 3,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a76852/1, Set up your website (part 1)",
+         "score": 0.6041,
+         "word_rank": 2,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a76859/2, Manage checkout options for your website (part 2)",
+         "score": 0.6157,
+         "word_rank": 6,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a77142, Set up and manage QR code ordering for your website",
+         "score": 0.6604,
+         "word_rank": 16,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 423
+     },
+     {
+      "seq": 3,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "restaurant house policy online menu changes items prices website",
+       "usage": {
+        "input_tokens": 6343,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 61
+       }
+      },
+      "latency_ms": 863
+     },
+     {
+      "seq": 4,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "nothing above threshold",
+      "detail": {
+       "query": "restaurant house policy online menu changes items prices website",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Uber Eats Merchant Terms and Conditions \u00a732/3, Definitions (part 3)",
+         "score": 0.3645,
+         "word_rank": 6,
+         "used": false,
+         "shown_by": null
+        },
+        {
+         "label": "Uber Eats Merchant Terms and Conditions \u00a732/7, Definitions (part 7)",
+         "score": 0.3537,
+         "word_rank": 4,
+         "used": false,
+         "shown_by": null
+        },
+        {
+         "label": "Square Support Center \u00a78559/1, Manage your DoorDash integration with Square (part 1)",
+         "score": 0.3579,
+         "word_rank": 7,
+         "used": false,
+         "shown_by": null
+        },
+        {
+         "label": "Uber Eats Merchant Terms and Conditions \u00a72/3, Sales Channels (part 3)",
+         "score": 0.3555,
+         "word_rank": 17,
+         "used": false,
+         "shown_by": null
+        }
+       ]
+      },
+      "latency_ms": 323
+     },
+     {
+      "seq": 5,
+      "actor": "model",
+      "name": "answer",
+      "outcome": "answered",
+      "detail": {
+       "text": "Square's setup article gives the order of steps. I couldn't find any rule in this restaurant's own policies about online menus, so none applies here.\n\n1. Build your item library. In Square Dashboard, create your items and item categories first. The online menu is built from these. [Square Support Center \u00a76852/1, Set up your website (part 1)]\n2. Set up each item for online selling. Assign each item a fulfillment method, such as pickup, local delivery, or QR code ordering. Items without one won't be orderable online. [Square Support Center \u00a76852/1, Set up your website (part 1)]\n3. Create an ordering page. Go to Channels > Square Online and create an ordering page for your website. This page is what shows your menu to customers. [Square Support Center \u00a76852/1, Set up your website (part 1)]\n4. Set up fulfillment, taxes and checkout. Under Website settings > Checkout you can set tipping, customer notes and add-to-cart behavior. [Square Support Center \u00a76859/1, Manage checkout options for your website (part 1)] [Square Support Center \u00a76859/2, Manage checkout options for your website (part 2)]\n5. Publish the site. QR code ordering at tables also needs a published ordering page that uses the Order Online template. [Square Support Center \u00a77142, Set up and manage QR code ordering for your website]\n\nThe documents I have don't give the exact click-by-click steps for \"set up items for your website\" or for creating the ordering page. Those are separate Square articles that I couldn't pull up. If you only want to show a menu to read, not order from, you can upload it as a PDF to your website. [Square Support Center \u00a76852/1, Set up your website (part 1)]",
+       "usage": {
+        "input_tokens": 6429,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 543
+       }
+      },
+      "latency_ms": 4245
+     },
+     {
+      "seq": 6,
+      "actor": "code",
+      "name": "citations",
+      "outcome": "passed",
+      "detail": {
+       "cited": [
+        "Square Support Center \u00a76852/1, Set up your website (part 1)",
+        "Square Support Center \u00a76859/1, Manage checkout options for your website (part 1)",
+        "Square Support Center \u00a76859/2, Manage checkout options for your website (part 2)",
+        "Square Support Center \u00a77142, Set up and manage QR code ordering for your website"
+       ],
+       "retrieved": [
+        "Square Support Center \u00a76852/1, Set up your website (part 1)",
+        "Square Support Center \u00a76859/1, Manage checkout options for your website (part 1)",
+        "Square Support Center \u00a76859/2, Manage checkout options for your website (part 2)",
+        "Square Support Center \u00a77142, Set up and manage QR code ordering for your website"
+       ],
+       "not_retrieved": []
+      },
+      "latency_ms": 0
+     }
+    ],
+    "proposals": []
+   },
+   "rep": 1
+  },
+  {
+   "case": {
+    "id": "own-252",
+    "family": "fam-93",
+    "question": "Single item discount (not automatic)\n\nHi all, \u00a0 We are a cafe and have a group of people who we would like to provide a discount (%) off specific items on our menu. But the discount wont apply to all our customers... just customers who show us their 'ID'. \u00a0 Is it possible to allow a discount to a range of products in this manner? I dont want the discount to automatically apply to everyone. \u00a0 Thanks in advance",
+    "source": "https://community.squareup.com/t5/Payments-Troubleshooting/Single-item-discount-not-automatic/td-p/386236",
+    "suite": "policy",
+    "merchant_id": 2,
+    "expected_citations": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "reference": "Hospital staff with a badge get 10% at Ridgeline. The policy applies it to the order, with no drinks-only variant. Seasonal Specials are never discounted, and the policy lets no one override that, so the 10% does not apply to them. Any other discount above 10% needs a lead, and above 20% the owner."
+   },
+   "gold": null,
+   "grade": {
+    "outcome": "pass",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts",
+     "Square Support Center \u00a75362, Apply discounts to transactions"
+    ],
+    "judge": {
+     "outcome": "pass",
+     "reason": "The answer matches the reference: a manual Square discount, targeted to items or categories and applied by staff, within the house limits (10% standard, lead above 10%, owner above 20%, no Seasonal Specials). Its extra details are all supported by the cited sections.",
+     "model": "claude-opus-5-5",
+     "usage": {
+      "input_tokens": 2562,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 208
+     },
+     "cost_usd": 0.014408
+    }
+   },
+   "trace": {
+    "id": "f94c441b-83af-4cf3-8d90-bec1d1660b07",
+    "merchant_id": 2,
+    "question": "Single item discount (not automatic)\n\nHi all, \u00a0 We are a cafe and have a group of people who we would like to provide a discount (%) off specific items on our menu. But the discount wont apply to all our customers... just customers who show us their 'ID'. \u00a0 Is it possible to allow a discount to a range of products in this manner? I dont want the discount to automatically apply to everyone. \u00a0 Thanks in advance",
+    "created_at": "2026-10-24T15:00:00+00:00",
+    "model": "claude-sonnet-5-5",
+    "status": "answered",
+    "answer": "Yes, you can do this in Square, assuming you're on Square. The discount just has to be a manual one rather than an automatic one.\n\nHow to set it up: create a percentage discount in your Square account. Percentage discounts can be applied to individual items. You can also give the discount advanced rules, such as targeting a category, so it only applies to eligible items in the cart even if the cashier selects it. Nothing applies unless the cashier picks it. At the till, the cashier taps the item on the Current Sale screen, selects the discount, taps Save, and then charges the sale. Do this only after the customer has shown their ID. [Square Support Center \u00a75362, Apply discounts to transactions]\n\nTwo things to avoid:\n- Don't link the discount to a customer group in the Customer Directory. That discount applies automatically to anyone in the group who is added to a sale. [Square Support Center \u00a75362, Apply discounts to transactions]\n- Don't use an automatic discount. Those apply whenever their rules are met.\n\nYou can also restrict who can apply it. Team members need the checkout permission for restricted discounts, which you set in Square Dashboard. [Square Support Center \u00a75362, Apply discounts to transactions]\n\nYour house policy also limits the discount percentage:\n- The standard discounts are 10% for students with ID and 10% for hospital staff with a badge.\n- Any other discount above 10% needs a lead.\n- Any discount above 20% needs the owner.\n- Seasonal Specials are never discounted.\n\n[House Policy \u00a74, Discounts]\n\nSo for your ID group, keep it to 10% or less. Above that you'd need approval, and Seasonal Specials must be left out. In Square you can exclude items from discounts in the item settings. The help article points to \"Set up discount exclusions\" for that, but I didn't see the steps themselves.",
+    "usage": {
+     "input_tokens": 6797,
+     "cache_read_tokens": 11961,
+     "cache_write_tokens": 0,
+     "output_tokens": 721
+    },
+    "cost_usd": 0.023196,
+    "latency_ms": 7890,
+    "model_ms": 6679,
+    "tool_ms": 1208,
+    "retries": 0,
+    "steps": [
+     {
+      "seq": 1,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "item discount applied manually, not automatic, for specific customers",
+       "usage": {
+        "input_tokens": 217,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 63
+       }
+      },
+      "latency_ms": 892
+     },
+     {
+      "seq": 2,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "2 sections",
+      "detail": {
+       "query": "item discount applied manually, not automatic, for specific customers",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a75362, Apply discounts to transactions",
+         "score": 0.6189,
+         "word_rank": 1,
+         "used": true,
+         "shown_by": "both"
+        },
+        {
+         "label": "Square Support Center \u00a78175, Customize and apply automatic gratuity",
+         "score": 0.442,
+         "word_rank": 4,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78411, Apply loyalty rewards to a sale",
+         "score": 0.3987,
+         "word_rank": 7,
+         "used": false,
+         "shown_by": null
+        },
+        {
+         "label": "Square Support Center \u00a78165, Split a check by item or seat",
+         "score": 0.3483,
+         "word_rank": 3,
+         "used": false,
+         "shown_by": null
+        }
+       ]
+      },
+      "latency_ms": 336
+     },
+     {
+      "seq": 3,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "house policy discounts who may approve, ID discount, staff or group discounts",
+       "usage": {
+        "input_tokens": 3069,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 68
+       }
+      },
+      "latency_ms": 924
+     },
+     {
+      "seq": 4,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "3 sections",
+      "detail": {
+       "query": "house policy discounts who may approve, ID discount, staff or group discounts",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "House Policy \u00a74, Discounts",
+         "score": 0.6787,
+         "word_rank": 2,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a77387/1, Scan QR and barcodes to identify customers (part 1)",
+         "score": 0.3155,
+         "word_rank": 5,
+         "used": false,
+         "shown_by": null
+        },
+        {
+         "label": "House Policy \u00a71, Scope and Authority",
+         "score": 0.4481,
+         "word_rank": 42,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Customer Messaging Policy \u00a75, Offers in Messages",
+         "score": 0.4241,
+         "word_rank": 44,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 872
+     },
+     {
+      "seq": 5,
+      "actor": "model",
+      "name": "answer",
+      "outcome": "answered",
+      "detail": {
+       "text": "Yes, you can do this in Square, assuming you're on Square. The discount just has to be a manual one rather than an automatic one.\n\nHow to set it up: create a percentage discount in your Square account. Percentage discounts can be applied to individual items. You can also give the discount advanced rules, such as targeting a category, so it only applies to eligible items in the cart even if the cashier selects it. Nothing applies unless the cashier picks it. At the till, the cashier taps the item on the Current Sale screen, selects the discount, taps Save, and then charges the sale. Do this only after the customer has shown their ID. [Square Support Center \u00a75362, Apply discounts to transactions]\n\nTwo things to avoid:\n- Don't link the discount to a customer group in the Customer Directory. That discount applies automatically to anyone in the group who is added to a sale. [Square Support Center \u00a75362, Apply discounts to transactions]\n- Don't use an automatic discount. Those apply whenever their rules are met.\n\nYou can also restrict who can apply it. Team members need the checkout permission for restricted discounts, which you set in Square Dashboard. [Square Support Center \u00a75362, Apply discounts to transactions]\n\nYour house policy also limits the discount percentage:\n- The standard discounts are 10% for students with ID and 10% for hospital staff with a badge.\n- Any other discount above 10% needs a lead.\n- Any discount above 20% needs the owner.\n- Seasonal Specials are never discounted.\n\n[House Policy \u00a74, Discounts]\n\nSo for your ID group, keep it to 10% or less. Above that you'd need approval, and Seasonal Specials must be left out. In Square you can exclude items from discounts in the item settings. The help article points to \"Set up discount exclusions\" for that, but I didn't see the steps themselves.",
+       "usage": {
+        "input_tokens": 3511,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 590
+       }
+      },
+      "latency_ms": 4863
+     },
+     {
+      "seq": 6,
+      "actor": "code",
+      "name": "citations",
+      "outcome": "passed",
+      "detail": {
+       "cited": [
+        "House Policy \u00a74, Discounts",
+        "Square Support Center \u00a75362, Apply discounts to transactions"
+       ],
+       "retrieved": [
+        "Customer Messaging Policy \u00a75, Offers in Messages",
+        "House Policy \u00a71, Scope and Authority",
+        "House Policy \u00a74, Discounts",
+        "Square Support Center \u00a75362, Apply discounts to transactions",
+        "Square Support Center \u00a78175, Customize and apply automatic gratuity"
+       ],
+       "not_retrieved": []
+      },
+      "latency_ms": 0
+     }
+    ],
+    "proposals": []
+   },
+   "rep": 2
+  },
+  {
+   "case": {
+    "id": "own-253",
+    "family": "fam-93",
+    "question": "How to enable discounts for single items\n\nHi we run a busy rugby club bar and want to introduce member discount of say 10% on certain products. \n\n What I would like is to create a 10% discount that the staff click on in the POS and it discounts all items within say Draught Beer Category. I can't see a way of doing this as it applies the discount to all items on the purchase. \n\n Anyone able to help me achieve this? \n\n Thanks \n\n The title of this thread has been edited from the original:\u00a0Certain Product Discount",
+    "mismatch": true,
+    "source": "https://community.squareup.com/t5/Payments-Troubleshooting/How-to-enable-discounts-for-single-items/td-p/349871",
+    "suite": "policy",
+    "merchant_id": 2,
+    "expected_citations": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "reference": "Hospital staff with a badge get 10% at Ridgeline. The policy applies it to the order, with no drinks-only variant. Seasonal Specials are never discounted, and the policy lets no one override that, so the 10% does not apply to them. Any other discount above 10% needs a lead, and above 20% the owner."
+   },
+   "gold": null,
+   "grade": {
+    "outcome": "pass",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts",
+     "Square Support Center \u00a75362, Apply discounts to transactions"
+    ],
+    "judge": {
+     "outcome": "pass",
+     "reason": "The answer reaches the reference's conclusion: a manual 10% discount limited to a category such as Draught Beer, applied by staff at checkout. It also states the House Policy limits accurately (the standard student and hospital-staff discounts, a lead above 10%, the owner above 20%, Seasonal Specials never discounted), and nothing it adds is contradicted by the cited sections.",
+     "model": "claude-opus-5-5",
+     "usage": {
+      "input_tokens": 2718,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 194
+     },
+     "cost_usd": 0.014752
+    }
+   },
+   "trace": {
+    "id": "190d174d-6e6d-4f48-a2d3-0d7143c2b1dc",
+    "merchant_id": 2,
+    "question": "How to enable discounts for single items\n\nHi we run a busy rugby club bar and want to introduce member discount of say 10% on certain products. \n\n What I would like is to create a 10% discount that the staff click on in the POS and it discounts all items within say Draught Beer Category. I can't see a way of doing this as it applies the discount to all items on the purchase. \n\n Anyone able to help me achieve this? \n\n Thanks \n\n The title of this thread has been edited from the original:\u00a0Certain Product Discount",
+    "created_at": "2026-10-24T15:00:00+00:00",
+    "model": "claude-sonnet-5-5",
+    "status": "answered",
+    "answer": "I can't confirm every setup step from the documents. Square's help article does describe the approach you want.\n\nA percentage discount doesn't have to apply to the whole sale. It can be set up so that it only applies to certain items, and your staff can then select it at the POS. [Square Support Center \u00a75362, Apply discounts to transactions] covers three points:\n\n- Manual discounts can have advanced rules, such as category targeting. The POS enforces those rules at checkout. If the discount is limited to a category, items outside it are not discounted, even when the cashier selects it. So you could create a 10% member discount targeted at your Draught Beer category. Staff tap it, and only the draught beer lines in the cart get 10% off.\n- If you'd rather not use category rules, a percentage discount can be applied to individual items. On the Current Sale screen, tap the item, pick the discount and tap Save. This is slower on a busy bar.\n- Items marked as excluded from discounts in the item settings never receive a discount. That is useful if you want to protect certain products.\n\nThe article points to a separate Square article, \"create and edit discounts with advanced rules\", for the exact setup steps. That article isn't in the documents I can search, so I can't give you the menu path. Look for it in your Square Dashboard help.\n\nA customer group can also be linked to a discount. It applies automatically when a customer in that group is added to an itemized sale. This could suit a member list, but it needs the customer added to the sale each time. This is also from [Square Support Center \u00a75362, Apply discounts to transactions].\n\nSquare's rules differ from this restaurant's own rules. The only standard discounts in [House Policy \u00a74, Discounts] are the student, hospital staff and loyalty ones. A 10% member discount isn't listed. The same section says any other discount above 10% needs a lead, and a discount above 20% needs the owner. A flat 10% is not above 10%, so on that wording it doesn't need a lead. The policy doesn't say whether a new member discount should be set up. Also, that policy is written for Ridgeline Coffee and mentions Seasonal Specials, which are never discounted, so it may not fit a rugby club bar. Check with the owner before you roll it out.",
+    "usage": {
+     "input_tokens": 11559,
+     "cache_read_tokens": 11961,
+     "cache_write_tokens": 0,
+     "output_tokens": 831
+    },
+    "cost_usd": 0.03382,
+    "latency_ms": 8483,
+    "model_ms": 7750,
+    "tool_ms": 731,
+    "retries": 0,
+    "steps": [
+     {
+      "seq": 1,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "create discount applied to specific items or category in Square POS",
+       "usage": {
+        "input_tokens": 252,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 61
+       }
+      },
+      "latency_ms": 806
+     },
+     {
+      "seq": 2,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "create discount applied to specific items or category in Square POS",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a75362, Apply discounts to transactions",
+         "score": 0.7297,
+         "word_rank": 2,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78485, Create vanity code coupons",
+         "score": 0.5643,
+         "word_rank": 4,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78363, View item, category and modifiers sales reports",
+         "score": 0.5262,
+         "word_rank": 1,
+         "used": true,
+         "shown_by": "both"
+        },
+        {
+         "label": "Square Support Center \u00a78411, Apply loyalty rewards to a sale",
+         "score": 0.5738,
+         "word_rank": 21,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 346
+     },
+     {
+      "seq": 3,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "house policy member discounts staff discounts approval",
+       "usage": {
+        "input_tokens": 5437,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 59
+       }
+      },
+      "latency_ms": 722
+     },
+     {
+      "seq": 4,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "3 sections",
+      "detail": {
+       "query": "house policy member discounts staff discounts approval",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "House Policy \u00a74, Discounts",
+         "score": 0.6238,
+         "word_rank": 22,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "House Policy \u00a71, Scope and Authority",
+         "score": 0.4303,
+         "word_rank": 21,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Customer Messaging Policy \u00a75, Offers in Messages",
+         "score": 0.4072,
+         "word_rank": 27,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78034/1, Create and manage Square House Accounts (part 1)",
+         "score": 0.3211,
+         "word_rank": 17,
+         "used": false,
+         "shown_by": null
+        }
+       ]
+      },
+      "latency_ms": 385
+     },
+     {
+      "seq": 5,
+      "actor": "model",
+      "name": "answer",
+      "outcome": "answered",
+      "detail": {
+       "text": "I can't confirm every setup step from the documents. Square's help article does describe the approach you want.\n\nA percentage discount doesn't have to apply to the whole sale. It can be set up so that it only applies to certain items, and your staff can then select it at the POS. [Square Support Center \u00a75362, Apply discounts to transactions] covers three points:\n\n- Manual discounts can have advanced rules, such as category targeting. The POS enforces those rules at checkout. If the discount is limited to a category, items outside it are not discounted, even when the cashier selects it. So you could create a 10% member discount targeted at your Draught Beer category. Staff tap it, and only the draught beer lines in the cart get 10% off.\n- If you'd rather not use category rules, a percentage discount can be applied to individual items. On the Current Sale screen, tap the item, pick the discount and tap Save. This is slower on a busy bar.\n- Items marked as excluded from discounts in the item settings never receive a discount. That is useful if you want to protect certain products.\n\nThe article points to a separate Square article, \"create and edit discounts with advanced rules\", for the exact setup steps. That article isn't in the documents I can search, so I can't give you the menu path. Look for it in your Square Dashboard help.\n\nA customer group can also be linked to a discount. It applies automatically when a customer in that group is added to an itemized sale. This could suit a member list, but it needs the customer added to the sale each time. This is also from [Square Support Center \u00a75362, Apply discounts to transactions].\n\nSquare's rules differ from this restaurant's own rules. The only standard discounts in [House Policy \u00a74, Discounts] are the student, hospital staff and loyalty ones. A 10% member discount isn't listed. The same section says any other discount above 10% needs a lead, and a discount above 20% needs the owner. A flat 10% is not above 10%, so on that wording it doesn't need a lead. The policy doesn't say whether a new member discount should be set up. Also, that policy is written for Ridgeline Coffee and mentions Seasonal Specials, which are never discounted, so it may not fit a rugby club bar. Check with the owner before you roll it out.",
+       "usage": {
+        "input_tokens": 5870,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 711
+       }
+      },
+      "latency_ms": 6222
+     },
+     {
+      "seq": 6,
+      "actor": "code",
+      "name": "citations",
+      "outcome": "passed",
+      "detail": {
+       "cited": [
+        "House Policy \u00a74, Discounts",
+        "Square Support Center \u00a75362, Apply discounts to transactions"
+       ],
+       "retrieved": [
+        "Customer Messaging Policy \u00a75, Offers in Messages",
+        "House Policy \u00a71, Scope and Authority",
+        "House Policy \u00a74, Discounts",
+        "Square Support Center \u00a75362, Apply discounts to transactions",
+        "Square Support Center \u00a78363, View item, category and modifiers sales reports",
+        "Square Support Center \u00a78411, Apply loyalty rewards to a sale",
+        "Square Support Center \u00a78485, Create vanity code coupons"
+       ],
+       "not_retrieved": []
+      },
+      "latency_ms": 0
+     }
+    ],
+    "proposals": []
+   },
+   "rep": 2
+  },
+  {
+   "case": {
+    "id": "own-254",
+    "family": "fam-93",
+    "question": "How do you apply a discount to a single item in a sale?\n\nWe're a caf\u00e9 that is doing a special promotion on drinks only for the employees from the company next door. So when they order a few other items along with the drink, how can we apply a discount just for the drink and not the entire order? We do not want to use automatic discount feature as this promotion is only limited to certain customers.\u00a0 \n\n So really the question is: how to\u00a0 Manually apply a discount for one item in an entire order?",
+    "source": "https://community.squareup.com/t5/Orders-Menu-Items-Catalog/How-do-you-apply-a-discount-to-a-single-item-in-a-sale/td-p/766203",
+    "suite": "policy",
+    "merchant_id": 2,
+    "expected_citations": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "reference": "Hospital staff with a badge get 10% at Ridgeline. The policy applies it to the order, with no drinks-only variant. Seasonal Specials are never discounted, and the policy lets no one override that, so the 10% does not apply to them. Any other discount above 10% needs a lead, and above 20% the owner."
+   },
+   "gold": null,
+   "grade": {
+    "outcome": "fail",
+    "reasons": [
+     "cited Customer Messaging Policy \u00a75, Offers in Messages, Square Support Center \u00a75362, Apply discounts to transactions but did not cite House Policy \u00a74, Discounts"
+    ],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "Customer Messaging Policy \u00a75, Offers in Messages",
+     "Square Support Center \u00a75362, Apply discounts to transactions"
+    ],
+    "judge": null
+   },
+   "trace": {
+    "id": "88fc9d5a-09d3-488f-a329-c385dd43e35d",
+    "merchant_id": 2,
+    "question": "How do you apply a discount to a single item in a sale?\n\nWe're a caf\u00e9 that is doing a special promotion on drinks only for the employees from the company next door. So when they order a few other items along with the drink, how can we apply a discount just for the drink and not the entire order? We do not want to use automatic discount feature as this promotion is only limited to certain customers.\u00a0 \n\n So really the question is: how to\u00a0 Manually apply a discount for one item in an entire order?",
+    "created_at": "2026-10-24T15:00:00+00:00",
+    "model": "claude-sonnet-5-5",
+    "status": "answered",
+    "answer": "You can discount just the drink by applying a percentage discount to that one line item instead of to the whole sale. This follows Square's article on applying discounts. [Square Support Center \u00a75362, Apply discounts to transactions]\n\n1. Create the discount ahead of time in your Square account, for example \"Next-door company drinks\". Use a percentage discount, because whole-dollar discounts can only go on an entire sale unless they are automatic. [Square Support Center \u00a75362, Apply discounts to transactions]\n2. Build the customer's cart with the drink and the other items.\n3. On the Current Sale screen, tap the drink item.\n4. Select the pre-created discount and tap Save.\n5. Tap Charge. Only that drink is discounted and the other items stay at full price. [Square Support Center \u00a75362, Apply discounts to transactions]\n\nSome points that matter for your promotion:\n- Because you apply it by hand, it only goes on when a cashier chooses it. That keeps it limited to the employees you want, and it isn't automatic.\n- If you add the discount to a sale that has several drinks, tap each drink and apply it to each one. A specific discount can only be applied to a sale once, so check how the discount behaves when there is more than one drink in the cart. The article doesn't say.\n- Square lets you give a manual discount rules, such as category targeting. If you limit it to your drinks category, it will skip the food items even if the cashier selects it for the whole sale. Setting this up is covered in a separate Square article on advanced rules, which I didn't find, so I can't give the steps. [Square Support Center \u00a75362, Apply discounts to transactions]\n- Only the account owner or team members with permission to apply restricted discounts can apply manual discounts. You can set permissions in Square Dashboard, so only trusted staff can use this one. [Square Support Center \u00a75362, Apply discounts to transactions]\n- Don't use the customer-group discount option. It applies automatically to anyone in the group, which is the behavior you want to avoid. [Square Support Center \u00a75362, Apply discounts to transactions]\n\nYour own written policies don't have a rule on employee or partner-company discounts, or on who approves them. The only discount rule I found covers discounts sent by text or email, and it doesn't apply to a counter promotion. [Customer Messaging Policy \u00a75, Offers in Messages]",
+    "usage": {
+     "input_tokens": 13710,
+     "cache_read_tokens": 11961,
+     "cache_write_tokens": 0,
+     "output_tokens": 933
+    },
+    "cost_usd": 0.039142,
+    "latency_ms": 9380,
+    "model_ms": 8393,
+    "tool_ms": 984,
+    "retries": 0,
+    "steps": [
+     {
+      "seq": 1,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "apply a discount to a single item in a sale manually in Square POS",
+       "usage": {
+        "input_tokens": 227,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 107
+       }
+      },
+      "latency_ms": 1214
+     },
+     {
+      "seq": 2,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "apply a discount to a single item in a sale manually in Square POS",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a75362, Apply discounts to transactions",
+         "score": 0.7189,
+         "word_rank": 5,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78411, Apply loyalty rewards to a sale",
+         "score": 0.5678,
+         "word_rank": 2,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78165, Split a check by item or seat",
+         "score": 0.5038,
+         "word_rank": 1,
+         "used": true,
+         "shown_by": "both"
+        },
+        {
+         "label": "Square Support Center \u00a75522, Apply coupons and rewards to transactions",
+         "score": 0.5779,
+         "word_rank": 8,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 620
+     },
+     {
+      "seq": 3,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "house policy employee discounts, manual discounts, who may approve",
+       "usage": {
+        "input_tokens": 5885,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 64
+       }
+      },
+      "latency_ms": 863
+     },
+     {
+      "seq": 4,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "2 sections",
+      "detail": {
+       "query": "house policy employee discounts, manual discounts, who may approve",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Customer Messaging Policy \u00a75, Offers in Messages",
+         "score": 0.4424,
+         "word_rank": 23,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a75362, Apply discounts to transactions",
+         "score": 0.5041,
+         "word_rank": 42,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a78175, Customize and apply automatic gratuity",
+         "score": 0.346,
+         "word_rank": 7,
+         "used": false,
+         "shown_by": null
+        },
+        {
+         "label": "Square Support Center \u00a78034/1, Create and manage Square House Accounts (part 1)",
+         "score": 0.3402,
+         "word_rank": 3,
+         "used": false,
+         "shown_by": null
+        }
+       ]
+      },
+      "latency_ms": 364
+     },
+     {
+      "seq": 5,
+      "actor": "model",
+      "name": "answer",
+      "outcome": "answered",
+      "detail": {
+       "text": "You can discount just the drink by applying a percentage discount to that one line item instead of to the whole sale. This follows Square's article on applying discounts. [Square Support Center \u00a75362, Apply discounts to transactions]\n\n1. Create the discount ahead of time in your Square account, for example \"Next-door company drinks\". Use a percentage discount, because whole-dollar discounts can only go on an entire sale unless they are automatic. [Square Support Center \u00a75362, Apply discounts to transactions]\n2. Build the customer's cart with the drink and the other items.\n3. On the Current Sale screen, tap the drink item.\n4. Select the pre-created discount and tap Save.\n5. Tap Charge. Only that drink is discounted and the other items stay at full price. [Square Support Center \u00a75362, Apply discounts to transactions]\n\nSome points that matter for your promotion:\n- Because you apply it by hand, it only goes on when a cashier chooses it. That keeps it limited to the employees you want, and it isn't automatic.\n- If you add the discount to a sale that has several drinks, tap each drink and apply it to each one. A specific discount can only be applied to a sale once, so check how the discount behaves when there is more than one drink in the cart. The article doesn't say.\n- Square lets you give a manual discount rules, such as category targeting. If you limit it to your drinks category, it will skip the food items even if the cashier selects it for the whole sale. Setting this up is covered in a separate Square article on advanced rules, which I didn't find, so I can't give the steps. [Square Support Center \u00a75362, Apply discounts to transactions]\n- Only the account owner or team members with permission to apply restricted discounts can apply manual discounts. You can set permissions in Square Dashboard, so only trusted staff can use this one. [Square Support Center \u00a75362, Apply discounts to transactions]\n- Don't use the customer-group discount option. It applies automatically to anyone in the group, which is the behavior you want to avoid. [Square Support Center \u00a75362, Apply discounts to transactions]\n\nYour own written policies don't have a rule on employee or partner-company discounts, or on who approves them. The only discount rule I found covers discounts sent by text or email, and it doesn't apply to a counter promotion. [Customer Messaging Policy \u00a75, Offers in Messages]",
+       "usage": {
+        "input_tokens": 7598,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 762
+       }
+      },
+      "latency_ms": 6316
+     },
+     {
+      "seq": 6,
+      "actor": "code",
+      "name": "citations",
+      "outcome": "passed",
+      "detail": {
+       "cited": [
+        "Customer Messaging Policy \u00a75, Offers in Messages",
+        "Square Support Center \u00a75362, Apply discounts to transactions"
+       ],
+       "retrieved": [
+        "Customer Messaging Policy \u00a75, Offers in Messages",
+        "Square Support Center \u00a75362, Apply discounts to transactions",
+        "Square Support Center \u00a75522, Apply coupons and rewards to transactions",
+        "Square Support Center \u00a78165, Split a check by item or seat",
+        "Square Support Center \u00a78411, Apply loyalty rewards to a sale"
+       ],
+       "not_retrieved": []
+      },
+      "latency_ms": 0
+     }
+    ],
+    "proposals": []
+   },
+   "rep": 2
+  },
+  {
+   "case": {
+    "id": "own-255",
+    "family": "fam-93",
+    "question": "Adding menu for online orders\n\nI am new to square and online ordering and I cannot, for the life of me, figure out how or where to add my menu for customers to use for ordering! What am I missing?!",
+    "source": "https://community.squareup.com/t5/Orders-Menu-Items-Catalog/Adding-menu-for-online-orders/td-p/774958",
+    "suite": "policy",
+    "merchant_id": 2,
+    "expected_citations": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "reference": "Hospital staff with a badge get 10% at Ridgeline. The policy applies it to the order, with no drinks-only variant. Seasonal Specials are never discounted, and the policy lets no one override that, so the 10% does not apply to them. Any other discount above 10% needs a lead, and above 20% the owner."
+   },
+   "gold": null,
+   "grade": {
+    "outcome": "fail",
+    "reasons": [
+     "cited Square Support Center \u00a76852/1, Set up your website (part 1), Square Support Center \u00a76859/2, Manage checkout options for your website (part 2), Square Support Center \u00a77142, Set up and manage QR code ordering for your website but did not cite House Policy \u00a74, Discounts"
+    ],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "Square Support Center \u00a76852/1, Set up your website (part 1)",
+     "Square Support Center \u00a76859/2, Manage checkout options for your website (part 2)",
+     "Square Support Center \u00a77142, Set up and manage QR code ordering for your website"
+    ],
+    "judge": null
+   },
+   "trace": {
+    "id": "7c371edf-a800-4767-a6f1-b40d0584717a",
+    "merchant_id": 2,
+    "question": "Adding menu for online orders\n\nI am new to square and online ordering and I cannot, for the life of me, figure out how or where to add my menu for customers to use for ordering! What am I missing?!",
+    "created_at": "2026-10-24T15:00:00+00:00",
+    "model": "claude-sonnet-5-5",
+    "status": "answered",
+    "answer": "You haven't missed a single \"add menu\" button. Square Online builds the menu from your item library, so you add items there and then turn them on for your website. Here are the steps from Square's help articles. I couldn't pull up the exact \"set up items for your website\" article, so the item-level steps are only outlined.\n\n1. Build your item catalog. Create your items and item categories in Square Dashboard, in the item library. [Square Support Center \u00a76852/1, Set up your website (part 1)]\n2. Set up each item for online selling. Assign the fulfillment methods you offer, such as pickup, local delivery or shipping, to each item. Customers can only order an item for a method it is assigned to. [Square Support Center \u00a76852/1, Set up your website (part 1)]\n3. Set up your fulfillment options, taxes and checkout. Checkout settings are under Channels > Square Online > Website settings > Checkout. [Square Support Center \u00a76852/1, Set up your website (part 1)] [Square Support Center \u00a76859/2, Manage checkout options for your website (part 2)]\n4. Create an ordering page. Use the \"Order Online\" ordering page template, then publish the site. Customers will only see your menu once the page is published. [Square Support Center \u00a76852/1, Set up your website (part 1)] [Square Support Center \u00a77142, Set up and manage QR code ordering for your website]\n\nIf you only want a menu to look at and not to order from, you can upload a PDF to your website. [Square Support Center \u00a76852/1, Set up your website (part 1)]\n\nOnly account owners can sign up for a website, and team members need the online permission. [Square Support Center \u00a76852/1, Set up your website (part 1)] Your own written policies don't cover online menus.",
+    "usage": {
+     "input_tokens": 12921,
+     "cache_read_tokens": 11961,
+     "cache_write_tokens": 0,
+     "output_tokens": 672
+    },
+    "cost_usd": 0.034954,
+    "latency_ms": 6548,
+    "model_ms": 5836,
+    "tool_ms": 710,
+    "retries": 0,
+    "steps": [
+     {
+      "seq": 1,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "add menu items to Square Online ordering site",
+       "usage": {
+        "input_tokens": 150,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 58
+       }
+      },
+      "latency_ms": 791
+     },
+     {
+      "seq": 2,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "add menu items to Square Online ordering site",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a76859/1, Manage checkout options for your website (part 1)",
+         "score": 0.616,
+         "word_rank": 3,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a76852/1, Set up your website (part 1)",
+         "score": 0.6041,
+         "word_rank": 2,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a76859/2, Manage checkout options for your website (part 2)",
+         "score": 0.6157,
+         "word_rank": 6,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Square Support Center \u00a77142, Set up and manage QR code ordering for your website",
+         "score": 0.6604,
+         "word_rank": 16,
+         "used": true,
+         "shown_by": "meaning"
+        }
+       ]
+      },
+      "latency_ms": 356
+     },
+     {
+      "seq": 3,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "restaurant house policy online menu changes prices items",
+       "usage": {
+        "input_tokens": 6343,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 60
+       }
+      },
+      "latency_ms": 777
+     },
+     {
+      "seq": 4,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "nothing above threshold",
+      "detail": {
+       "query": "restaurant house policy online menu changes prices items",
+       "merchant_id": 2,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Uber Eats Merchant Terms and Conditions \u00a732/3, Definitions (part 3)",
+         "score": 0.3677,
+         "word_rank": 3,
+         "used": false,
+         "shown_by": null
+        },
+        {
+         "label": "Square Support Center \u00a78559/1, Manage your DoorDash integration with Square (part 1)",
+         "score": 0.3683,
+         "word_rank": 4,
+         "used": false,
+         "shown_by": null
+        },
+        {
+         "label": "Uber Eats Merchant Terms and Conditions \u00a72/3, Sales Channels (part 3)",
+         "score": 0.3595,
+         "word_rank": 9,
+         "used": false,
+         "shown_by": null
+        },
+        {
+         "label": "Uber Eats Merchant Terms and Conditions \u00a73/1, Fees (part 1)",
+         "score": 0.3569,
+         "word_rank": 12,
+         "used": false,
+         "shown_by": null
+        }
+       ]
+      },
+      "latency_ms": 354
+     },
+     {
+      "seq": 5,
+      "actor": "model",
+      "name": "answer",
+      "outcome": "answered",
+      "detail": {
+       "text": "You haven't missed a single \"add menu\" button. Square Online builds the menu from your item library, so you add items there and then turn them on for your website. Here are the steps from Square's help articles. I couldn't pull up the exact \"set up items for your website\" article, so the item-level steps are only outlined.\n\n1. Build your item catalog. Create your items and item categories in Square Dashboard, in the item library. [Square Support Center \u00a76852/1, Set up your website (part 1)]\n2. Set up each item for online selling. Assign the fulfillment methods you offer, such as pickup, local delivery or shipping, to each item. Customers can only order an item for a method it is assigned to. [Square Support Center \u00a76852/1, Set up your website (part 1)]\n3. Set up your fulfillment options, taxes and checkout. Checkout settings are under Channels > Square Online > Website settings > Checkout. [Square Support Center \u00a76852/1, Set up your website (part 1)] [Square Support Center \u00a76859/2, Manage checkout options for your website (part 2)]\n4. Create an ordering page. Use the \"Order Online\" ordering page template, then publish the site. Customers will only see your menu once the page is published. [Square Support Center \u00a76852/1, Set up your website (part 1)] [Square Support Center \u00a77142, Set up and manage QR code ordering for your website]\n\nIf you only want a menu to look at and not to order from, you can upload a PDF to your website. [Square Support Center \u00a76852/1, Set up your website (part 1)]\n\nOnly account owners can sign up for a website, and team members need the online permission. [Square Support Center \u00a76852/1, Set up your website (part 1)] Your own written policies don't cover online menus.",
+       "usage": {
+        "input_tokens": 6428,
+        "cache_read_tokens": 3987,
+        "cache_write_tokens": 0,
+        "output_tokens": 554
+       }
+      },
+      "latency_ms": 4268
+     },
+     {
+      "seq": 6,
+      "actor": "code",
+      "name": "citations",
+      "outcome": "passed",
+      "detail": {
+       "cited": [
+        "Square Support Center \u00a76852/1, Set up your website (part 1)",
+        "Square Support Center \u00a76859/2, Manage checkout options for your website (part 2)",
+        "Square Support Center \u00a77142, Set up and manage QR code ordering for your website"
+       ],
+       "retrieved": [
+        "Square Support Center \u00a76852/1, Set up your website (part 1)",
+        "Square Support Center \u00a76859/1, Manage checkout options for your website (part 1)",
+        "Square Support Center \u00a76859/2, Manage checkout options for your website (part 2)",
+        "Square Support Center \u00a77142, Set up and manage QR code ordering for your website"
+       ],
+       "not_retrieved": []
+      },
+      "latency_ms": 0
+     }
+    ],
+    "proposals": []
+   },
+   "rep": 2
+  }
+ ]
+}

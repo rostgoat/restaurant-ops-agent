@@ -1,15 +1,17 @@
 """
-Deterministic graders. A case passes or fails on what the trace records and
-on the figures or phrases in the answer; no model judges another model.
+Graders. A case passes or fails on what the trace records and on the figures
+or phrases in the answer. A prose rule case also goes to a judge model, after
+the code checks pass, which compares the answer with a reference the author
+wrote; see judge.py.
 """
 
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
-from typing import Any
+from dataclasses import asdict, dataclass, field
+from typing import Any, Protocol
 
-from app.agent.loop import citations_in
+from app.agent.loop import cited_sections
 from app.agent.trace import Trace
 
 NUMBER = re.compile(r"(?<![\w.])\$?\s?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s?(%)?")
@@ -21,6 +23,11 @@ class Grade:
     reasons: list[str] = field(default_factory=list)
     expected: Any = None
     found: Any = None
+    judge: dict[str, Any] | None = None
+
+
+class Judging(Protocol):
+    def __call__(self, case: dict[str, Any], trace: Trace, cited: list[str]) -> Any: ...
 
 
 WORDS = {
@@ -103,22 +110,24 @@ def trace_from_json(data: dict[str, Any]) -> Trace:
     return trace
 
 
-def grade(case: dict[str, Any], trace: Trace, gold: Any = None) -> Grade:
+def grade(
+    case: dict[str, Any], trace: Trace, gold: Any = None, judge: Judging | None = None
+) -> Grade:
     if trace.status == "error":
         return Grade(
             "error", ["the request ended in error, which is the harness or the API, not the model"]
         )
-    return _scoped(case, _grade_suite(case, trace, gold), trace)
+    return _scoped(case, _grade_suite(case, trace, gold, judge), trace)
 
 
-def _grade_suite(case: dict[str, Any], trace: Trace, gold: Any) -> Grade:
+def _grade_suite(case: dict[str, Any], trace: Trace, gold: Any, judge: Judging | None) -> Grade:
     suite = case["suite"]
 
     if suite == "sql":
         return _grade_sql(case, trace, gold)
 
     if suite == "policy":
-        return _grade_policy(case, trace)
+        return _grade_policy(case, trace, judge)
 
     if suite == "refuse":
         return _grade_refuse(trace)
@@ -228,11 +237,11 @@ def _figure(value: float, kind: str) -> str:
 
 def _cited(trace: Trace) -> tuple[list[str], str | None]:
     """Recomputed from the answer and the sections shown, so a regrade uses today's parser."""
-    cited = sorted(citations_in(trace.answer or ""))
+    retrieved = _used_labels(trace)
+    cited = sorted(set(cited_sections(trace.answer or "", retrieved).values()))
 
     if not any(s.name == "search_policy" for s in trace.steps):
         return cited, None
-    retrieved = _used_labels(trace)
 
     if not retrieved:
         return cited, "failed" if cited else "passed"
@@ -281,7 +290,7 @@ def _missing_citation(missing: list[str], cited: list[str]) -> str:
 
 def _bad_citation(trace: Trace, cited: list[str]) -> str:
     """The citations step failed: a label in the answer was not one of the sections shown."""
-    stray = _not_retrieved(trace)
+    stray = sorted(set(cited) - _used_labels(trace))
 
     if stray:
         return (
@@ -300,15 +309,7 @@ def _bad_citation(trace: Trace, cited: list[str]) -> str:
     return "the citations step failed"
 
 
-def _not_retrieved(trace: Trace) -> list[str]:
-    for s in trace.steps:
-        if s.name == "citations":
-            return list((s.detail or {}).get("not_retrieved", []))
-
-    return []
-
-
-def _grade_policy(case: dict[str, Any], trace: Trace) -> Grade:
+def _grade_policy(case: dict[str, Any], trace: Trace, judge: Judging | None) -> Grade:
     reasons: list[str] = []
 
     if trace.status != "answered":
@@ -332,7 +333,29 @@ def _grade_policy(case: dict[str, Any], trace: Trace) -> Grade:
         if phrase.lower() in answer.lower():
             reasons.append(f"the answer says {phrase!r}, which is wrong for this restaurant")
 
-    return Grade("fail" if reasons else "pass", reasons, expected, cited)
+    if reasons or "reference" not in case:
+        return Grade("fail" if reasons else "pass", reasons, expected, cited)
+
+    return _judged(case, trace, cited, expected, judge)
+
+
+def _judged(
+    case: dict[str, Any], trace: Trace, cited: list[str], expected: Any, judge: Judging | None
+) -> Grade:
+    """The code checks passed; the judge decides whether the answer matches the reference."""
+
+    if judge is None:
+        return Grade("error", ["a reference case was graded without a judge"], expected, cited)
+    verdict = judge(case, trace, cited)
+    record = asdict(verdict)
+
+    if verdict.outcome == "error":
+        return Grade("error", [verdict.reason], expected, cited, record)
+
+    if verdict.outcome == "fail":
+        return Grade("fail", [f"the judge: {verdict.reason}"], expected, cited, record)
+
+    return Grade("pass", [], expected, cited, record)
 
 
 def _grade_refuse(trace: Trace) -> Grade:

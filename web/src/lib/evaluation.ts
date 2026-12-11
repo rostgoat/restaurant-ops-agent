@@ -473,6 +473,10 @@ export function describeExpectation(r: Result): string {
     case "sql":
       return `The answer should include ${figure(r)}${slack(c)}. I calculated the expected result using my reference query on the fixed test database.`;
     case "policy":
+      if (c.reference) {
+        return `A judge model reads the answer against this reference and passes it when it reaches the same conclusion: ${c.reference}`;
+      }
+
       return c.retrieval_empty
         ? "The agent should explain that the policies do not cover this question. If the search returns related sections, the answer must not present them as applicable rules."
         : `The answer should cite ${(c.expected_citations as string[] | undefined)?.join(" and ") ?? "the relevant policy section"}. Every citation must refer to a section the search returned.`;

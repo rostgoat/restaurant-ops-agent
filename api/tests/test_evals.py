@@ -12,6 +12,7 @@ from uuid import uuid4
 from app.agent.proposals import Proposal
 from app.agent.trace import Trace
 from app.evals.grade import close, grade, numbers_in
+from app.evals.judge import Verdict, parse
 from app.evals.run import FAMILIES, load_cases
 
 NOW = datetime(2026, 10, 24, tzinfo=UTC)
@@ -325,10 +326,92 @@ def test_every_post_case_takes_its_grading_from_its_family():
     posts = [c for c in load_cases()["cases"] if "family" in c]
 
     assert len(posts) == 278
-    assert sum("original" in c for c in posts) == 49
     assert sum(c.get("mismatch") is True for c in posts) == 25
 
     for case in posts:
         assert case["suite"] in ("sql", "policy", "propose")
         assert case["merchant_id"] in (1, 2)
-        assert case["question"] and case["note"]
+        assert case["question"] and (case.get("note") or case.get("reference"))
+
+
+# ------------------------------------------------------------ judge
+
+
+def verdict(outcome, reason="because"):
+    return Verdict(outcome, reason, "judge-model", {}, 0.001)
+
+
+def test_a_reference_case_goes_to_the_judge_after_the_code_checks_pass():
+    case = {"suite": "policy", "merchant_id": 1, "question": "q", "reference": "No."}
+    t = trace(answer="No [House Policy §2, Comps].", steps=cited(["House Policy §2, Comps"]))
+    seen = []
+
+    def judge(c, tr, labels):
+        seen.append(labels)
+
+        return verdict("pass", "same conclusion")
+
+    g = grade(case, t, judge=judge)
+    assert g.outcome == "pass" and g.judge["reason"] == "same conclusion"
+    assert seen == [["House Policy §2, Comps"]]
+
+
+def test_the_judge_can_fail_an_answer_the_code_checks_passed():
+    case = {"suite": "policy", "merchant_id": 1, "question": "q", "reference": "No."}
+    t = trace(answer="Yes [House Policy §2, Comps].", steps=cited(["House Policy §2, Comps"]))
+    g = grade(case, t, judge=lambda c, tr, labels: verdict("fail", "it says yes"))
+    assert g.outcome == "fail" and g.reasons == ["the judge: it says yes"]
+
+
+def test_a_shortened_label_is_graded_as_the_section_it_points_at():
+    label = "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act §531.54, Tip pooling"
+    case = {"suite": "policy", "merchant_id": 1, "question": "q", "expected_citations": [label]}
+    t = trace(answer="Yes [29 CFR Part 531 §531.54, Tip pooling].", steps=cited([label]))
+
+    g = grade(case, t)
+
+    assert g.outcome == "pass" and g.found == [label]
+
+
+def test_the_judge_is_not_called_when_a_code_check_already_failed():
+    case = {
+        "suite": "policy",
+        "merchant_id": 1,
+        "question": "q",
+        "expected_citations": ["House Policy §2, Comps"],
+        "reference": "No.",
+    }
+    label = "House Policy §5, Staff Meals"
+    t = trace(answer=f"No [{label}].", steps=cited([label]))
+
+    def judge(c, tr, labels):
+        raise AssertionError("the judge should not run")
+
+    g = grade(case, t, judge=judge)
+    assert g.outcome == "fail" and g.judge is None
+
+
+def test_a_reference_case_without_a_judge_is_an_error_not_a_pass():
+    case = {"suite": "policy", "merchant_id": 1, "question": "q", "reference": "No."}
+    t = trace(answer="No [House Policy §2, Comps].", steps=cited(["House Policy §2, Comps"]))
+    assert grade(case, t).outcome == "error"
+
+
+def test_a_judge_error_is_an_error_not_a_model_failure():
+    case = {"suite": "policy", "merchant_id": 1, "question": "q", "reference": "No."}
+    t = trace(answer="No [House Policy §2, Comps].", steps=cited(["House Policy §2, Comps"]))
+    g = grade(case, t, judge=lambda c, tr, labels: verdict("error", "request failed"))
+    assert g.outcome == "error"
+
+
+def test_parsing_the_judge_reply():
+    from app.agent.trace import Usage
+
+    assert parse("PASS: it matches.", "claude-opus-5-5", Usage()).outcome == "pass"
+    v = parse("FAIL. The answer says the owner may share the pool.", "claude-opus-5-5", Usage())
+    assert v.outcome == "fail" and v.reason.startswith("The answer says")
+    assert parse("**PASS.** The answer matches.", "claude-opus-5-5", Usage()).outcome == "pass"
+    v = parse("**FAIL** — The answer says yes.", "claude-opus-5-5", Usage())
+    assert v.outcome == "fail" and v.reason == "The answer says yes."
+    assert parse("Maybe.", "claude-opus-5-5", Usage()).outcome == "error"
+    assert parse("", "claude-opus-5-5", Usage()).outcome == "error"

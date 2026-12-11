@@ -241,6 +241,60 @@ def test_citing_a_section_that_was_not_retrieved_fails_the_check():
     assert check.detail["not_retrieved"] == ["House Policy §3, Refunds"]
 
 
+TIP_POOLING = (
+    "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 "
+    "§531.54, Tip pooling"
+)
+
+
+def citations_step(answer_text, *labels):
+    client = FakeClient(reply(search_policy("q")), reply(text(answer_text)))
+    trace = ask("q", client, FakeSearch([Hit(label, "…", 0.61) for label in labels]))
+
+    return next(s for s in trace.steps if s.name == "citations")
+
+
+def test_a_trimmed_document_name_counts_as_the_one_section_it_points_at():
+    written = "29 CFR Part 531 §531.54, Tip pooling"
+
+    check = citations_step(f"Yes [{written}].", TIP_POOLING, "House Policy §2, Comps")
+
+    assert check.outcome == "passed"
+    assert check.detail["cited"] == [TIP_POOLING]
+    assert check.detail["read_as"] == {written: TIP_POOLING}
+
+
+def test_a_reworded_title_or_a_straight_apostrophe_still_names_its_section():
+    close_of_day = "Square Support Center §6594, Run your restaurant’s close of day report"
+    refunds = "DoorDash Storefront Merchant Terms §2, PAYMENT AND REFUNDS"
+    answer_text = (
+        "Yes [Square Support Center §6594, Run your restaurant's close of day report] "
+        "and [DoorDash Storefront Merchant Terms §2, PAYMENTS AND REFUNDS]."
+    )
+
+    check = citations_step(answer_text, close_of_day, refunds)
+
+    assert check.outcome == "passed"
+    assert check.detail["cited"] == sorted([close_of_day, refunds])
+
+
+def test_a_short_label_that_fits_two_shown_sections_fails_the_check():
+    check = citations_step(
+        "Yes [§5].", "House Policy §5, Staff Meals", "Customer Messaging Policy §5, Offers"
+    )
+
+    assert check.outcome == "failed"
+    assert check.detail["not_retrieved"] == ["§5"]
+    assert check.detail["read_as"] == {}
+
+
+def test_a_label_from_another_document_is_not_matched_by_its_number():
+    check = citations_step("Yes [Marketplace Terms §2, Commission].", "House Policy §2, Comps")
+
+    assert check.outcome == "failed"
+    assert check.detail["not_retrieved"] == ["Marketplace Terms §2, Commission"]
+
+
 def test_using_policy_without_citing_fails_the_check():
     client = FakeClient(reply(search_policy("comp limit")), reply(text("Up to $25.")))
 

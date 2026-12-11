@@ -278,9 +278,11 @@ export default function ArchitecturePage() {
             the displayed cost includes it. Answers are generated for every request.
           </li>
           <li>
-            <strong className="font-semibold">Grading in code.</strong> Tests compare the answer
-            with expected figures, citations, phrases, or recorded statuses. They do not use
-            another model as a judge.
+            <strong className="font-semibold">Grading in code first.</strong> Tests compare the
+            answer with expected figures, citations, phrases, or recorded statuses. For a rule
+            written in prose, a second model, Opus 5.5, then reads the answer against a reference
+            the author wrote and passes it when it reaches the same conclusion. It runs only
+            after the code checks pass and never grades a figure or a citation.
           </li>
           <li>
             <strong className="font-semibold">Separate demo and evaluation databases.</strong>{' '}
