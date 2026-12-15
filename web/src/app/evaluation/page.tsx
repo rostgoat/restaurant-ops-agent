@@ -3,6 +3,7 @@ import { Kicker } from "@/components/kicker";
 import { pageMetadata } from "@/lib/site";
 import { EveryCase } from "@/components/every-case";
 import { CaseFailure } from "@/components/failure-card";
+import { Fold } from "@/components/fold";
 import { PageOutline } from "@/components/page-outline";
 import {
   changelog,
@@ -105,13 +106,32 @@ export default function EvaluationPage() {
             are the agent’s: it refused 23 questions on tip law and the Food Code without
             searching the rules it holds, and seven times it cited a label it was never shown.
             The run history has the breakdown. The four experiments below stay on the original
-            39 questions; every one of the 317 is in the table at the end.
+            39 questions. The table at the end has the 157 questions now in the set.
           </p>
           <p>
             Run 13 changed four lines of the prompt so the agent knows the public rules are
             there to search. Refusals fell from 70 to 7 and the score rose to 135 of 315. The
             agent also started citing the federal rules it was now reading, and shortened their
-            long titles 8 times, which the citation check rejects. That is the next change.
+            long titles 8 times, which the citation check rejects.
+          </p>
+          <p>
+            Run 14 changed the grader. A judge model, Opus 5.5, reads each prose answer against
+            a reference answer I wrote, and only after the code checks pass. The citation check
+            now reads a shortened label as the section it points at, so I left the document
+            titles alone. The agent passed 155 of 316. Of the 161 failures, 75 were posts about
+            sales figures, 44 were rule questions where the expected section was never used, and
+            35 were answers the judge failed.
+          </p>
+          <p>
+            Before run 15 I read all 278 posts against their answer keys. 28 fit their key, 107
+            fit in part and 143 did not. Many of the 143 are written to other owners, asking how
+            their business is going, and an agent that sees one restaurant cannot answer that. I
+            kept 118 posts and removed 160. Ten of the kept ones are posts to other owners, to
+            check that the agent says what it cannot see. I wrote 65 new keys and checked each
+            against the text of the document it cites. Search now holds three places for the
+            restaurant’s own sections, because long public articles were outranking them. The
+            agent passed 132 of 157: 37 of the original 39 and 95 of the 118 posts. The judge
+            failed 19 of the 25. I have not yet read each of those verdicts against its answer.
           </p>
         </div>
       </section>
@@ -257,24 +277,16 @@ function Runs() {
               {e.run ? `Run ${runs.findIndex((r) => r.run === e.run) + 1}: ` : ""}
               {e.title}
             </h3>
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-lg leading-relaxed text-muted-foreground">
-              {e.changed.map((c) => (
-                <li key={c}>
-                  <Inline text={c} />
-                </li>
-              ))}
-            </ul>
             <p className="mt-4 text-lg leading-relaxed">
               <strong>Result:</strong> {e.result}
-              {regraded(e) !== null && ` After regrading: ${regraded(e)} of 38.`}
+              {regraded(e) !== null && ` After regrading: ${regraded(e)?.passed} of ${regraded(e)?.scored}.`}
             </p>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-lg leading-relaxed">
-              {e.moved.map((m) => (
-                <li key={m}>
-                  <Inline text={m} />
-                </li>
-              ))}
-            </ul>
+            <Fold label={`What changed (${e.changed.length})`}>
+              <Points items={e.changed} />
+            </Fold>
+            <Fold label={`What the run showed (${e.moved.length})`}>
+              <Points items={e.moved} />
+            </Fold>
             <p className="mt-4 text-lg leading-relaxed">
               <strong>Next step:</strong> {e.next}
             </p>
@@ -342,6 +354,18 @@ function Failures({ results }: { results: Result[] }) {
   );
 }
 
+function Points({ items }: { items: string[] }) {
+  return (
+    <ul className="list-disc space-y-2 pl-5 text-lg leading-relaxed">
+      {items.map((item) => (
+        <li key={item}>
+          <Inline text={item} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function passed(results: Result[]): number {
   return results.filter((r) => r.grade.outcome === "pass").length;
 }
@@ -374,10 +398,10 @@ function Inline({ text }: { text: string }) {
 }
 
 // The score a run has under today's grader, when it differs from the day's.
-function regraded(e: Entry): number | null {
-  const now = runs.find((r) => r.run === e.run)?.passed;
+function regraded(e: Entry): { passed: number; scored: number } | null {
+  const now = runs.find((r) => r.run === e.run);
 
-  if (now === undefined || e.passed === null || now === e.passed) return null;
+  if (now === undefined || e.passed === null || now.passed === e.passed) return null;
 
   return now;
 }

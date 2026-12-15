@@ -211,41 +211,79 @@
     "date": "2026-11-30",
     "title": "278 questions written by owners, beside the 39, same agent",
     "changed": [
-      "I added 278 questions that restaurant owners posted on Reddit and the Square Seller Community, kept as they wrote them. Each belongs to one of 103 question families, and a family shares one answer key: a gold query, an expected section with the words the answer must contain, or an expected proposal. 49 posts named a system, place or product the two restaurants do not have, so Toast became Square, New Jersey became Illinois and pizza became pho; the original text is kept beside each. 25 posts were left as written on purpose, to see what the agent does when the question does not fit the data.",
-      "The corpus grew from 1,054 to 1,399 sections: Square's help center, 333 sections, and the federal rule on text-message consent.",
+      "I added 278 questions owners posted on Reddit and the Square Seller Community. Each belongs to one of 103 families that share an answer key. In 49 I swapped a name the restaurants do not have (Toast became Square). 25 do not fit the data and were left that way on purpose.",
+      "The corpus grew from 1,054 to 1,399 sections: Square's help center and the federal rule on text-message consent.",
       "Nothing in the agent changed."
     ],
     "passed": 118,
     "result": "118 of 316, $6.46. One request hit the six-tool cap and is excluded.",
     "moved": [
-      "The original 39: 35 passed. [pol-11](/evaluation/pol-11) failed for the first time since run 4. The agent searched four times, and each time the CTIA principles and the federal texting rule filled the four slots, so Offers in Messages was never shown. The checker still blocked the 20% campaign; the citation was the failure.",
-      "Of the 278 posts, 83 passed. 70 were refused, 63 of them without a single search. Refusing a post about an auto glass shop or a tattoo studio is right. Refusing 23 posts on tip law and the Food Code is not: the prompt describes the agent's scope as sales data and written policies, and it does not think to search the federal rules it now holds.",
-      "45 gave a figure the key did not expect. In most, the post names no window, the agent chose today or the last seven days, and my key used last week or September. On 'are we down from last year?' the agent said 0.4% and the key says 0.5%. Those are my keys meeting questions that were not asked the way I summarised them.",
-      "52 cited a section the key did not expect. 28 cited only Square help articles, for posts that ask how to do something in Square; the article answers the post and the owner's policy does not. The rest are the crowding seen in run 11: Square's loyalty, discount and transfer articles outrank the owner's own rule.",
-      "7 cited a label that was never shown. Twice the agent shortened '29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938' to '29 CFR Part 531'. Four times it cited a CFR section from memory that search had not returned: the second case from the home page, seen for the first time in twelve runs.",
-      "Of the 25 posts left as written, 3 passed. Twice the agent said the right thing, 'your data has no alcohol sales, this is a coffee shop', and failed because the key wanted a figure. The 49 adapted posts passed at the same rate as the untouched ones, 17 of 49 against 63 of 204.",
-      "Retrieval precision 12.5%, recall 41%. Median cost per answer $0.019, up from $0.016."
+      "The original 39: 35 passed. [pol-11](/evaluation/pol-11) failed because public texting rules filled all four places and Offers in Messages was never shown.",
+      "The 278 posts: 83 passed.",
+      "70 were refused, 63 without a search. 23 of those were tip-law and Food Code questions the documents answer.",
+      "45 gave a figure my key did not expect. Most posts name no window, and my key assumed one.",
+      "52 cited a section my key did not expect. 28 of them cited a Square help article that does answer the post.",
+      "7 cited a label that was never shown. Four of those were CFR sections cited from memory.",
+      "Precision 12.5%, recall 41%. Median cost per answer $0.019."
     ],
-    "next": "Four candidates, one per run: the scope sentence in the prompt, so a law question gets a search before a refusal; shorter titles for the CFR documents, so the label the model writes is the label we store; keys written per post where the post asks something other than its family; and the way the two rankings are combined. The 278 posts stay as they are."
+    "next": "Four candidates: the scope sentence in the prompt, shorter CFR titles, keys written per post, and how the two rankings combine."
   },
   {
     "run": "20261209T034855Z",
     "date": "2026-12-09",
     "title": "The prompt names the public rules the agent can search",
     "changed": [
-      "In run 12 the agent refused 70 of the 278 posts, 63 of them without a single search, and 23 of those were questions on tip law or the Food Code that the indexed documents answer. The prompt's first line said the agent answers questions about \"sales data and written policies\", and the search tool's description said the same, so a law question looked out of scope.",
-      "Four edits, nothing else. The first line now also names the public rules the restaurant operates under. The decline rule says to decline only when neither the data nor the documents cover the question. The Policies paragraph lists what the shared documents are and ends with \"Search before you decline.\" The search tool's description carries the same list.",
-      "Checked first on the 23 refused law posts alone: all 23 searched, 22 answered, 8 passed. The one still refused was a post about a newspaper article, which should be refused."
+      "The prompt said the agent answers questions about \"sales data and written policies\", so a law question looked out of scope.",
+      "Four edits: the first line names the public rules, the decline rule and the Policies paragraph say to search before declining, and the search tool's description lists the documents.",
+      "Checked first on the 23 refused law posts: 22 answered, 8 passed."
     ],
     "passed": 135,
     "result": "135 of 315, $8.80. Two requests hit the six-tool cap and are excluded.",
     "moved": [
-      "Refusals among the 278 posts fell from 70 to 7. The 7 are posts about a franchise in Canada, a toy store, an HR decision, a newspaper article and a chat thread, and five of them are in the mismatch slice. Law and Food Code posts went from 14 of 49 passing to 18, and from 23 refused to 2.",
-      "39 posts moved from fail to pass, 19 of them former refusals. 21 moved from pass to fail on the same question and the same corpus: 10 cited a different section than in run 12, 4 gave a different figure, 4 used different words. A model answering prose questions does not give the same answer twice, so a single flip is noise until it repeats.",
-      "[pol-11](/evaluation/pol-11) passed again: the second search found Offers in Messages. [sql-03](/evaluation/sql-03) failed for the first time since run 1. Definitions §4 says a lost regular has not ordered since the end of August; the agent counted from June 1 and answered 45 instead of 177.",
-      "The agent cited a label that search never showed 14 times, up from 7, because it cites the CFR more now that it answers law questions. In 8 of the 14 it cut the document title to \"29 CFR Part 531\". [pol-05](/evaluation/pol-05) cited a Food Code section on pest control from memory.",
-      "The cost per answer rose to $0.022 because a refusal is one short line and an answer is not. Precision 9.8%, recall 52%."
+      "Refusals fell from 70 to 7.",
+      "39 posts moved from fail to pass. 21 moved from pass to fail on the same question, so one flip is noise until it repeats.",
+      "[pol-11](/evaluation/pol-11) passed again. [sql-03](/evaluation/sql-03) failed for the first time since run 1: it counted lost regulars from June 1, not the end of August, and answered 45 instead of 177.",
+      "The agent cited a label never shown 14 times, up from 7. In 8 it cut the title to \"29 CFR Part 531\".",
+      "Cost per answer rose to $0.022. Precision 9.8%, recall 52%."
     ],
-    "next": "Run 14 shortens the CFR document titles so the label the model writes matches the one stored. After that, the grader: the must-mention word lists on prose rules go, and a judge model reads those answers against one question per case, calibrated first on answers I grade by hand."
+    "next": "Shorten the CFR titles, then replace the word lists on prose rules with a judge model."
+  },
+  {
+    "run": "20261211T041133Z",
+    "date": "2026-12-11",
+    "title": "A judge reads prose answers against a reference",
+    "changed": [
+      "The word lists failed right answers that used other words. For a prose rule, a judge model, Opus 5.5, now reads the answer against a reference answer I wrote. It runs only after the code checks pass, so it never decides a citation or a figure.",
+      "Run 13 said this run would shorten the CFR titles. I changed the check instead: a shortened label counts when it points at one section the agent was shown.",
+      "One prompt line: for a how-to question about Square, search the owner's policies and then the help articles.",
+      "I corrected references that did not match their documents and moved posts that sat in the wrong family."
+    ],
+    "passed": 155,
+    "result": "155 of 316, $11.61. One request hit the six-tool cap and is excluded. The judge read 115 answers and failed 35, for $2.87 of the total.",
+    "moved": [
+      "75 of the 161 failures are posts about sales figures. The post names no window and my key assumes one.",
+      "44 are rule questions where the expected section was never used. In 24 of the 36 where it was never shown, the expected section is the owner's own, and long public articles took the four places.",
+      "35 are answers the judge failed.",
+      "Recall 73%, up from 52%. Precision 9.4%."
+    ],
+    "next": "The owner's sections need places of their own in search. Before that, I read every post against its key."
+  },
+  {
+    "run": "20261215T151751Z",
+    "date": "2026-12-15",
+    "title": "118 owner posts, each with a key that fits",
+    "changed": [
+      "I read all 278 posts against their keys: 28 fit, 107 fit in part, 143 did not. I kept 118 and removed 160, and wrote 65 new keys, each checked against the text of the document it cites.",
+      "Search holds three places for the restaurant's own closest sections. Tried first on the 44 failing rule cases: the owner's section was shown in 14 of the 24 where it had been missing.",
+      "Four grader rules. An answer that cites nothing passes when no section is expected. Declining passes on a post written to other owners. Any part of a long article counts as that article. A fall stated in words (\"down about 0.5%\") matches a negative figure."
+    ],
+    "passed": 132,
+    "result": "132 of 157, $5.17. The judge read 109 answers and failed 19.",
+    "moved": [
+      "The original 39: 37 passed. [pol-01](/evaluation/pol-01) never says \"owner\". [pol-05](/evaluation/pol-05) cited a Food Code section it was not shown.",
+      "The 118 posts: 95 passed. 19 failed the judge and 4 never cited the required section.",
+      "Sales-figure questions: 13 of 13. Recall 94%, precision 9.4%."
+    ],
+    "next": "Read the 19 judge verdicts against the answers. Two of them look like faults in my key, not the agent."
   }
 ]

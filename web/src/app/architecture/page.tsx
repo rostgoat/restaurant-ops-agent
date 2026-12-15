@@ -153,7 +153,9 @@ export default function ArchitecturePage() {
         <p className="mt-4">
           Search ranks sections by embedding similarity and by matching keywords. Rare words
           receive more weight than common ones within the restaurant’s policies. The search
-          combines the two rankings and returns up to four candidate sections.
+          combines the two rankings and returns up to four candidate sections. Three more places go to
+          the restaurant’s own sections closest in meaning. I added them after long public
+          articles kept outranking the owner’s shorter rules.
         </p>
         <p className="mt-4">
           The model receives candidates whose similarity score meets the threshold of{' '}
