@@ -46,8 +46,9 @@ export default function HomePage() {
             measure how often it happens.
           </li>
           <li>
-            A cited section that does not support the answer. Not caught by anything, and not
-            seen yet, in the runs or in questions written to cause it.
+            A cited section that does not support the answer. Not caught by anything when an
+            owner asks. In the evaluation, a judge model now reads the answer against a
+            reference I wrote.
           </li>
         </ol>
         <p className="mt-4 text-xl leading-relaxed text-muted-foreground">
@@ -130,7 +131,7 @@ export default function HomePage() {
           lines={[
             "Ridgeline's policies say it does not use delivery marketplaces. Search missed that section in four of the first five runs, and the agent gave advice without it.",
             "An early search gave the section a similarity score of 0.28, below the threshold, even though it contained the word DoorDash.",
-            "Run 6 added keyword matching. The section ranked first for DoorDash, was shown to the agent, and has been cited in every run since.",
+            "Run 6 added keyword matching and the section was cited through run 10. Run 11 added public documents, DoorDash's own terms took its place, and the test failed for four runs. Run 15 gave the owner's sections three places of their own and it passed again.",
           ]}
         />
       </section>

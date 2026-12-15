@@ -112,7 +112,7 @@ export function ArchitectureDiagram() {
         {/* search_policy */}
         <Box x={M.x} y={386} w={M.w} h={56} tone="model" title="tool: search_policy" lines={["Submits a policy search."]} />
         <Arrow d={`M ${M.x + M.w} 404 L ${C.x} 404`} />
-        <Box x={C.x} y={386} w={C.w} h={74} tone="code" title="Policy search" lines={["This restaurant’s policies only;", "similarity and keyword matching."]} />
+        <Box x={C.x} y={386} w={C.w} h={74} tone="code" title="Policy search" lines={["This restaurant’s policies and shared", "public rules; similarity and keywords."]} />
         <Arrow d={`M ${C.x} 430 L ${M.x + M.w} 430`} label="matching sections" lx={390} ly={444} dashed />
 
         {/* propose */}

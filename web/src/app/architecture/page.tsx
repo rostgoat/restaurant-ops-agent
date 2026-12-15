@@ -92,7 +92,8 @@ export default function ArchitecturePage() {
         <p>
           The model receives the question and descriptions of the seven tables it can query.
           It has four tools: <Code>run_sql</Code> submits a <Code>SELECT</Code> query with a
-          description of its purpose; <Code>search_policy</Code> searches the restaurant’s rules;
+          description of its purpose; <Code>search_policy</Code> searches the restaurant’s rules
+          and the public rules it operates under;
           <Code>propose</Code> drafts an action such as a dispute, text campaign, comp, or note;
           and <Code>decline</Code> turns down a request with an explanation.
         </p>
@@ -144,15 +145,18 @@ export default function ArchitecturePage() {
           Policy search
         </h2>
         <p>
-          Each restaurant has three policy documents divided into numbered sections. Postgres
-          stores each section with an embedding for similarity search, using <Code>pgvector</Code>,
-          and an index of its words for keyword search. Both searches are limited to the asking
-          restaurant before scoring. The two restaurants deliberately have different rules, so
-          returning another restaurant’s policy can change the advice.
+          Each restaurant has four policy documents divided into numbered sections. Beside
+          them sit public documents every restaurant shares: the FDA Food Code, federal tip and
+          overtime rules, Square’s terms and help center, and the delivery platforms’ terms.
+          Postgres stores each section with an embedding for similarity search, using{' '}
+          <Code>pgvector</Code>, and an index of its words for keyword search. A search sees the
+          asking restaurant’s sections and the shared ones, never the other restaurant’s. The
+          two restaurants deliberately have different rules, so returning the other’s policy
+          can change the advice.
         </p>
         <p className="mt-4">
           Search ranks sections by embedding similarity and by matching keywords. Rare words
-          receive more weight than common ones within the restaurant’s policies. The search
+          receive more weight than common ones. The search
           combines the two rankings and returns up to four candidate sections. Three more places go to
           the restaurant’s own sections closest in meaning. I added them after long public
           articles kept outranking the owner’s shorter rules.
@@ -198,7 +202,8 @@ export default function ArchitecturePage() {
         <p>
           The model cites policy sections using full labels in brackets, such as
           [House Policy §2, Comps]. After it answers, code compares each label with the sections
-          returned to the model. A citation fails if its label does not match a returned section.
+          returned to the model. A shortened label passes when it points at one returned
+          section. A citation fails if its label matches no returned section.
           An answer with no citations also fails when the check requires them.
         </p>
         <p className="mt-4">
@@ -269,7 +274,8 @@ export default function ArchitecturePage() {
             the cost. Haiku later passed 38 of 39 evaluation tests at about one-twelfth the cost.
             It missed the Uber Eats dispute because it asked the owner for more information
             instead of submitting a proposal. I kept Sonnet because submitting actions for the
-            checker is a central requirement. A Sonnet question costs about one cent.
+            checker is a central requirement. A Sonnet question costs about three cents at the
+            median in the latest run.
           </li>
           <li>
             <strong className="font-semibold">Prompt caching.</strong> The system prompt, tool
