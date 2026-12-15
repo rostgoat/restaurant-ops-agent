@@ -30,6 +30,7 @@ class Settings:
     rows_to_model: int = 100
     row_limit: int = DEFAULT_ROW_LIMIT
     retrieval_limit: int = 4
+    own_places: int = 3
     # Set from ten captured cases: real matches scored 0.55 to 0.70, near misses
     # 0.37 to 0.49. The evaluation set is where this becomes a measured value.
     retrieval_threshold: float = 0.40
@@ -308,7 +309,9 @@ def _search_policy(
         return _tool_result(call.id, "Policy search is not available.", error=True), set()
 
     t0 = time.perf_counter()
-    hits: list[Hit] = policies.search(merchant_id, query, limit=settings.retrieval_limit)
+    hits: list[Hit] = policies.search(
+        merchant_id, query, limit=settings.retrieval_limit, own_places=settings.own_places
+    )
     elapsed = _ms(t0)
     trace.tool_ms += elapsed
     used = [h for h in hits if shown_by(h, settings.retrieval_threshold)]
@@ -359,13 +362,18 @@ def _propose(
     return _tool_result(call.id, json.dumps(tool_message(proposal)))
 
 
+# A semicolon separates two labels only when a section sign follows it: the title
+# '§531.35, "Free and clear" payment; "kickbacks."' holds one of its own.
+_BETWEEN_LABELS = re.compile(r";(?=[^;]*§)")
+
+
 def citations_in(text: str) -> set[str]:
     """Section labels cited in square brackets; "[A §1, X; B §2, Y]" cites two."""
 
     return {
         " ".join(part.split())
         for found in _CITATION.findall(text)
-        for part in found.split(";")
+        for part in _BETWEEN_LABELS.split(found)
         if part.strip()
     }
 

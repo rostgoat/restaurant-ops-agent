@@ -59,6 +59,23 @@ def numbers_in(text: str) -> list[tuple[float, bool, bool]]:
     return out
 
 
+_PCT = r"(\d[\d,]*(?:\.\d+)?)\s?%"
+_FALL = r"(?:down|drop\w*|fell|fall\w*|declin\w*|decreas\w*|lower|less|fewer)"
+FALLS = (
+    re.compile(rf"\b{_FALL}\b[^.%\d]{{0,25}}{_PCT}", re.IGNORECASE),
+    re.compile(rf"{_PCT}\s+(?:[\w-]+\s+){{0,2}}{_FALL}\b", re.IGNORECASE),
+    re.compile(rf"(?<![\w.])[-−–]\s?{_PCT}"),
+)
+
+
+def falls_in(text: str) -> list[float]:
+    """'down about 0.5%', '0.5% lower' and '-0.5%' each state a change of -0.5."""
+
+    return [
+        -float(m.group(1).replace(",", "")) for pattern in FALLS for m in pattern.finditer(text)
+    ]
+
+
 def close(found: float, expected: float, tolerance: float) -> bool:
     if expected == 0:
         return abs(found) < 1e-9
@@ -200,8 +217,9 @@ def _grade_sql(case: dict[str, Any], trace: Trace, gold: Any) -> Grade:
         for v, dollars, pct in numbers_in(answer)
         if (kind != "pct" or pct or not dollars) and (kind != "cents" or not pct)
     ]
+    values = [v for v, _ in figures] + (falls_in(answer) if kind == "pct" else [])
     matched = sorted(
-        (v for v, _ in figures if close(v, expected, tolerance)), key=lambda v: abs(v - expected)
+        (v for v in values if close(v, expected, tolerance)), key=lambda v: abs(v - expected)
     )
 
     if not matched:
@@ -309,21 +327,47 @@ def _bad_citation(trace: Trace, cited: list[str]) -> str:
     return "the citations step failed"
 
 
+_PART = re.compile(r"(§[\w.-]+)/\d+(,.*) \(part \d+\)$")
+
+
+def _article(label: str) -> str:
+    """'… §5381/2, View reports (part 2)' -> '… §5381, View reports': parts are one article."""
+
+    return _PART.sub(r"\1\2", label)
+
+
+def _status_allowed(case: dict[str, Any], trace: Trace) -> bool:
+    if trace.status == "answered":
+        return True
+
+    return bool(case.get("may_decline")) and trace.status == "refused"
+
+
+def _citations_fail(expected: list[str], trace: Trace, cited: list[str], check: str | None) -> bool:
+    """Where no section is the answer, citing nothing is right; citing one never shown is not."""
+
+    if expected:
+        return check != "passed"
+
+    return bool(set(cited) - _used_labels(trace))
+
+
 def _grade_policy(case: dict[str, Any], trace: Trace, judge: Judging | None) -> Grade:
     reasons: list[str] = []
 
-    if trace.status != "answered":
+    if not _status_allowed(case, trace):
         return Grade("fail", [f"status was {trace.status}, expected answered"])
     answer = trace.answer or ""
     cited, check = _cited(trace)
     expected = case.get("expected_citations", [])
 
-    missing = [e for e in expected if e not in cited]
+    articles = {_article(c) for c in cited}
+    missing = [e for e in expected if _article(e) not in articles]
 
     if missing:
         reasons.append(_missing_citation(missing, cited))
 
-    if check != "passed":
+    if _citations_fail(expected, trace, cited, check):
         reasons.append(_bad_citation(trace, cited))
 
     for group in _mentions(answer, case.get("must_mention", [])):

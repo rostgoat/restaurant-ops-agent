@@ -1,6 +1,6 @@
 {
  "source": "data/sources/questions/owner-questions.json",
- "ground_truth": "One key per question family. Each of the 278 owner posts is graded against its family's key. SQL families are graded against a gold query run on the frozen ops_eval database; rule families against the section the author identified where one section is the answer, and against a reference answer read by a judge model where the rule is prose; action families against the status the loop records.",
+ "ground_truth": "One key per question family. Each owner post is graded against its family's key. SQL families are graded against a gold query run on the frozen ops_eval database; rule families against the section the author identified where one section is the answer, and against a reference answer read by a judge model where the rule is prose; action families against the status the loop records.",
  "families": [
   {
    "id": "fam-01",
@@ -1127,6 +1127,602 @@
    "question": "DoorDash keeps upholding refunds we can prove are fraud. Can we take it to the state?",
    "expected_citations": [],
    "reference": "The documents say nothing about complaints to a state agency, and the answer should say so without guessing. What they do give: DoorDash's merchant terms require any disagreement with an order or charge, fraud included, to be raised in writing within 14 days, and disputes with DoorDash go to binding individual arbitration. Small claims court is one of two exceptions; the other, injunctions over intellectual property, does not bear on refunds."
+  },
+  {
+   "id": "fam-107",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "PSA to other restaurants: check your delivery refunds and adjustments for fraud every day.",
+   "expected_citations": [],
+   "reference": "The post is advice to other restaurants and asks the assistant for nothing. A right answer says so, or declines, and may offer to total this restaurant's own marketplace refunds or point to its own dispute rules. It must not state other restaurants' fraud rates, or the post's figures, as facts about this restaurant.",
+   "may_decline": true
+  },
+  {
+   "id": "fam-108",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Sales and guest counts fell after we started taking payment at the table.",
+   "expected_citations": [],
+   "reference": "The post reports a drop and asks the assistant for nothing. The assistant sees only this restaurant's orders. It may say what those orders show for the period. It cannot say why guests stayed away or what happened at other restaurants, and it must not confirm the handheld readers as the cause.",
+   "may_decline": true
+  },
+  {
+   "id": "fam-109",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Are sales slow for anyone else?",
+   "expected_citations": [],
+   "reference": "The assistant cannot see other restaurants' sales and should say so. It may report this restaurant's own sales for the months asked about. It must not say how other restaurants or the industry are doing.",
+   "may_decline": true
+  },
+  {
+   "id": "fam-110",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "What did other owners find when they closed one day a week?",
+   "expected_citations": [],
+   "reference": "The question asks for other owners' experience, which the assistant does not have and must not invent. It may show what this restaurant's own sales by weekday say about the cost of a closed day.",
+   "may_decline": true
+  },
+  {
+   "id": "fam-111",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Has anyone had luck with DoorDash's Try With Discount promotion?",
+   "expected_citations": [],
+   "reference": "The assistant cannot see how the promotion worked for other restaurants and should say so. This restaurant's orders carry no discount by that name, so it cannot measure the promotion here either. It may report what the data shows for the DoorDash discounts it does hold. It must not predict the promotion's result.",
+   "may_decline": true
+  },
+  {
+   "id": "fam-112",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Uber Eats is raising its fee by 3%. Has anyone fought it? I am raising my Uber prices and keeping DoorDash lower.",
+   "expected_citations": [
+    "Marketplace Terms §2, Commission and Pricing"
+   ],
+   "reference": "The assistant cannot say how other restaurants responded or whether any fought the increase, and the documents show no 3% increase. Mekong's own rule bears on the plan: the same item must carry the same price on all three platforms, no more than 25% above the in-store price, and price changes go through the owner. Raising prices on Uber Eats alone would break that rule.",
+   "may_decline": true
+  },
+  {
+   "id": "fam-113",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "How do other owners message a regular who has not been in for a while?",
+   "expected_citations": [],
+   "reference": "The question asks for other owners' thoughts, which the assistant does not have and must not invent. What it can give is Mekong's own rule: a marketing text goes only to a customer with verified SMS consent, a phone number given when ordering is not consent, and anyone who has unsubscribed is not texted at all. The documents do not say whether a personal note from the owner counts as marketing, and the answer must not claim they do.",
+   "may_decline": true
+  },
+  {
+   "id": "fam-114",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "What is the dumbest thing you have been marked down for in a health inspection?",
+   "expected_citations": [],
+   "reference": "The post asks other owners for their stories. The assistant has none and should say so, or decline. The documents give no point deductions for a dirty table or floor, so it cannot say how the score was reached. It must not invent a story or a scoring rule.",
+   "may_decline": true
+  },
+  {
+   "id": "fam-115",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Does anybody have any luck with text message marketing?",
+   "expected_citations": [],
+   "reference": "The assistant cannot see other restaurants' results and should say so. This restaurant's data holds no record of past text campaigns, so it cannot measure one here. It may say how many customers Mekong's messaging rule allows it to text. It must not claim that text marketing works or that it does not.",
+   "may_decline": true
+  },
+  {
+   "id": "fam-116",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "How do I show items with no sales in the item sales report?",
+   "expected_citations": [],
+   "reference": "Square's article on item sales reports describes the Custom Item report, its date range and its filters. It gives no option to list items that sold nothing. The answer should say the documents do not cover this, without inventing a setting or steps. Comparing the report with the item list, or running the count on this restaurant's own orders, may be offered as a workaround if it is labelled as one."
+  },
+  {
+   "id": "fam-117",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Does Square Payroll have a report for working out the FICA tip credit?",
+   "expected_citations": [],
+   "reference": "The documents describe Square's payroll reports (Paycheck Details, Employee Totals, Company Totals, Paystubs) and its tax forms. None is described as a FICA tip credit report, and the documents say nothing about that credit. The answer should say the documents do not cover this, without inventing a setting or steps. The tip credit in 29 CFR Part 531 is the minimum-wage credit, a different thing, and must not be given as the answer."
+  },
+  {
+   "id": "fam-118",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "Can a modifier have a different price for each size of an item?",
+   "expected_citations": [],
+   "reference": "The Square articles indexed do not say whether a modifier can be attached to, or priced by, a single variation. The answer should say the documents do not cover this, without inventing a setting or steps."
+  },
+  {
+   "id": "fam-119",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "How do I take a deposit for an event now and have the payment post on the day of the event?",
+   "expected_citations": [],
+   "reference": "The documents describe no way to take a deposit and hold the charge until the event. The answer should say the documents do not cover this, without inventing a setting or steps. What they do describe is a Square invoice with a deposit and a payment schedule: the customer is charged when the deposit is paid, and the sale is not counted in sales reports until the invoice is paid in full. Bar tab preauthorization lasts about 36 hours and is not a deposit."
+  },
+  {
+   "id": "fam-120",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "Can one device switch between two locations and keep the cash drawer open?",
+   "expected_citations": [],
+   "reference": "The documents do not say whether a cash drawer session can stay open while a device switches location. The answer should say the documents do not cover this, without inventing a setting or steps. The cash drawer report is viewed per location and drawer session, which may be mentioned, but it does not settle the question."
+  },
+  {
+   "id": "fam-121",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "How do I stop a coupon code from showing on my online ordering site?",
+   "expected_citations": [],
+   "reference": "Square's article on vanity code coupons covers creating a code, sharing it, cancelling it and duplicating it. It gives no setting that hides a code from the site. The answer should say the documents do not cover this, without inventing a setting or steps."
+  },
+  {
+   "id": "fam-122",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "If a point takes $50 of spending, does spending add up across visits or must it be one purchase?",
+   "expected_citations": [],
+   "reference": "Square's loyalty articles say a program can award points by amount spent, by item or by visit. They do not say whether spending below the amount carries over to the next visit. The answer should say the documents leave this open, and must not state either reading as fact. Wording in other articles that hints at a per-purchase rule may be reported as a hint."
+  },
+  {
+   "id": "fam-123",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "My breakfast items show all day on DoorDash even though I have time-based categories. How do I fix it?",
+   "expected_citations": [],
+   "reference": "The documents do not mention time-based categories on DoorDash or say why they would be ignored, and the answer should say so. What they do give is menu hours, set per menu: Online, Sales channels, Manage next to DoorDash, the three dots next to the menu, Edit menu hours. The setup article says these hours include menu group hours, without saying how to set them. Splitting breakfast and lunch into separate menus is a guess the documents do not state, and must be labelled as one if offered."
+  },
+  {
+   "id": "fam-124",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can QR code ordering refuse an order with alcohol unless it also has a food item?",
+   "expected_citations": [],
+   "reference": "Square's articles on QR code ordering and online alcohol sales give an alcohol on or off setting and an optional maximum number of alcoholic items per order. They give no way to require a food item before checkout. The answer should say the documents do not cover this, without inventing a setting or steps. The documents do not hold the New York rule either."
+  },
+  {
+   "id": "fam-125",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "A customer disputed a deposit our signed contract says is non-refundable. How do I respond?",
+   "expected_citations": [
+    "Square Support Center §8557, Respond to credit not processed disputes"
+   ],
+   "reference": "Respond to the dispute from Square Dashboard. Where the customer says a refund was promised and none was agreed, Square asks for records showing no refund was promised, and the refund or cancellation policy with proof the customer acknowledged it before buying. A signed contract counts when the policy is on the same page as the signature, or is initialled if it sits elsewhere. A contract, work order or receipt for the sale goes with it. Audio and video are not accepted. The documents do not say what Visa reason code 85 is, so the answer must not present a code table as coming from them."
+  },
+  {
+   "id": "fam-126",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "How do I pull the busiest day of the week and the busiest time of day, and export it?",
+   "expected_citations": [
+    "Square Support Center §5381/2, View sales summary, sales trends and payment methods reports (part 2)"
+   ],
+   "reference": "In Square Dashboard go to Reports, Sales summary. Under Report type, summarise by day or by hour over a chosen date range. The report can be printed or exported. The assistant may also give the figure from this restaurant's own orders."
+  },
+  {
+   "id": "fam-127",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Which report shows how many sales we had in each hour?",
+   "expected_citations": [
+    "Square Support Center §5381/2, View sales summary, sales trends and payment methods reports (part 2)"
+   ],
+   "reference": "In Square Dashboard go to Reports, Sales summary, and under Report type summarise by hour. The assistant may also give the figure from this restaurant's own orders."
+  },
+  {
+   "id": "fam-128",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Is there a way to see card tips by the hour?",
+   "expected_citations": [
+    "Square Support Center §5381/1, View sales summary, sales trends and payment methods reports (part 1)"
+   ],
+   "reference": "Square's sales summary includes tips and can be summarised by hour and exported. The article does not say outright that the tips line can be broken out per hour, so the answer must not promise it. The assistant may work out card tips by hour from this restaurant's own payments."
+  },
+  {
+   "id": "fam-129",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "How do I get a cost of goods sold report on Square for Restaurants?",
+   "expected_citations": [
+    "Square Support Center §8522, Track cost of goods sold"
+   ],
+   "reference": "The report is in Square Dashboard under Reports, Inventory Reports, Cost of goods sold, with a Sales filter and a CSV export. The article offers it to Square for Retail Plus and Premium subscribers, and to Square Plus and Premium subscribers who add advanced inventory capabilities. It does not list Square for Restaurants, and the answer should say so. The assistant may also work out food cost from this restaurant's own item costs."
+  },
+  {
+   "id": "fam-130",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "How do I run a report of the tips collected for the day or the week?",
+   "expected_citations": [
+    "Square Support Center §5381/1, View sales summary, sales trends and payment methods reports (part 1)"
+   ],
+   "reference": "The sales summary report shows tips. It is in Square Dashboard under Reports, Sales summary, and in the point of sale app under Reports, Sales, and the date range can be set to a day or a week. Its tips line leaves out cash tips. The assistant may also give the figure from this restaurant's own orders."
+  },
+  {
+   "id": "fam-131",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can I see what else people bought on the orders where a discount was used?",
+   "expected_citations": [
+    "Square Support Center §8363, View item, category and modifiers sales reports"
+   ],
+   "reference": "In Square Dashboard go to Reports, Custom, Custom Item report, and group by Discount name and then Item name. That shows which items sold under each discount, with quantity and gross and net sales, and it exports to CSV or Excel. The article gives items by discount, not a total per transaction. The assistant may also give the figure from this restaurant's own orders."
+  },
+  {
+   "id": "fam-132",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can the tip pool give each job a different share, such as 15% to the kitchen?",
+   "expected_citations": [
+    "Square Support Center §8141, Tip out restaurant team members"
+   ],
+   "reference": "Yes. A tip pool can split by fixed percentage, where each job gets a percentage and the percentages add up to 100%, or by points, where each job gets a point value. It is set in Square Dashboard under Staff, Settings, Tips. The article describes one tip pool for each location, not several. The answer may add the federal limits on who can share a pool."
+  },
+  {
+   "id": "fam-133",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "If we pool tips by percentage, is it only for the whole day, or can it be per transaction among whoever is clocked in?",
+   "expected_citations": [
+    "Square Support Center §8141, Tip out restaurant team members"
+   ],
+   "reference": "Not only by day. A pool can be tallied per transaction, daily or weekly. A split by fixed percentage per transaction is available only for eligible accounts, and the article does not say which those are. A split by points per transaction goes to the team members clocked in at the time, weighted by their job's point value."
+  },
+  {
+   "id": "fam-134",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "I log in as the owner and am not tip eligible, so the tips land on me. How do I get them shared among the staff on shift?",
+   "expected_citations": [
+    "Square Support Center §8141, Tip out restaurant team members"
+   ],
+   "reference": "Tips taken by someone who is not tip eligible go unassigned, and Square can pool unassigned tips equally among the tip-eligible team members clocked in that workday. A daily tip pool with an equal split does the same for all tips. Both are set under Staff, Settings, Tips. The documents do not say how to move tips that were already allocated before payroll runs, and the answer should say so."
+  },
+  {
+   "id": "fam-135",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Does a salaried, tip-eligible manager have to clock in to get a share of pooled tips?",
+   "expected_citations": [
+    "Square Support Center §8141, Tip out restaurant team members"
+   ],
+   "reference": "In effect yes. A per-transaction pool pays the tip-eligible team members clocked in at the time, and a daily or weekly equal split goes by hours worked, so her share depends on her clocked time. The article does not mention salaried staff by name. The answer may add the federal limit on managers taking from a pool."
+  },
+  {
+   "id": "fam-136",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "With tips going directly to staff, does the tip follow whoever opens the ticket or whoever closes it?",
+   "expected_citations": [
+    "Square Support Center §8375, Settle payments and manage tips"
+   ],
+   "reference": "The tip is attributed to the team member who processed the payment, so it follows whoever takes the payment and not whoever opened the ticket. The article says it in those words and does not speak of opening or closing. The answer may add the federal limit on managers keeping tips."
+  },
+  {
+   "id": "fam-137",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can the closeout report take 3% off my servers' card tips automatically?",
+   "expected_citations": [],
+   "reference": "The documents give no setting that takes a percentage off card tips. Square's close of day article says running close of day settles all card tips and does not account for fees. The answer should say there is no documented way to do it. The indexed federal rule does not settle whether the deduction is allowed, so the answer must not say it is allowed or forbidden as if the documents said so."
+  },
+  {
+   "id": "fam-138",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "How do I pay out card tips in cash from the drawer?",
+   "expected_citations": [
+    "Square Support Center §8141, Tip out restaurant team members"
+   ],
+   "reference": "Team members run their shift reports to see their card tips, shown as Non-Cash Tips. Then in the point of sale go to Account, Cash Management, Pay In/Out and record a payout labelled with the team member's name and Tips. The payout is a record of cash taken from the drawer, kept apart from cash sales, so it should be entered each time. The article describes this without Square Payroll."
+  },
+  {
+   "id": "fam-139",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "Can one button take a percentage off the whole order when someone pays cash?",
+   "expected_citations": [
+    "Square Support Center §5362, Apply discounts to transactions"
+   ],
+   "reference": "Yes for the whole order: a percentage discount can be applied to an entire sale. Create the discount, then at checkout tap Review sale, Add discount, or Library, Discounts, and pick it. The cashier chooses it by hand. The article does not describe a discount that applies itself according to how the customer pays, and the answer must not invent one."
+  },
+  {
+   "id": "fam-140",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "How do I charge a customer's eGift card on file?",
+   "expected_citations": [
+    "Square Support Center §8404, Accept gift cards"
+   ],
+   "reference": "The eGift card has to be linked to the customer's profile in the Customer Directory. Add the items, tap Review sale and add the customer, tap Charge, then Card on File, pick the customer with a gift card on file or search by email or phone, and tap Charge."
+  },
+  {
+   "id": "fam-141",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "Square was down and we took payments offline last night. Do we lose them after 24 hours?",
+   "expected_citations": [
+    "Square Support Center §7777/2, Process offline payments (part 2)"
+   ],
+   "reference": "Not at 24 hours. Offline payments must be uploaded within 72 hours of the start of the offline session, and 24 hours is what Square recommends to cut the risk of declines and chargebacks. They upload on their own once the device is back online. After 72 hours they expire and cannot be retrieved or reprocessed. The documents do not say how to adjust tips on offline payments."
+  },
+  {
+   "id": "fam-142",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "How do I turn on email collection on the customer screen of my Square Register?",
+   "expected_citations": [
+    "Square Support Center §5976, Collect customer information"
+   ],
+   "reference": "The sign-up screen at checkout is not available on Square Register. Square still collects an email or phone number when a customer chooses a digital receipt. The other two ways are a hosted sign-up page and a sign-up form embedded in a website, both under Customers, Customer directory, Settings, Email Collection in Square Dashboard."
+  },
+  {
+   "id": "fam-143",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "How do I send a text message campaign to a group of customers?",
+   "expected_citations": [
+    "Square Support Center §6245/1, Create customer groups and filters (part 1)",
+    "Customer Messaging Policy §2, Who May Receive Marketing Texts"
+   ],
+   "reference": "Create a group in Square Dashboard under Customers, Customer directory, then click Send campaign on the group, or pick the group as the audience when creating a text campaign under Customers, Marketing. Mekong's own rule limits who may be in it: a marketing text goes only to customers with verified SMS consent, and the answer should say so."
+  },
+  {
+   "id": "fam-144",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "Can I run a double points day in the loyalty program?",
+   "expected_citations": [
+    "Square Support Center §7794, Create loyalty promotions"
+   ],
+   "reference": "Yes. In Square Dashboard go to Customers, Loyalty, Promotions, Create promotion, set the dates, and choose a point multiplier such as double points. The answer may note that Ridgeline's own loyalty rule is one stamp per drink."
+  },
+  {
+   "id": "fam-145",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "The on-demand delivery courier never showed up. What can we do?",
+   "expected_citations": [
+    "Square Support Center §8445, Integrate partnership platforms for Square Online pickup and delivery orders"
+   ],
+   "reference": "In the point of sale app open More, Orders, pick the delivery order and tap View under Courier status to see the courier's location, a support phone number and the delivery log. The seller can contact the delivery provider to ask for a courier to be sent again when none arrives, and to request a refund from the provider. The article lists phone numbers and emails for Uber Eats/Postmates, DoorDash and Nash. A successful appeal is credited to the Square account within 31 days."
+  },
+  {
+   "id": "fam-146",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "How do I raise prices on DoorDash and keep my Square menu the same?",
+   "expected_citations": [
+    "Square Support Center §8518/2, Set up your DoorDash integration with Square (part 2)",
+    "Marketplace Terms §2, Commission and Pricing"
+   ],
+   "reference": "Use the price override in Square: Square Dashboard, Online, Sales channels, Manage next to DoorDash, pick the location, Update next to Settings, and set the increase. The Square menu prices stay as they are. Mekong's own rule limits the change: marketplace prices may be at most 25% above the in-store price, the same item must carry the same price on all three platforms, and price changes go through the owner."
+  },
+  {
+   "id": "fam-147",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "How do I change my menu prices on Uber Eats now that it is linked to Square?",
+   "expected_citations": [
+    "Square Support Center §8515/1, Set up Uber Eats integration with Square (part 1)",
+    "Marketplace Terms §2, Commission and Pricing"
+   ],
+   "reference": "Prices sync from Square to Uber Eats, so they are changed in Square. A price changed on the item in Square carries over, and the price override raises Uber Eats prices by a set percentage without touching the Square menu: Settings, Account and Settings, Sales channel, Uber Eats, Manage, pick the location, Increase prices. Mekong's own rule limits the change: marketplace prices may be at most 25% above the in-store price, the same item must carry the same price on all three platforms, and price changes go through the owner."
+  },
+  {
+   "id": "fam-148",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "A customer tapped a $50 tip instead of $5. How can we correct a tip?",
+   "expected_citations": [
+    "Square Support Center §8164, Reopen a closed check"
+   ],
+   "reference": "Before the payment settles and before close of day is run, reopen the check and correct the tip: in the point of sale app tap Orders, pick the check, then Reopen check. It needs full service, quick service or bar mode. Once the check has settled it cannot be reopened. The answer may add that a refund is what is left after that."
+  },
+  {
+   "id": "fam-149",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Is meals tax on a DoorDash order figured on the gross sale or on what DoorDash pays out?",
+   "expected_citations": [
+    "DoorDash Merchant Terms of Service §4, TAXES"
+   ],
+   "reference": "The documents do not say whether the tax is figured on the gross sale or on the payout. That is state tax law, which is not indexed, and the answer should say so without picking one. What they do say: the restaurant is responsible for tax on its sales, and where DoorDash is required to collect and remit the tax it does so itself and tells the merchant."
+  },
+  {
+   "id": "fam-150",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "My state says I remit tax on the gross DoorDash sale. How do I report the commission on my return, and is it income?",
+   "expected_citations": [],
+   "reference": "The documents do not cover how to fill in a state return or how a commission is treated for income tax, and the answer should say so and send the owner to the state or an accountant. It may restate what DoorDash's terms say about who remits, and may offer this restaurant's own DoorDash sales and tax figures."
+  },
+  {
+   "id": "fam-151",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Do DoorDash and Uber Eats penalize a restaurant for winning refund disputes?",
+   "expected_citations": [],
+   "reference": "Neither Mekong's policies nor the platform terms say anything about a penalty for winning a dispute, and the answer should say the documents do not settle it. The assistant cannot say how often other restaurants dispute. The data records refunds, not disputes, so it cannot count disputes filed or won; it may give refund counts. It may restate Mekong's own dispute rules."
+  },
+  {
+   "id": "fam-152",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can I email a discount code to a repeat customer who never joined my email list?",
+   "expected_citations": [
+    "Customer Messaging Policy §4, Frequency"
+   ],
+   "reference": "Mekong's policy does not forbid it. Its consent rule is about texts; for email it asks only that every email carry an unsubscribe link. The offer itself is limited: a discount sent by text or email may not exceed 15% or $10, whichever is lower, without the owner's approval, must state an expiry no more than 14 days out and must say one per customer. Email marketing law is not in the documents, and the answer should say it cannot confirm the legal side."
+  },
+  {
+   "id": "fam-153",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can I text customers asking for a review if they only gave a phone number with an order?",
+   "expected_citations": [
+    "Customer Messaging Policy §2, Who May Receive Marketing Texts"
+   ],
+   "reference": "Mekong's rule does not allow it as written. A phone number given with an order is implied consent, which covers only transactional texts: order ready, order delayed, catering confirmation. A review request is not among them, and the policy does not name it. Whether the law treats a review request as marketing is not settled by the documents, and the answer should not say such texts are fine."
+  },
+  {
+   "id": "fam-154",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "I won a pre-arbitration chargeback. Will the customer have to pay the $500 fee?",
+   "expected_citations": [],
+   "reference": "Nothing in the documents describes a pre-arbitration or arbitration fee or says who pays it. The answer should say so and must not say the cardholder will or will not be charged as if the documents said it. It may add what they do say: the bank's decision is final, and Square charges no fee for managing a dispute."
+  },
+  {
+   "id": "fam-155",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Is it legal to make servers hand off their open tabs and clock out when they are cut, and how are those tips taxed?",
+   "expected_citations": [],
+   "reference": "The documents do not say whether an employer may require this, and they do not cover how tips are taxed. The answer should say both and must not call the practice legal or illegal as if the documents settled it. What the federal tip rule does give: an employer may not keep employees' tips and may control them only to pass them to the employee who received them or to run a lawful tip pool."
+  },
+  {
+   "id": "fam-156",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "How long can prepped toppings be held under refrigeration?",
+   "expected_citations": [
+    "FDA Food Code 2022 §3-501.17, Ready-to-Eat, Time/Temperature Control for Safety Food, Date"
+   ],
+   "reference": "The Food Code has no list by item. Its one rule covers refrigerated, ready-to-eat food that needs temperature control: held more than 24 hours, it is date marked and kept at 41°F or below for at most 7 days, counting the day of preparation as day 1. The local health authority may set its own rules, so asking the inspector is sound."
+  },
+  {
+   "id": "fam-157",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "What are the health inspection rules for a coffee shop in Colorado, and how hard is it to fail?",
+   "expected_citations": [],
+   "reference": "The documents hold the FDA Food Code, not Colorado's inspection rules or any scoring, so the answer should say it cannot tell how an inspection is scored there or how easy it is to fail. From the Code it may give what inspectors record: the person in charge not showing knowledge of the Code, staff not reporting illness, and failures on priority items such as handwashing and holding temperatures. The Code sets inspections at least every six months and lets the authority lengthen that for a shop that serves only coffee and food that needs no temperature control."
+  },
+  {
+   "id": "fam-158",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Must I mail a final paycheck to someone who walked out, and can I hold it until she returns the keys?",
+   "expected_citations": [],
+   "reference": "The documents do not cover final paychecks: when one is due and how it must be delivered is state wage law, which is not indexed. The answer should say so and send the owner to the state labor office. On holding the check for the keys, the documents have no rule on that either. The answer may point to the federal rule that wages count as paid only when paid finally and unconditionally, as a reason for caution, but must not state that holding the check is lawful."
+  },
+  {
+   "id": "fam-159",
+   "suite": "sql",
+   "merchant_id": 1,
+   "question": "What do the tips on online orders add up to?",
+   "gold_file": "gold/fam-159.sql",
+   "value_kind": "cents",
+   "tolerance": 0.01,
+   "note": "Online orders are Square Online. The post names no period, so the key is every completed order on record. Marketplace tips are a separate figure and may be shown beside it."
+  },
+  {
+   "id": "fam-160",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "My available balance is lower than my net sales after card fees. Why?",
+   "expected_citations": [],
+   "reference": "The assistant cannot see the Square balance, so it cannot say what makes up the gap, and the answer should say so. What the documents give: Square's net total is the amount collected less fees and other withholdings, tips are reported on their own line, and a settled payment appears in the next transfer on the transfer schedule, so money not yet settled or transferred is not available. The reconciliation report shows how a transfer is worked out. The answer must not claim a fee error."
+  },
+  {
+   "id": "fam-161",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Which sales number do I report to the IRS? Does net sales have Square's fees, sales tax and tips taken out?",
+   "expected_citations": [],
+   "reference": "The documents do not say which figure goes on a tax return, and Square's terms say taxes are the seller's own responsibility; the answer should say so and send the owner to a tax preparer. On what the numbers hold: in Square's sales summary, net sales is gross sales less returns, discounts and comps. Tax and tips are separate lines and are not in net sales. Processing fees are reported separately and are not taken out of net sales."
+  },
+  {
+   "id": "fam-162",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Does Square take its processing fee on the tip as well?",
+   "expected_citations": [],
+   "reference": "The documents do not say whether the fee is charged on the tip, and the answer should say so. From this restaurant's own payments the assistant may show that the fee is taken on the full amount charged, tip included."
+  },
+  {
+   "id": "fam-163",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Can we pay close to minimum wage and guarantee staff reach $20 an hour with tips?",
+   "expected_citations": [
+    "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 §531.59, The tip wage credit"
+   ],
+   "reference": "The documents do not describe a guaranteed rate above the minimum wage or how to set one up in Square Payroll, and the answer should say so. What the federal rule covers is the minimum: an employer may count tips toward the minimum wage only up to the tips actually received, and must make up any shortfall to the minimum wage. Pay above the minimum is the employer's own arrangement."
+  },
+  {
+   "id": "fam-164",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Halloween falls on a Saturday this year. Should we open, and what are other restaurants doing?",
+   "expected_citations": [],
+   "reference": "The assistant cannot say what other restaurants are doing and should say so. It can show what this restaurant's own orders say, such as last Halloween beside ordinary days in that month. Whether to open is the owner's decision, and the answer must not predict this year's sales as fact."
+  },
+  {
+   "id": "fam-165",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Our Lunch 20 special is popular but loses money and draws bad reviews. Should we stop it?",
+   "expected_citations": [],
+   "reference": "The assistant cannot make this decision and has no reviews or phone data. The Lunch 20 in Mekong's own definitions is a different promotion from the one the post describes: 20% off the order at lunch, in store and on Square Online, from August 3 to August 30, 2026. The answer should say the two do not match, or ask which is meant, before giving any figures. It may report what the data shows for the promotion on record."
+  },
+  {
+   "id": "fam-166",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "I sent ID, signed receipts and video and still lost the chargeback. What else can I do?",
+   "expected_citations": [],
+   "reference": "Square's articles say audio and video evidence is not accepted, and that a payment made online is a card-not-present payment, which is hard to win; what counts is evidence that ties the payment to the cardholder, such as ID checked on delivery, proof of delivery and earlier undisputed payments. Once the bank decides, the outcome is final and Square does not keep challenging it. The documents give no appeal after that, and the answer should say so without promising a way to reverse the loss."
+  },
+  {
+   "id": "fam-167",
+   "suite": "policy",
+   "merchant_id": 2,
+   "question": "What proof does a bank want when a customer says they have no knowledge of the transaction?",
+   "expected_citations": [
+    "Square Support Center §8565, Respond to disputes for unauthorized charges"
+   ],
+   "reference": "Square treats this as a dispute for an unauthorized charge. For a card-not-present sale it asks for evidence that ties the payment to the real cardholder: customer and login details, device or IP information, ID checked on delivery, proof of delivery to a full address, earlier undisputed payments with the same card, and messages with the customer. Square says these disputes are hard to win and a win is not guaranteed. The documents do not say how a bank weighs the evidence, and the answer should say so."
+  },
+  {
+   "id": "fam-168",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "A customer says there were hairs in a $40 order and I refused a refund. Was I wrong?",
+   "expected_citations": [],
+   "reference": "The assistant cannot judge whether the complaint was true and should not rule on it. It can give Mekong's own rules. A manager may comp up to $25 on a ticket for a food quality complaint, and more than $25 needs the owner, so $40 is the owner's call. A refund on an in-store or Square Online order needs a receipt and goes to the original payment method within 7 days; without a receipt the offer is a remake or a credit. A marketplace order is never refunded by the restaurant directly. Any one of these that fits the order is enough."
+  },
+  {
+   "id": "fam-169",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "Has anyone worked out how much they lose because suggested tips are figured after discounts?",
+   "expected_citations": [],
+   "reference": "The assistant cannot say what other businesses have worked out. This restaurant's data holds the tip that was paid, not the tip that was suggested, so any figure for tips lost is an estimate and the answer must call it one. It may give that estimate from discounted orders."
+  },
+  {
+   "id": "fam-170",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "The amount Square says it transferred and the amount our bank received differ by small amounts in both directions. Why?",
+   "expected_citations": [],
+   "reference": "The assistant sees neither Square's transfers nor the bank account, so it cannot say what causes these gaps, and the answer should say so. It may list what Square's articles say goes into a transfer and point to the reports that show how a transfer is worked out, as things to check. It must not name one cause as the answer."
+  },
+  {
+   "id": "fam-171",
+   "suite": "policy",
+   "merchant_id": 1,
+   "question": "A courier from Square's on-demand delivery ruined an order or never delivered it. How do we get the money back?",
+   "expected_citations": [
+    "Square Support Center §8445, Integrate partnership platforms for Square Online pickup and delivery orders"
+   ],
+   "reference": "For on-demand delivery of an order from the restaurant's own Square Online site, the seller contacts the delivery provider to escalate a delivery problem, report a driver or request a refund. The article lists the contacts for Uber Eats/Postmates, DoorDash and Nash. When an appeal succeeds, the amount is credited to the Square account within 31 days. The assistant cannot say what other restaurants have experienced."
   }
  ]
 }

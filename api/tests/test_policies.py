@@ -14,7 +14,7 @@ from anthropic.types import ToolUseBlock
 
 from app.agent import Settings, answer
 from app.policies import FakeEmbedder, Hit, parse_document, read_corpus, read_policies
-from app.policies.search import as_vector, fuse, hits_payload, shown_by
+from app.policies.search import as_vector, fuse, hits_payload, ranked, shown_by
 
 from .fakes import FakeClient, FakeRunner, reply, text
 
@@ -31,10 +31,10 @@ class FakeSearch:
         self.hits = hits
         self.calls = []
 
-    def search(self, merchant_id, query, *, limit):
+    def search(self, merchant_id, query, *, limit, own_places):
         self.calls.append((merchant_id, query, limit))
 
-        return self.hits[:limit]
+        return self.hits[: limit + own_places]
 
 
 def ask(question, client, policies, settings=None):
@@ -145,15 +145,63 @@ def test_hits_payload_marks_what_was_used_and_why():
 
 def test_the_best_word_match_surfaces_under_the_threshold():
     rows = [
-        ("House Policy", "5. Online Orders", "Square Online pickup orders.", 0.43, 0.0),
-        ("House Policy", "3. Refunds", "Refunds within 7 days.", 0.40, 0.0),
-        ("Online Ordering and Loyalty Policy", "2. Delivery Marketplaces", "Not us", 0.36, 0.1),
-        ("House Policy", "1. Scope", "Who this applies to.", 0.33, 0.0),
+        ("House Policy", "5. Online Orders", "Square Online pickup orders.", 0.43, 0.0, True),
+        ("House Policy", "3. Refunds", "Refunds within 7 days.", 0.40, 0.0, True),
+        ("Online Ordering and Loyalty Policy", "2. Delivery Marketplaces", "No", 0.36, 0.1, True),
+        ("House Policy", "1. Scope", "Who this applies to.", 0.33, 0.0, True),
     ]
     hits = fuse(rows, limit=4)
     assert hits[0].label == "Online Ordering and Loyalty Policy §2, Delivery Marketplaces"
     assert hits[0].word_rank == 1
     assert [h.word_rank for h in hits[1:]] == [None, None, None]
+
+
+def public(n, meaning, words):
+    return ("Square Support Center", f"{n}. Article {n}", "A long article.", meaning, words, False)
+
+
+def test_the_owners_closest_sections_are_added_to_the_overall_ranking():
+    rows = [
+        public(1, 0.60, 9.0),
+        public(2, 0.58, 8.0),
+        public(3, 0.56, 7.0),
+        public(4, 0.54, 6.0),
+        ("House Policy", "4. Discounts", "10% for students.", 0.62, 0.5, True),
+        ("House Policy", "5. Staff Meals", "One meal a shift.", 0.45, 0.0, True),
+        ("House Policy", "6. Catering", "A deposit of 30%.", 0.20, 0.0, True),
+    ]
+
+    hits = ranked(rows, limit=2, own_places=2)
+
+    assert [h.label for h in hits[:2]] == [
+        "Square Support Center §1, Article 1",
+        "Square Support Center §2, Article 2",
+    ]
+    assert [(h.label, h.own_place) for h in hits[2:]] == [
+        ("House Policy §4, Discounts", True),
+        ("House Policy §5, Staff Meals", True),
+    ]
+
+
+def test_an_owners_section_already_in_the_overall_ranking_is_not_repeated():
+    rows = [
+        ("House Policy", "4. Discounts", "10% for students.", 0.70, 9.0, True),
+        public(1, 0.60, 8.0),
+        ("House Policy", "5. Staff Meals", "One meal a shift.", 0.45, 0.0, True),
+    ]
+
+    hits = ranked(rows, limit=2, own_places=2)
+
+    assert [h.label for h in hits].count("House Policy §4, Discounts") == 1
+    assert hits[-1].label == "House Policy §5, Staff Meals" and hits[-1].own_place
+
+
+def test_an_own_place_is_shown_only_above_the_threshold():
+    close = Hit("House Policy §4, Discounts", "…", 0.62, own_place=True)
+    far = Hit("House Policy §6, Catering", "…", 0.20, own_place=True)
+
+    assert shown_by(close, 0.40) == "own"
+    assert shown_by(far, 0.40) is None
 
 
 def test_a_word_match_is_shown_to_the_model_and_cited():
@@ -242,8 +290,7 @@ def test_citing_a_section_that_was_not_retrieved_fails_the_check():
 
 
 TIP_POOLING = (
-    "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 "
-    "§531.54, Tip pooling"
+    "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 §531.54, Tip pooling"
 )
 
 
@@ -286,6 +333,17 @@ def test_a_short_label_that_fits_two_shown_sections_fails_the_check():
     assert check.outcome == "failed"
     assert check.detail["not_retrieved"] == ["§5"]
     assert check.detail["read_as"] == {}
+
+
+def test_a_semicolon_inside_a_section_title_does_not_split_the_label():
+    kickbacks = "29 CFR Part 531 §531.35, “Free and clear” payment; “kickbacks.”"
+    comps = "House Policy §2, Comps"
+
+    alone = citations_step(f"No [{kickbacks}].", kickbacks)
+    assert alone.outcome == "passed" and alone.detail["cited"] == [kickbacks]
+
+    both = citations_step(f"No [{comps}; {kickbacks}].", comps, kickbacks)
+    assert both.outcome == "passed" and both.detail["cited"] == sorted([comps, kickbacks])
 
 
 def test_a_label_from_another_document_is_not_matched_by_its_number():

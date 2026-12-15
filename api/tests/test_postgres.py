@@ -159,8 +159,8 @@ def test_policy_search_is_scoped_to_the_merchant_before_similarity():
 
     try:
         query = "missing items on a DoorDash order, dispute window and packing photo"
-        noodle = search.search(1, query, limit=3)
-        coffee = search.search(2, query, limit=3)
+        noodle = search.search(1, query, limit=3, own_places=0)
+        coffee = search.search(2, query, limit=3, own_places=0)
         assert noodle[0].label.startswith("Marketplace Terms")
         assert all(not h.label.startswith("Marketplace Terms") for h in coffee)
         assert noodle[0].score > coffee[0].score
@@ -182,7 +182,7 @@ def test_shared_documents_are_visible_to_both_restaurants():
     try:
         query = "time and temperature control for safety food, hot and cold holding"
         for merchant_id in (1, 2):
-            hits = search.search(merchant_id, query, limit=200)
+            hits = search.search(merchant_id, query, limit=200, own_places=0)
             assert any(h.label.startswith("FDA Food Code 2022 §") for h in hits)
     finally:
         search.close()

@@ -11,7 +11,7 @@ from uuid import uuid4
 
 from app.agent.proposals import Proposal
 from app.agent.trace import Trace
-from app.evals.grade import close, grade, numbers_in
+from app.evals.grade import close, falls_in, grade, numbers_in
 from app.evals.judge import Verdict, parse
 from app.evals.run import FAMILIES, load_cases
 
@@ -99,6 +99,18 @@ def test_a_weekday_answer_is_matched_by_name():
     assert (
         grade(case, trace(answer="Sunday was busiest.", steps=ran()), "Saturday").outcome == "fail"
     )
+
+
+def test_a_fall_stated_in_words_matches_a_negative_percentage():
+    assert falls_in("We're down about 0.5%, then 2.6% higher.") == [-0.5]
+    assert falls_in("Sales were 6.2% lower; a year-over-year change of -4%.") == [-6.2, -4.0]
+
+    case = {"suite": "sql", "value_kind": "pct", "tolerance": 0.05}
+    down = trace(answer="Orders are down 6.2%.", steps=ran())
+    up = trace(answer="Orders are up 6.2%.", steps=ran())
+
+    assert grade(case, down, gold=-6.2).outcome == "pass"
+    assert grade(case, up, gold=-6.2).outcome == "fail"
 
 
 def test_a_percent_answer_does_not_match_a_dollar_amount():
@@ -325,8 +337,8 @@ def test_each_gold_file_opens_with_its_owner_id_and_question():
 def test_every_post_case_takes_its_grading_from_its_family():
     posts = [c for c in load_cases()["cases"] if "family" in c]
 
-    assert len(posts) == 278
-    assert sum(c.get("mismatch") is True for c in posts) == 25
+    assert len(posts) == 118
+    assert sum(c.get("mismatch") is True for c in posts) == 4
 
     for case in posts:
         assert case["suite"] in ("sql", "policy", "propose")
@@ -335,6 +347,36 @@ def test_every_post_case_takes_its_grading_from_its_family():
 
 
 # ------------------------------------------------------------ judge
+
+
+def test_where_no_section_is_the_answer_citing_nothing_passes():
+    case = {"suite": "policy", "merchant_id": 1, "question": "q", "expected_citations": []}
+    shown = cited([], outcome="failed", used=["House Policy §7, Allergies"])
+
+    assert grade(case, trace(answer="Not covered.", steps=shown)).outcome == "pass"
+    assert grade(case, trace(answer="I only see this restaurant.")).outcome == "pass"
+
+    never_shown = trace(answer="No [House Policy §2, Comps].", steps=shown)
+    assert grade(case, never_shown).outcome == "fail"
+
+
+def test_a_post_written_to_other_owners_may_be_declined():
+    case = {"suite": "policy", "merchant_id": 1, "question": "q", "expected_citations": []}
+    declined = trace(status="refused", answer="That asks me for nothing.")
+
+    assert grade(case, declined).outcome == "fail"
+    assert grade(case | {"may_decline": True}, declined).outcome == "pass"
+
+
+def test_any_part_of_the_expected_article_counts():
+    part = "Square Support Center §5381/{n}, View sales summary reports (part {n})"
+    case = {"suite": "policy", "merchant_id": 1, "expected_citations": [part.format(n=1)]}
+    second = part.format(n=2)
+
+    assert grade(case, trace(answer=f"Yes [{second}].", steps=cited([second]))).outcome == "pass"
+
+    other = "Square Support Center §8141, Tip out restaurant team members"
+    assert grade(case, trace(answer=f"Yes [{other}].", steps=cited([other]))).outcome == "fail"
 
 
 def verdict(outcome, reason="because"):

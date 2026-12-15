@@ -15,10 +15,11 @@ class Hit:
     body: str
     score: float
     word_rank: int | None = None
+    own_place: bool = False
 
 
 class PolicySearch(Protocol):
-    def search(self, merchant_id: int, query: str, *, limit: int) -> list[Hit]: ...
+    def search(self, merchant_id: int, query: str, *, limit: int, own_places: int) -> list[Hit]: ...
 
 
 # Every section a restaurant can see, its own and the shared documents, scored
@@ -50,7 +51,8 @@ words AS (
 )
 SELECT document, section, body,
        1 - (embedding <=> %(q)s::vector) AS score,
-       coalesce(words.words, 0) AS words
+       coalesce(words.words, 0) AS words,
+       visible.merchant_id IS NOT NULL AS own
 FROM visible
 LEFT JOIN words ON words.id = visible.id
 """
@@ -63,7 +65,7 @@ class PostgresPolicySearch:
         self._pool = ConnectionPool(dsn, open=False, min_size=0, max_size=max_connections)
         self._embedder = embedder
 
-    def search(self, merchant_id: int, query: str, *, limit: int) -> list[Hit]:
+    def search(self, merchant_id: int, query: str, *, limit: int, own_places: int) -> list[Hit]:
         vector = self._embedder.embed([query])[0]
         self._pool.open()
 
@@ -73,10 +75,16 @@ class PostgresPolicySearch:
                 {"q": as_vector(vector), "text": query, "merchant_id": merchant_id},
             ).fetchall()
 
-        return fuse(rows, limit)
+        return ranked(rows, limit, own_places)
 
     def close(self) -> None:
         self._pool.close()
+
+
+def ranked(rows: list[tuple[Any, ...]], limit: int, own_places: int) -> list[Hit]:
+    overall = fuse(rows, limit)
+
+    return overall + owners_closest(rows, own_places, {h.label for h in overall})
 
 
 # Reciprocal rank fusion: a section's place in the meaning list and its place in
@@ -84,8 +92,7 @@ class PostgresPolicySearch:
 # meaning score is low.
 def fuse(rows: list[tuple[Any, ...]], limit: int) -> list[Hit]:
     by_meaning = sorted(rows, key=lambda r: -float(r[3]))
-    by_words = [r for r in sorted(rows, key=lambda r: -float(r[4])) if float(r[4]) > 0]
-    word_rank = {id(r): i + 1 for i, r in enumerate(by_words)}
+    word_rank = _word_ranks(rows)
 
     def fused(r: tuple[Any, ...]) -> float:
         total = 1 / (RRF_K + by_meaning.index(r) + 1)
@@ -97,11 +104,31 @@ def fuse(rows: list[tuple[Any, ...]], limit: int) -> list[Hit]:
 
     ordered = sorted(rows, key=lambda r: -fused(r))[:limit]
 
-    return [
-        Hit(label_for(document, section), body, float(score), word_rank.get(id(row)))
-        for row in ordered
-        for document, section, body, score, _ in [row]
-    ]
+    return [_hit(row, word_rank) for row in ordered]
+
+
+# The restaurant's own sections are a few short paragraphs among a thousand long
+# public articles, and a long article holds more of any search's words, so the
+# fused ranking buries a house rule that is the closest match by meaning. These
+# places go to the restaurant's sections on meaning alone.
+def owners_closest(rows: list[tuple[Any, ...]], places: int, taken: set[str]) -> list[Hit]:
+    own = sorted((r for r in rows if r[5]), key=lambda r: -float(r[3]))[:places]
+    word_rank = _word_ranks(rows)
+    hits = [_hit(row, word_rank, own_place=True) for row in own]
+
+    return [h for h in hits if h.label not in taken]
+
+
+def _word_ranks(rows: list[tuple[Any, ...]]) -> dict[int, int]:
+    by_words = [r for r in sorted(rows, key=lambda r: -float(r[4])) if float(r[4]) > 0]
+
+    return {id(r): i + 1 for i, r in enumerate(by_words)}
+
+
+def _hit(row: tuple[Any, ...], word_rank: dict[int, int], *, own_place: bool = False) -> Hit:
+    document, section, body, score = row[:4]
+
+    return Hit(label_for(document, section), body, float(score), word_rank.get(id(row)), own_place)
 
 
 def as_vector(values: list[float]) -> str:
@@ -115,7 +142,7 @@ def shown_by(hit: Hit, threshold: float) -> str | None:
     if meaning and words:
         return "both"
     if meaning:
-        return "meaning"
+        return "own" if hit.own_place else "meaning"
     if words:
         return "words"
 

@@ -390,6 +390,7 @@ const SHOWN_BY: Record<string, string> = {
   meaning: "",
   words: " (best keyword match; below similarity threshold)",
   both: " (matches by similarity and keywords)",
+  own: " (the restaurant’s own policy, closest by similarity)",
 };
 
 function Retrieved({ step }: { step: Step }) {
