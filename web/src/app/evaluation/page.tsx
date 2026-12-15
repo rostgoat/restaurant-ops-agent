@@ -80,58 +80,24 @@ export default function EvaluationPage() {
         <div className="max-w-[70ch] space-y-4 text-lg leading-relaxed">
           <p>
             I tested the agent with {s.cases} questions a restaurant owner might ask. Before
-            running the tests, I worked out the expected results: sales figures from queries I
-            wrote myself, relevant policy sections, and whether the agent should propose an
-            action or refuse it.
+            running them, I wrote the expected result for each: a sales figure from my own
+            query, the policy section that applies, or whether the agent should propose an
+            action or refuse.
           </p>
           <p>
-            The first run passed 34 of the original 38 tests. Between runs, I changed the prompts,
-            search settings, or grading rules, then repeated the tests to check whether the
-            change helped or caused other failures. By the eighth run, Sonnet 5.5 passed all 39.
-            A tenth run on Sonnet passed all 39 again. Haiku 5.5, tested in between, passed
-            38 of 39 at about one-twelfth the cost.
-          </p>
-          <p>
-            Run 11 kept the 39 questions and changed what the agent can search. Beside each
-            restaurant’s 51 policy sections I indexed 1,003 sections from public documents: the
-            FDA Food Code, federal tip and overtime rules, Square’s terms, and the delivery
-            platforms’ terms. Three tests that had passed since run 6 failed.
+            The first 39 questions are written by me. The first run passed 34 of 38, and each
+            run after it changed one thing: the prompt, the search, or the grader. By run 8,
+            Sonnet 5.5 passed all 39. Haiku 5.5 passed 38 at about one-twelfth the cost. Run 11
+            added 1,003 sections of public rules beside each restaurant’s 51, and three passing
+            tests failed because the public sections outranked the owner’s.
           </p>
           <p>
             Run 12 added 278 questions that owners posted on Reddit and the Square Seller
-            Community, kept as they wrote them, and 345 more sections. The agent passed 118 of
-            316. Most of the failures are not wrong answers. It refused posts that were not
-            questions, answered how-to posts from Square’s help articles where my key expected
-            the owner’s rule, and chose a different week than my gold query. The failures that
-            are the agent’s: it refused 23 questions on tip law and the Food Code without
-            searching the rules it holds, and seven times it cited a label it was never shown.
-            The run history has the breakdown. The four experiments below stay on the original
-            39 questions. The table at the end has the 157 questions now in the set.
-          </p>
-          <p>
-            Run 13 changed four lines of the prompt so the agent knows the public rules are
-            there to search. Refusals fell from 70 to 7 and the score rose to 135 of 315. The
-            agent also started citing the federal rules it was now reading, and shortened their
-            long titles 8 times, which the citation check rejects.
-          </p>
-          <p>
-            Run 14 changed the grader. A judge model, Opus 5.5, reads each prose answer against
-            a reference answer I wrote, and only after the code checks pass. The citation check
-            now reads a shortened label as the section it points at, so I left the document
-            titles alone. The agent passed 155 of 316. Of the 161 failures, 75 were posts about
-            sales figures, 44 were rule questions where the expected section was never used, and
-            35 were answers the judge failed.
-          </p>
-          <p>
-            Before run 15 I read all 278 posts against their answer keys. 28 fit their key, 107
-            fit in part and 143 did not. Many of the 143 are written to other owners, asking how
-            their business is going, and an agent that sees one restaurant cannot answer that. I
-            kept 118 posts and removed 160. Ten of the kept ones are posts to other owners, to
-            check that the agent says what it cannot see. I wrote 65 new keys and checked each
-            against the text of the document it cites. Search now holds three places for the
-            restaurant’s own sections, because long public articles were outranking them. The
-            agent passed 132 of 157: 37 of the original 39 and 95 of the 118 posts. The judge
-            failed 19 of the 25. I have not yet read each of those verdicts against its answer.
+            Community. The agent passed 118 of 316, and most of the failures were not wrong
+            answers. Over the next three runs I told the agent the public rules were there to
+            search, had a judge model read prose answers against a reference, and gave the
+            owner’s sections their own places in search. I also read every post against its
+            key, kept 118 and removed 160. The latest run passes 132 of 157.
           </p>
         </div>
       </section>
