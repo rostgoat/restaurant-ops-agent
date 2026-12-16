@@ -32,6 +32,7 @@ from app.policies import OpenAIEmbedder, PostgresPolicySearch
 from app.sql.execute import PostgresRunner
 from app.sql.guard import guard
 
+from .clients import HOSTS, agent_client
 from .grade import Grade, grade, trace_from_json
 from .judge import Judge, section_bodies
 
@@ -368,8 +369,9 @@ def main() -> None:
         sys.exit("set EVAL_DATABASE_URL or pass --dsn")
     cases = load_cases()
     selected = [c for c in cases["cases"] if not args.only or c["id"] in args.only]
-    client = anthropic.Anthropic()
-    judge = Judge(client, section_bodies(ROOT / "data" / "policies", ROOT / "data" / "corpus"))
+    judge = Judge(
+        anthropic.Anthropic(), section_bodies(ROOT / "data" / "policies", ROOT / "data" / "corpus")
+    )
 
     if args.regrade:
         regrade(args.regrade, cases, judge)
@@ -381,12 +383,17 @@ def main() -> None:
         check_gold(runner, selected)
 
         return
-    settings = Settings(model=args.model, effort=args.effort, retrieval_threshold=args.threshold)
+    settings = Settings(
+        model=args.model,
+        effort=args.effort,
+        retrieval_threshold=args.threshold,
+        host=HOSTS.get(args.model),
+    )
     results = run_all(
         selected,
         args.reps,
         settings,
-        client=client,
+        client=agent_client(args.model),
         runner=runner,
         policies=PostgresPolicySearch(args.dsn, OpenAIEmbedder(os.environ["OPENAI_API_KEY"])),
         checker=ProposalChecker(load_limits(ROOT / "data" / "policies"), runner),

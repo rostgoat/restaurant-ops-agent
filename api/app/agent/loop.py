@@ -35,6 +35,7 @@ class Settings:
     # 0.37 to 0.49. The evaluation set is where this becomes a measured value.
     retrieval_threshold: float = 0.40
     workspace_id: str | None = None
+    host: str | None = None
 
 
 DEFAULT = Settings()
@@ -140,9 +141,21 @@ def _turn(s: _Session, client: anthropic.Anthropic) -> Trace | None:
     if result.get("is_error"):
         s.trace.retries += 1
     s.messages.append({"role": "assistant", "content": reply.content})
-    s.messages.append({"role": "user", "content": [result]})
+    s.messages.append({"role": "user", "content": [result, *_not_run(reply, call)]})
 
     return None
+
+
+def _not_run(reply: Any, ran: Any) -> list[dict[str, Any]]:
+    """Kimi sends several tool calls in one turn despite disable_parallel_tool_use,
+    and every call needs a result or the next request is rejected."""
+    extra = [b for b in reply.content if b.type == "tool_use" and b.id != ran.id]
+    message = "Not run. One tool call per turn: send this call again if you still need it."
+
+    return [
+        {"type": "tool_result", "tool_use_id": b.id, "content": message, "is_error": True}
+        for b in extra
+    ]
 
 
 def _call_model(s: _Session, client: anthropic.Anthropic) -> tuple[Any, int]:
@@ -231,6 +244,10 @@ def request(settings: Settings, messages: list[dict[str, Any]]) -> dict[str, Any
     # An organisation-level key is refused without this; a workspace key ignores it.
     if settings.workspace_id:
         params["workspace_id"] = settings.workspace_id
+
+    if settings.host:
+        pinned = {"order": [settings.host], "allow_fallbacks": False}
+        params["extra_body"] = {"provider": pinned}
 
     return params
 

@@ -439,3 +439,18 @@ def test_steps_are_numbered_from_one_in_order():
     assert [s.seq for s in trace.steps] == [1, 2, 3, 4]
     assert trace.merchant_id == MERCHANT
     assert trace.created_at == NOW
+
+
+def test_every_tool_call_in_a_turn_gets_a_result_but_only_the_first_runs():
+    first, second = (run_sql("SELECT count(*) AS n FROM orders") for _ in range(2))
+    first.id, second.id = "toolu_a", "toolu_b"
+    client = FakeClient(reply(first, second), reply(text("ok")))
+    runner = FakeRunner(rows((412,)))
+
+    trace = ask(client=client, runner=runner)
+
+    results = client.requests[1]["messages"][2]["content"]
+    assert trace.status == "answered"
+    assert len(runner.sql) == 1
+    assert [r["tool_use_id"] for r in results] == ["toolu_a", "toolu_b"]
+    assert results[1]["is_error"]

@@ -11,6 +11,7 @@ from uuid import uuid4
 
 from app.agent.proposals import Proposal
 from app.agent.trace import Trace
+from app.evals.clients import agent_client
 from app.evals.grade import close, falls_in, grade, numbers_in
 from app.evals.judge import Verdict, parse
 from app.evals.run import FAMILIES, load_cases
@@ -457,3 +458,13 @@ def test_parsing_the_judge_reply():
     assert v.outcome == "fail" and v.reason == "The answer says yes."
     assert parse("Maybe.", "claude-opus-5-5", Usage()).outcome == "error"
     assert parse("", "claude-opus-5-5", Usage()).outcome == "error"
+
+
+def test_an_openrouter_model_never_gets_the_anthropic_key(monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "anthropic-key")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "openrouter-key")
+    client = agent_client("moonshotai/kimi-k3.1-pro")
+
+    assert "anthropic-key" not in str(client.auth_headers)
+    assert client.base_url.host == "openrouter.ai"
+    assert agent_client("claude-sonnet-5-5").api_key == "anthropic-key"

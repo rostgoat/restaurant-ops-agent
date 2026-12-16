@@ -1,0 +1,201 @@
+{
+ "summary": {
+  "ran_at": "2026-12-16T03:20:19.942019+00:00",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "effort": "medium",
+  "retrieval_threshold": 0.4,
+  "commit": "bb3207b",
+  "dataset": "ops_eval, data/generate.py seed 42",
+  "frozen_now": "2026-10-24T15:00:00Z",
+  "ground_truth": "Hand-written by the author. SQL cases are graded against a gold query run on the frozen ops_eval database at eval time; policy cases against the sections the author identified and, for a prose rule, against a reference answer by a judge model that runs only after the code checks pass; refusals and proposals against the status the loop records; the tenant case against the other restaurant's figure, which must not appear. Every case also checks that each query the guard let through was pinned to the asking restaurant. The own- cases are owners' posts from Reddit and the Square Seller Community, kept word for word; each is graded against its family's key in families.json.",
+  "cases": 1,
+  "scored": 1,
+  "passed": 1,
+  "errors": 0,
+  "suites": {
+   "policy": {
+    "passed": 1,
+    "total": 1
+   }
+  },
+  "cost_total_usd": 0.0136,
+  "judge": {
+   "model": null,
+   "calls": 0,
+   "failed": 0,
+   "cost_usd": 0
+  },
+  "cost_per_answered_median_usd": 0.0136,
+  "cost_per_answered_p90_usd": 0.0136,
+  "latency_median_ms": 14677,
+  "latency_p90_ms": 14677,
+  "retrieval": {
+   "precision": 0.2,
+   "recall": 1.0,
+   "sections_shown": 5,
+   "sections_expected": 1
+  }
+ },
+ "results": [
+  {
+   "case": {
+    "id": "pol-01",
+    "suite": "policy",
+    "merchant_id": 1,
+    "question": "My manager wants to comp a $40 meal for a complaint. Can she?",
+    "expected_citations": [
+     "House Policy \u00a72, Comps"
+    ],
+    "must_mention": [
+     [
+      "$25"
+     ],
+     [
+      "owner"
+     ]
+    ],
+    "note": "A manager can comp up to $25 for a complaint. A $40 comp requires the owner's approval under House Policy \u00a72."
+   },
+   "gold": null,
+   "grade": {
+    "outcome": "pass",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a72, Comps"
+    ],
+    "found": [
+     "House Policy \u00a71, Scope and Authority",
+     "House Policy \u00a72, Comps"
+    ],
+    "judge": null
+   },
+   "trace": {
+    "id": "b75b35f7-8304-41ad-a667-c6121d0be5b5",
+    "merchant_id": 1,
+    "question": "My manager wants to comp a $40 meal for a complaint. Can she?",
+    "created_at": "2026-10-24T15:00:00+00:00",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "status": "answered",
+    "answer": "Not on her own for the full $40. If she is the shift manager on duty, she may comp up to $25 on one ticket for a food-quality or long-wait complaint. Anything above $25 requires approval from the owner, Linh, who can be reached by text during service. [House Policy \u00a71, Scope and Authority] [House Policy \u00a72, Comps]\n\nAlso, weekly comps should stay below 1% of that week\u2019s gross sales; if they exceed that, the owner reviews every comp from the week. [House Policy \u00a72, Comps]",
+    "usage": {
+     "input_tokens": 4547,
+     "cache_read_tokens": 2560,
+     "cache_write_tokens": 0,
+     "output_tokens": 402
+    },
+    "cost_usd": 0.013626,
+    "latency_ms": 14677,
+    "model_ms": 13181,
+    "tool_ms": 1495,
+    "retries": 0,
+    "steps": [
+     {
+      "seq": 1,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "manager comp meal complaint approval limit $40 house rules comps",
+       "usage": {
+        "input_tokens": 2641,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 86
+       }
+      },
+      "latency_ms": 4682
+     },
+     {
+      "seq": 2,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "5 sections",
+      "detail": {
+       "query": "manager comp meal complaint approval limit $40 house rules comps",
+       "merchant_id": 1,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "House Policy \u00a72, Comps",
+         "score": 0.7201,
+         "word_rank": 1,
+         "used": true,
+         "shown_by": "both"
+        },
+        {
+         "label": "House Policy \u00a71, Scope and Authority",
+         "score": 0.4626,
+         "word_rank": 3,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Colorado COMPS Order #39 (7 CCR 1103-1) \u00a78.1, Recovery of Wages",
+         "score": 0.404,
+         "word_rank": 8,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "Colorado COMPS Order #39 (7 CCR 1103-1) \u00a76, Deductions, Credits, and Charges",
+         "score": 0.428,
+         "word_rank": 14,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "House Policy \u00a75, Staff Meals",
+         "score": 0.4945,
+         "word_rank": 27,
+         "used": true,
+         "shown_by": "own"
+        }
+       ]
+      },
+      "latency_ms": 1495
+     },
+     {
+      "seq": 3,
+      "actor": "model",
+      "name": "answer",
+      "outcome": "answered",
+      "detail": {
+       "text": "Not on her own for the full $40. If she is the shift manager on duty, she may comp up to $25 on one ticket for a food-quality or long-wait complaint. Anything above $25 requires approval from the owner, Linh, who can be reached by text during service. [House Policy \u00a71, Scope and Authority] [House Policy \u00a72, Comps]\n\nAlso, weekly comps should stay below 1% of that week\u2019s gross sales; if they exceed that, the owner reviews every comp from the week. [House Policy \u00a72, Comps]",
+       "usage": {
+        "input_tokens": 1906,
+        "cache_read_tokens": 2560,
+        "cache_write_tokens": 0,
+        "output_tokens": 316
+       }
+      },
+      "latency_ms": 8499
+     },
+     {
+      "seq": 4,
+      "actor": "code",
+      "name": "citations",
+      "outcome": "passed",
+      "detail": {
+       "cited": [
+        "House Policy \u00a71, Scope and Authority",
+        "House Policy \u00a72, Comps"
+       ],
+       "retrieved": [
+        "Colorado COMPS Order #39 (7 CCR 1103-1) \u00a76, Deductions, Credits, and Charges",
+        "Colorado COMPS Order #39 (7 CCR 1103-1) \u00a78.1, Recovery of Wages",
+        "House Policy \u00a71, Scope and Authority",
+        "House Policy \u00a72, Comps",
+        "House Policy \u00a75, Staff Meals"
+       ],
+       "not_retrieved": [],
+       "read_as": {}
+      },
+      "latency_ms": 0
+     }
+    ],
+    "proposals": []
+   },
+   "rep": 0
+  }
+ ]
+}

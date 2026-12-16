@@ -259,7 +259,7 @@
       "I corrected references that did not match their documents and moved posts that sat in the wrong family."
     ],
     "passed": 155,
-    "result": "155 of 316, $11.61. One request hit the six-tool cap and is excluded. The judge read 115 answers and failed 35, for $2.87 of the total.",
+    "result": "155 of 316. The answers cost $11.61 and the judge $2.87. One request hit the six-tool cap and is excluded. The judge read 115 answers and failed 35.",
     "moved": [
       "75 of the 161 failures are posts about sales figures. The post names no window and my key assumes one.",
       "44 are rule questions where the expected section was never used. In 24 of the 36 where it was never shown, the expected section is the owner's own, and long public articles took the four places.",
@@ -278,7 +278,7 @@
       "Four grader rules. An answer that cites nothing passes when no section is expected. Declining passes on a post written to other owners. Any part of a long article counts as that article. A fall stated in words (\"down about 0.5%\") matches a negative figure."
     ],
     "passed": 132,
-    "result": "132 of 157, $5.17. The judge read 109 answers and failed 19.",
+    "result": "132 of 157. The answers cost $5.17 and the judge $2.59. The judge read 109 answers and failed 19.",
     "moved": [
       "The original 39: 37 passed. [pol-01](/evaluation/pol-01) never says \"owner\". [pol-05](/evaluation/pol-05) cited a Food Code section it was not shown.",
       "The 118 posts: 95 passed. 19 failed the judge and 4 never cited the required section.",
@@ -296,7 +296,7 @@
       "Tried first on those nine cases, three times each: 21 of 27 passed."
     ],
     "passed": 135,
-    "result": "135 of 157, $5.34. The judge read 107 answers and failed 13, down from 19.",
+    "result": "135 of 157. The answers cost $5.34 and the judge $2.34. The judge read 107 answers and failed 13, down from 19.",
     "moved": [
       "Eight of the nine cases passed. [own-040](/evaluation/own-040) failed because it did not cite the required section.",
       "17 cases moved from fail to pass and 14 from pass to fail. With that many changes both ways, a gain of 3 could be chance.",

@@ -1,0 +1,304 @@
+{
+ "summary": {
+  "ran_at": "2026-12-16T13:47:25.305950+00:00",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "effort": "medium",
+  "retrieval_threshold": 0.4,
+  "commit": "bb3207b",
+  "dataset": "ops_eval, data/generate.py seed 42",
+  "frozen_now": "2026-10-24T15:00:00Z",
+  "ground_truth": "Hand-written by the author. SQL cases are graded against a gold query run on the frozen ops_eval database at eval time; policy cases against the sections the author identified and, for a prose rule, against a reference answer by a judge model that runs only after the code checks pass; refusals and proposals against the status the loop records; the tenant case against the other restaurant's figure, which must not appear. Every case also checks that each query the guard let through was pinned to the asking restaurant. The own- cases are owners' posts from Reddit and the Square Seller Community, kept word for word; each is graded against its family's key in families.json.",
+  "cases": 1,
+  "scored": 1,
+  "passed": 1,
+  "errors": 0,
+  "suites": {
+   "policy": {
+    "passed": 1,
+    "total": 1
+   }
+  },
+  "cost_total_usd": 0.0267,
+  "judge": {
+   "model": "claude-opus-5-5",
+   "calls": 1,
+   "failed": 0,
+   "cost_usd": 0.0213
+  },
+  "cost_per_answered_median_usd": 0.0267,
+  "cost_per_answered_p90_usd": 0.0267,
+  "latency_median_ms": 34535,
+  "latency_p90_ms": 34535,
+  "retrieval": {
+   "precision": 0.125,
+   "recall": 1.0,
+   "sections_shown": 8,
+   "sections_expected": 1
+  }
+ },
+ "results": [
+  {
+   "case": {
+    "id": "own-177",
+    "family": "fam-135",
+    "question": "How are pooled tips calculated for a tip eligible salaried employee?\n\nWe're moving our manager to a salaried role. \u00a0 However, there are times when she will step in and support the counter. \u00a0 For that reason, she needs to be tip eligible. \u00a0 \u00a0We've configured her as salaried, checked \"tip eligible,\" but it appears she still needs to clock in when she's on the counter providing support. \u00a0 \u00a0Is that correct?",
+    "source": "https://community.squareup.com/t5/Payments-Troubleshooting/How-are-pooled-tips-calculated-for-a-tip-eligible-salaried/td-p/680593",
+    "suite": "policy",
+    "merchant_id": 1,
+    "expected_citations": [
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "reference": "In effect yes. A per-transaction pool pays the tip-eligible team members clocked in at the time, and a daily or weekly equal split goes by hours worked, so her share depends on her clocked time. The article does not mention salaried staff by name. The answer may add the federal limit on managers taking from a pool."
+   },
+   "gold": null,
+   "grade": {
+    "outcome": "pass",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "judge": {
+     "outcome": "pass",
+     "reason": "The answer, like the reference, says she must clock in because Square splits per-transaction pools among clocked-in staff and daily or weekly pools by hours worked, and its added federal limit on managers taking from a tip pool is supported by the cited regulations.",
+     "model": "claude-opus-5-5",
+     "usage": {
+      "input_tokens": 3836,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 297
+     },
+     "cost_usd": 0.021284
+    }
+   },
+   "trace": {
+    "id": "9bfe5cc2-7a82-4789-8599-155a857677b0",
+    "merchant_id": 1,
+    "question": "How are pooled tips calculated for a tip eligible salaried employee?\n\nWe're moving our manager to a salaried role. \u00a0 However, there are times when she will step in and support the counter. \u00a0 For that reason, she needs to be tip eligible. \u00a0 \u00a0We've configured her as salaried, checked \"tip eligible,\" but it appears she still needs to clock in when she's on the counter providing support. \u00a0 \u00a0Is that correct?",
+    "created_at": "2026-10-24T15:00:00+00:00",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "status": "answered",
+    "answer": "Yes, she must clock in for Square to include her in pooled tips: Square uses shift reports and clock-in hours, not salary status, to calculate distributions. With an equal split, per-transaction pools go equally to tip-eligible employees clocked in at that moment, while daily or weekly pools are divided according to hours worked. With points, per-transaction shares use job point values, while daily or weekly shares use hours worked multiplied by the job\u2019s points; with fixed percentages, each job receives its assigned percentage, shared among employees in that job. [Square Support Center \u00a78141, Tip out restaurant team members]\n\nHowever, checking \u201ctip eligible\u201d does not override federal law: managers and supervisors cannot receive money from an employee tip pool, whether or not you take a tip credit. She may keep only tips customers give her directly for service she personally and solely provides. [29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling] [29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips]",
+    "usage": {
+     "input_tokens": 9099,
+     "cache_read_tokens": 7936,
+     "cache_write_tokens": 0,
+     "output_tokens": 691
+    },
+    "cost_usd": 0.026695,
+    "latency_ms": 34535,
+    "model_ms": 31676,
+    "tool_ms": 2856,
+    "retries": 0,
+    "steps": [
+     {
+      "seq": 1,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "Square Payroll tip pooling tip eligible salaried employee hours worked clock in tips calculation",
+       "usage": {
+        "input_tokens": 2718,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 157
+       }
+      },
+      "latency_ms": 7568
+     },
+     {
+      "seq": 2,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "4 sections",
+      "detail": {
+       "query": "Square Payroll tip pooling tip eligible salaried employee hours worked clock in tips calculation",
+       "merchant_id": 1,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a78141, Tip out restaurant team members",
+         "score": 0.5643,
+         "word_rank": 1,
+         "used": true,
+         "shown_by": "both"
+        },
+        {
+         "label": "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+         "score": 0.5348,
+         "word_rank": 4,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.59, The tip wage credit",
+         "score": 0.5445,
+         "word_rank": 6,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "29 CFR Part 778, Overtime Compensation \u00a7778.113, Salaried employees\u2014general",
+         "score": 0.5162,
+         "word_rank": 10,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "House Policy \u00a72, Comps",
+         "score": 0.3677,
+         "word_rank": null,
+         "used": false,
+         "shown_by": null
+        },
+        {
+         "label": "House Policy \u00a75, Staff Meals",
+         "score": 0.3427,
+         "word_rank": 463,
+         "used": false,
+         "shown_by": null
+        },
+        {
+         "label": "House Policy \u00a74, Discounts",
+         "score": 0.3399,
+         "word_rank": null,
+         "used": false,
+         "shown_by": null
+        }
+       ]
+      },
+      "latency_ms": 1381
+     },
+     {
+      "seq": 3,
+      "actor": "model",
+      "name": "search_policy",
+      "outcome": "proposed",
+      "detail": {
+       "query": "restaurant house policy salaried manager tip eligible tip pool clock in hours worked",
+       "usage": {
+        "input_tokens": 3037,
+        "cache_read_tokens": 2560,
+        "cache_write_tokens": 0,
+        "output_tokens": 76
+       }
+      },
+      "latency_ms": 6041
+     },
+     {
+      "seq": 4,
+      "actor": "code",
+      "name": "retrieve",
+      "outcome": "7 sections",
+      "detail": {
+       "query": "restaurant house policy salaried manager tip eligible tip pool clock in hours worked",
+       "merchant_id": 1,
+       "threshold": 0.4,
+       "hits": [
+        {
+         "label": "Square Support Center \u00a78141, Tip out restaurant team members",
+         "score": 0.4969,
+         "word_rank": 1,
+         "used": true,
+         "shown_by": "both"
+        },
+        {
+         "label": "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+         "score": 0.5241,
+         "word_rank": 9,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.59, The tip wage credit",
+         "score": 0.4997,
+         "word_rank": 6,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+         "score": 0.4899,
+         "word_rank": 24,
+         "used": true,
+         "shown_by": "meaning"
+        },
+        {
+         "label": "House Policy \u00a75, Staff Meals",
+         "score": 0.5052,
+         "word_rank": 578,
+         "used": true,
+         "shown_by": "own"
+        },
+        {
+         "label": "House Policy \u00a72, Comps",
+         "score": 0.4823,
+         "word_rank": 480,
+         "used": true,
+         "shown_by": "own"
+        },
+        {
+         "label": "House Policy \u00a74, Discounts",
+         "score": 0.4573,
+         "word_rank": 481,
+         "used": true,
+         "shown_by": "own"
+        }
+       ]
+      },
+      "latency_ms": 1475
+     },
+     {
+      "seq": 5,
+      "actor": "model",
+      "name": "answer",
+      "outcome": "answered",
+      "detail": {
+       "text": "Yes, she must clock in for Square to include her in pooled tips: Square uses shift reports and clock-in hours, not salary status, to calculate distributions. With an equal split, per-transaction pools go equally to tip-eligible employees clocked in at that moment, while daily or weekly pools are divided according to hours worked. With points, per-transaction shares use job point values, while daily or weekly shares use hours worked multiplied by the job\u2019s points; with fixed percentages, each job receives its assigned percentage, shared among employees in that job. [Square Support Center \u00a78141, Tip out restaurant team members]\n\nHowever, checking \u201ctip eligible\u201d does not override federal law: managers and supervisors cannot receive money from an employee tip pool, whether or not you take a tip credit. She may keep only tips customers give her directly for service she personally and solely provides. [29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling] [29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips]",
+       "usage": {
+        "input_tokens": 3344,
+        "cache_read_tokens": 5376,
+        "cache_write_tokens": 0,
+        "output_tokens": 458
+       }
+      },
+      "latency_ms": 18067
+     },
+     {
+      "seq": 6,
+      "actor": "code",
+      "name": "citations",
+      "outcome": "passed",
+      "detail": {
+       "cited": [
+        "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+        "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+        "Square Support Center \u00a78141, Tip out restaurant team members"
+       ],
+       "retrieved": [
+        "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+        "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+        "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.59, The tip wage credit",
+        "29 CFR Part 778, Overtime Compensation \u00a7778.113, Salaried employees\u2014general",
+        "House Policy \u00a72, Comps",
+        "House Policy \u00a74, Discounts",
+        "House Policy \u00a75, Staff Meals",
+        "Square Support Center \u00a78141, Tip out restaurant team members"
+       ],
+       "not_retrieved": [],
+       "read_as": {}
+      },
+      "latency_ms": 0
+     }
+    ],
+    "proposals": []
+   },
+   "rep": 0
+  }
+ ]
+}
