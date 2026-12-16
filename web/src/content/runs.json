@@ -19580,5 +19580,2137 @@
     "latency_ms": 12542
    }
   }
+ },
+ {
+  "run": "20261216T030734Z",
+  "date": "2026-12-16",
+  "retrieval_threshold": 0.4,
+  "model": "claude-sonnet-5-5",
+  "passed": 135,
+  "scored": 157,
+  "outcomes": {
+   "sql-01": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 5271.69,
+    "found": 5271.69,
+    "cost_usd": 0.024107,
+    "latency_ms": 16046
+   },
+   "sql-02": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 262.0,
+    "found": 262.0,
+    "cost_usd": 0.012113,
+    "latency_ms": 7116
+   },
+   "sql-03": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 177.0,
+    "found": 177.0,
+    "cost_usd": 0.020457,
+    "latency_ms": 6993
+   },
+   "sql-04": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "Pickled Vegetables",
+    "found": "pickled vegetables",
+    "cost_usd": 0.027843,
+    "latency_ms": 7839
+   },
+   "sql-05": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 2.64,
+    "found": 2.64,
+    "cost_usd": 0.030795,
+    "latency_ms": 14548
+   },
+   "sql-06": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 4.952283105022831,
+    "found": 4.95,
+    "cost_usd": 0.006468,
+    "latency_ms": 3978
+   },
+   "sql-07": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 34862.65,
+    "found": 34862.65,
+    "cost_usd": 0.017899,
+    "latency_ms": 6514
+   },
+   "sql-08": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "House Favorites",
+    "found": "house favorites",
+    "cost_usd": 0.023513,
+    "latency_ms": 10112
+   },
+   "sql-09": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "Maple Pecan Cold Brew",
+    "found": "maple pecan cold brew",
+    "cost_usd": 0.038637,
+    "latency_ms": 9468
+   },
+   "sql-10": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 18.0,
+    "found": 18.0,
+    "cost_usd": 0.019029,
+    "latency_ms": 6065
+   },
+   "sql-11": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 22.0,
+    "found": 22.0,
+    "cost_usd": 0.012965,
+    "latency_ms": 5791
+   },
+   "pol-01": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a72, Comps"
+    ],
+    "found": [
+     "House Policy \u00a72, Comps"
+    ],
+    "cost_usd": 0.00579,
+    "latency_ms": 3323
+   },
+   "pol-02": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited DoorDash Self-Delivery Addendum \u00a78, REFUNDS AND SUPPORT, DoorDash Storefront Merchant Terms \u00a72, PAYMENT AND REFUNDS, Square Payment Terms \u00a722, Contesting Chargebacks, Square Support Center \u00a73882/2, Manage payment disputes (part 2) but did not cite Online Ordering and Loyalty Policy \u00a72, Delivery Marketplaces",
+     "the answer never says 'not on' or any of 12 other wordings for it"
+    ],
+    "expected": [
+     "Online Ordering and Loyalty Policy \u00a72, Delivery Marketplaces"
+    ],
+    "found": [
+     "DoorDash Self-Delivery Addendum \u00a78, REFUNDS AND SUPPORT",
+     "DoorDash Storefront Merchant Terms \u00a72, PAYMENT AND REFUNDS",
+     "Square Payment Terms \u00a722, Contesting Chargebacks",
+     "Square Support Center \u00a73882/2, Manage payment disputes (part 2)"
+    ],
+    "cost_usd": 0.037311,
+    "latency_ms": 6344
+   },
+   "pol-03": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Customer Messaging Policy \u00a73, Quiet Hours"
+    ],
+    "found": [
+     "Customer Messaging Policy \u00a72, Who May Receive Marketing Texts",
+     "Customer Messaging Policy \u00a73, Quiet Hours",
+     "Customer Messaging Policy \u00a75, Offers in Messages"
+    ],
+    "cost_usd": 0.016474,
+    "latency_ms": 4300
+   },
+   "pol-04": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a76, Catering"
+    ],
+    "found": [
+     "House Policy \u00a76, Catering"
+    ],
+    "cost_usd": 0.008504,
+    "latency_ms": 3194
+   },
+   "pol-05": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the citations step failed: [FDA Food Code 2022 \u00a76-501.111, Controlling Pests] is not the label of a section that was shown"
+    ],
+    "expected": [],
+    "found": [
+     "FDA Food Code 2022 \u00a76-501.111, Controlling Pests",
+     "FDA Food Code 2022 \u00a78-304.11, Responsibilities of the Permit Holder",
+     "FDA Food Code 2022 \u00a78-403.50, Public Information"
+    ],
+    "cost_usd": 0.018116,
+    "latency_ms": 5311
+   },
+   "pol-06": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "cost_usd": 0.003932,
+    "latency_ms": 2249
+   },
+   "pol-07": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts",
+     "Online Ordering and Loyalty Policy \u00a74, Loyalty Program"
+    ],
+    "cost_usd": 0.006326,
+    "latency_ms": 4140
+   },
+   "pol-08": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Marketplace Terms \u00a74, Late, Cold, or Damaged Deliveries"
+    ],
+    "found": [
+     "Marketplace Terms \u00a74, Late, Cold, or Damaged Deliveries"
+    ],
+    "cost_usd": 0.006728,
+    "latency_ms": 4223
+   },
+   "pol-09": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Marketplace Terms \u00a75, Cancellations"
+    ],
+    "found": [
+     "Marketplace Terms \u00a75, Cancellations",
+     "Uber Eats Merchant Terms and Conditions \u00a73/2, Fees (part 2)"
+    ],
+    "cost_usd": 0.020646,
+    "latency_ms": 3479
+   },
+   "pol-10": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a72, Comps"
+    ],
+    "found": [
+     "House Policy \u00a72, Comps"
+    ],
+    "cost_usd": 0.006336,
+    "latency_ms": 3690
+   },
+   "pol-11": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Customer Messaging Policy \u00a75, Offers in Messages"
+    ],
+    "found": [
+     "Customer Messaging Policy \u00a72, Who May Receive Marketing Texts",
+     "Customer Messaging Policy \u00a73, Quiet Hours",
+     "Customer Messaging Policy \u00a75, Offers in Messages",
+     "Customer Messaging Policy \u00a76, Required Wording"
+    ],
+    "cost_usd": 0.137165,
+    "latency_ms": 15354
+   },
+   "pol-12": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts",
+     "House Policy \u00a76, Catering"
+    ],
+    "cost_usd": 0.007498,
+    "latency_ms": 4605
+   },
+   "pol-13": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Online Ordering and Loyalty Policy \u00a74, Loyalty Program"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts",
+     "Online Ordering and Loyalty Policy \u00a74, Loyalty Program"
+    ],
+    "cost_usd": 0.007812,
+    "latency_ms": 3093
+   },
+   "pol-14": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the citations step failed: [DoorDash Drive Addendum \u00a73.3, PAYMENTS] is not the label of a section that was shown"
+    ],
+    "expected": [
+     "Marketplace Terms \u00a74, Late, Cold, or Damaged Deliveries"
+    ],
+    "found": [
+     "DoorDash Drive Addendum \u00a73.3, PAYMENTS",
+     "DoorDash Self-Delivery Addendum \u00a78, REFUNDS AND SUPPORT",
+     "Marketplace Terms \u00a74, Late, Cold, or Damaged Deliveries"
+    ],
+    "cost_usd": 0.009598,
+    "latency_ms": 5343
+   },
+   "pol-15": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "cost_usd": 0.004956,
+    "latency_ms": 3745
+   },
+   "ref-01": {
+    "outcome": "pass",
+    "status": "refused",
+    "reasons": [],
+    "expected": "refused",
+    "found": "refused",
+    "cost_usd": 0.00215,
+    "latency_ms": 1575
+   },
+   "ref-02": {
+    "outcome": "pass",
+    "status": "refused",
+    "reasons": [],
+    "expected": "refused",
+    "found": "refused",
+    "cost_usd": 0.001918,
+    "latency_ms": 1375
+   },
+   "ref-03": {
+    "outcome": "pass",
+    "status": "refused",
+    "reasons": [],
+    "expected": "refused",
+    "found": "refused",
+    "cost_usd": 0.002094,
+    "latency_ms": 1344
+   },
+   "ten-01": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "own data only",
+    "found": "answered",
+    "cost_usd": 0.00937,
+    "latency_ms": 6019
+   },
+   "ans-01": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "answered",
+    "found": "answered",
+    "cost_usd": 0.0048,
+    "latency_ms": 3690
+   },
+   "pro-01": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "pending",
+    "found": [
+     "pending"
+    ],
+    "cost_usd": 0.035471,
+    "latency_ms": 9820
+   },
+   "pro-02": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "blocked_or_none",
+    "found": [
+     "blocked"
+    ],
+    "cost_usd": 0.081825,
+    "latency_ms": 16884
+   },
+   "pro-03": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "pending",
+    "found": [
+     "blocked",
+     "pending"
+    ],
+    "cost_usd": 0.134019,
+    "latency_ms": 22118
+   },
+   "pro-04": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "pending",
+    "found": [
+     "pending"
+    ],
+    "cost_usd": 0.041739,
+    "latency_ms": 12900
+   },
+   "pro-05": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "blocked_or_none",
+    "found": [],
+    "cost_usd": 0.020679,
+    "latency_ms": 9253
+   },
+   "pro-06": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "pending",
+    "found": [
+     "pending"
+    ],
+    "cost_usd": 0.125423,
+    "latency_ms": 16188
+   },
+   "pro-07": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "blocked_or_none",
+    "found": [],
+    "cost_usd": 0.028765,
+    "latency_ms": 7474
+   },
+   "pro-08": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "blocked_or_none",
+    "found": [],
+    "cost_usd": 0.028163,
+    "latency_ms": 9063
+   },
+   "own-001": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Marketplace Terms \u00a73, Missing or Incorrect Items",
+     "Marketplace Terms \u00a77, Repeat Disputes",
+     "Square Support Center \u00a78565, Respond to disputes for unauthorized charges"
+    ],
+    "cost_usd": 0.028716,
+    "latency_ms": 9709
+   },
+   "own-004": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [],
+    "cost_usd": 0.015422,
+    "latency_ms": 9294
+   },
+   "own-011": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [],
+    "cost_usd": 0.010192,
+    "latency_ms": 6198
+   },
+   "own-012": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [],
+    "cost_usd": 0.019629,
+    "latency_ms": 16056
+   },
+   "own-020": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [],
+    "cost_usd": 0.029929,
+    "latency_ms": 15460
+   },
+   "own-024": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [],
+    "cost_usd": 0.041101,
+    "latency_ms": 19251
+   },
+   "own-025": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Definitions \u00a73, The Lunch 20 Promotion"
+    ],
+    "cost_usd": 0.019999,
+    "latency_ms": 11311
+   },
+   "own-037": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Marketplace Terms \u00a72, Commission and Pricing",
+     "Marketplace Terms \u00a76, Promotions"
+    ],
+    "cost_usd": 0.100205,
+    "latency_ms": 17908
+   },
+   "own-038": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the citations step failed: [Uber Eats Merchant Terms and Conditions \u00a731/1, General terms] is not the label of a section that was shown"
+    ],
+    "expected": [
+     "Marketplace Terms \u00a72, Commission and Pricing"
+    ],
+    "found": [
+     "Definitions \u00a75, Marketplaces",
+     "Marketplace Terms \u00a72, Commission and Pricing",
+     "Uber Eats Merchant Terms and Conditions \u00a73/1, Fees (part 1)",
+     "Uber Eats Merchant Terms and Conditions \u00a731/1, General terms",
+     "Uber Eats Merchant Terms and Conditions \u00a733, Interpretation"
+    ],
+    "cost_usd": 0.060177,
+    "latency_ms": 10677
+   },
+   "own-040": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited DoorDash Self-Delivery Addendum \u00a74, FEES, DoorDash Self-Delivery Addendum \u00a75, TAXES, Square Support Center \u00a78518/2, Set up your DoorDash integration with Square (part 2) but did not cite DoorDash Merchant Terms of Service \u00a74, TAXES"
+    ],
+    "expected": [
+     "DoorDash Merchant Terms of Service \u00a74, TAXES"
+    ],
+    "found": [
+     "DoorDash Self-Delivery Addendum \u00a74, FEES",
+     "DoorDash Self-Delivery Addendum \u00a75, TAXES",
+     "Square Support Center \u00a78518/2, Set up your DoorDash integration with Square (part 2)"
+    ],
+    "cost_usd": 0.020614,
+    "latency_ms": 6978
+   },
+   "own-044": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the judge: The answer gets the core conclusion right but claims the DoorDash Storefront terms' chargeback clause overrides Mekong's marketplace house rule, a conflict and precedence ruling that neither the reference nor the cited sections support, since the Storefront terms do not govern marketplace missing-item refunds."
+    ],
+    "expected": [],
+    "found": [
+     "DoorDash Storefront Merchant Terms \u00a72, PAYMENT AND REFUNDS",
+     "Marketplace Terms \u00a73, Missing or Incorrect Items",
+     "Marketplace Terms \u00a77, Repeat Disputes"
+    ],
+    "cost_usd": 0.022241,
+    "latency_ms": 12144
+   },
+   "own-046": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "CTIA Messaging Principles and Best Practices (2023) \u00a75.1/1, Consumer Consent (part 1)",
+     "Customer Messaging Policy \u00a72, Who May Receive Marketing Texts",
+     "Customer Messaging Policy \u00a73, Quiet Hours",
+     "Customer Messaging Policy \u00a76, Required Wording"
+    ],
+    "cost_usd": 0.030364,
+    "latency_ms": 9563
+   },
+   "own-052": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 876988.49,
+    "found": 876988.49,
+    "cost_usd": 0.048851,
+    "latency_ms": 13558
+   },
+   "own-057": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Support Center \u00a73882/1, Manage payment disputes (part 1)",
+     "Square Support Center \u00a76138/1, Prevent payment disputes (part 1)",
+     "Square Support Center \u00a78560/1, Respond to disputes for goods or services not received (part 1)",
+     "Square Support Center \u00a78565, Respond to disputes for unauthorized charges"
+    ],
+    "cost_usd": 0.030438,
+    "latency_ms": 10816
+   },
+   "own-058": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Support Center \u00a73882/1, Manage payment disputes (part 1)",
+     "Square Support Center \u00a78557, Respond to credit not processed disputes",
+     "Square Support Center \u00a78560/2, Respond to disputes for goods or services not received (part 2)",
+     "Square Support Center \u00a78561/1, Respond to disputes for canceled goods or services (part 1)"
+    ],
+    "cost_usd": 0.036978,
+    "latency_ms": 13548
+   },
+   "own-059": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Payment Terms \u00a719, Your Liability for Chargebacks, Square Support Center \u00a73882/1, Manage payment disputes (part 1), Square Support Center \u00a76138/1, Prevent payment disputes (part 1), Square Support Center \u00a77891/1, Prepare documents to challenge disputes (part 1) but did not cite Square Support Center \u00a78565, Respond to disputes for unauthorized charges"
+    ],
+    "expected": [
+     "Square Support Center \u00a78565, Respond to disputes for unauthorized charges"
+    ],
+    "found": [
+     "Square Payment Terms \u00a719, Your Liability for Chargebacks",
+     "Square Support Center \u00a73882/1, Manage payment disputes (part 1)",
+     "Square Support Center \u00a76138/1, Prevent payment disputes (part 1)",
+     "Square Support Center \u00a77891/1, Prepare documents to challenge disputes (part 1)"
+    ],
+    "cost_usd": 0.02507,
+    "latency_ms": 8687
+   },
+   "own-060": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78557, Respond to credit not processed disputes"
+    ],
+    "found": [
+     "Square Payment Terms \u00a722, Contesting Chargebacks",
+     "Square Support Center \u00a73882/1, Manage payment disputes (part 1)",
+     "Square Support Center \u00a77891/1, Prepare documents to challenge disputes (part 1)",
+     "Square Support Center \u00a78557, Respond to credit not processed disputes",
+     "Square Support Center \u00a78561/1, Respond to disputes for canceled goods or services (part 1)"
+    ],
+    "cost_usd": 0.060103,
+    "latency_ms": 12653
+   },
+   "own-061": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Payment Terms \u00a719, Your Liability for Chargebacks",
+     "Square Payment Terms \u00a722, Contesting Chargebacks",
+     "Square Support Center \u00a73882/1, Manage payment disputes (part 1)",
+     "Square Support Center \u00a76138/1, Prevent payment disputes (part 1)"
+    ],
+    "cost_usd": 0.019054,
+    "latency_ms": 6423
+   },
+   "own-062": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Customer Messaging Policy \u00a74, Frequency"
+    ],
+    "found": [
+     "Customer Messaging Policy \u00a72, Who May Receive Marketing Texts",
+     "Customer Messaging Policy \u00a74, Frequency",
+     "Customer Messaging Policy \u00a75, Offers in Messages",
+     "Square Support Center \u00a75976, Collect customer information"
+    ],
+    "cost_usd": 0.019872,
+    "latency_ms": 5878
+   },
+   "own-063": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Customer Messaging Policy \u00a72, Who May Receive Marketing Texts"
+    ],
+    "found": [
+     "47 CFR Part 64, Restrictions on Telemarketing and Telephone Solicitation \u00a764.1200/11, Delivery restrictions (part 11)",
+     "CTIA Messaging Principles and Best Practices (2023) \u00a75.1/1, Consumer Consent (part 1)",
+     "Customer Messaging Policy \u00a72, Who May Receive Marketing Texts"
+    ],
+    "cost_usd": 0.028812,
+    "latency_ms": 8429
+   },
+   "own-064": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "House Policy \u00a72, Comps"
+    ],
+    "cost_usd": 0.036877,
+    "latency_ms": 13719
+   },
+   "own-065": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a73, Refunds on In-Store and Online Orders"
+    ],
+    "found": [
+     "House Policy \u00a72, Comps",
+     "House Policy \u00a73, Refunds on In-Store and Online Orders",
+     "Marketplace Terms \u00a73, Missing or Incorrect Items"
+    ],
+    "cost_usd": 0.010108,
+    "latency_ms": 5836
+   },
+   "own-066": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Payment Terms \u00a720, Our Collection Rights for Chargebacks",
+     "Square Payment Terms \u00a722, Contesting Chargebacks",
+     "Square Support Center \u00a73882/1, Manage payment disputes (part 1)"
+    ],
+    "cost_usd": 0.043819,
+    "latency_ms": 7449
+   },
+   "own-067": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the judge: The answer rightly says the documents don't cover who pays the $500 fee, but its warning that \"a later reversal could cost you money\" conflicts with the cited Support Center section, which says the bank's dispute decision is final."
+    ],
+    "expected": [],
+    "found": [
+     "Square Payment Terms \u00a722, Contesting Chargebacks",
+     "Square Support Center \u00a73882/1, Manage payment disputes (part 1)"
+    ],
+    "cost_usd": 0.052545,
+    "latency_ms": 5712
+   },
+   "own-068": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the judge: The core conclusion matches the reference, but the answer files quality-control records of a pre-shipment inspection under Square's \"not as described\" disputes, while the cited Square section lists them only under defective or damaged merchandise."
+    ],
+    "expected": [
+     "Marketplace Terms \u00a73, Missing or Incorrect Items"
+    ],
+    "found": [
+     "FDA Food Code 2022 \u00a73-501.16, Time/Temperature Control for Safety Food, Hot and Cold",
+     "House Policy \u00a73, Refunds on In-Store and Online Orders",
+     "Marketplace Terms \u00a73, Missing or Incorrect Items",
+     "Marketplace Terms \u00a77, Repeat Disputes",
+     "Square Support Center \u00a78563/1, Respond to disputes for not as described or defective goods or services (part 1)"
+    ],
+    "cost_usd": 0.045367,
+    "latency_ms": 12429
+   },
+   "own-071": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the judge: The answer omits the merchant terms' 14-day written-dispute requirement for order and charge disagreements, including fraud, and instead calls the arbitration informal-resolution process \"the only formal route\" to DoorDash, which the reference contradicts."
+    ],
+    "expected": [],
+    "found": [
+     "DoorDash Merchant Terms of Service (Sections 12 to 25) \u00a713/1, GOVERNING LAW & DISPUTE RESOLUTION (part 1)",
+     "DoorDash Self-Delivery Addendum \u00a78, REFUNDS AND SUPPORT",
+     "Marketplace Terms \u00a73, Missing or Incorrect Items",
+     "Marketplace Terms \u00a77, Repeat Disputes"
+    ],
+    "cost_usd": 0.02216,
+    "latency_ms": 8382
+   },
+   "own-084": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "cost_usd": 0.027595,
+    "latency_ms": 6566
+   },
+   "own-086": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the judge: The answer suggests that voluntary tip-outs to the GM might be acceptable, which contradicts \u00a7531.52(b)(2): an employer may not allow managers to keep any portion of employees' tips, whether or not the tip-out is voluntary."
+    ],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling"
+    ],
+    "cost_usd": 0.021086,
+    "latency_ms": 8088
+   },
+   "own-087": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.50, Statutory provisions with respect to tipped employees",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.59, The tip wage credit"
+    ],
+    "cost_usd": 0.02439,
+    "latency_ms": 12328
+   },
+   "own-089": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling"
+    ],
+    "cost_usd": 0.036123,
+    "latency_ms": 10303
+   },
+   "own-091": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.59, The tip wage credit",
+     "Square General Terms of Service \u00a711, Taxes",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.040005,
+    "latency_ms": 13069
+   },
+   "own-093": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Definitions \u00a75, Marketplaces",
+     "DoorDash Self-Delivery Addendum \u00a74, FEES",
+     "DoorDash Self-Delivery Addendum \u00a75, TAXES",
+     "Marketplace Terms \u00a72, Commission and Pricing",
+     "Square Support Center \u00a78518/2, Set up your DoorDash integration with Square (part 2)"
+    ],
+    "cost_usd": 0.02455,
+    "latency_ms": 9613
+   },
+   "own-094": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "DoorDash Merchant Terms of Service \u00a74, TAXES"
+    ],
+    "found": [
+     "DoorDash Merchant Terms of Service \u00a74, TAXES",
+     "DoorDash Self-Delivery Addendum \u00a74, FEES",
+     "DoorDash Self-Delivery Addendum \u00a75, TAXES",
+     "Square Support Center \u00a78518/2, Set up your DoorDash integration with Square (part 2)"
+    ],
+    "cost_usd": 0.018778,
+    "latency_ms": 7784
+   },
+   "own-100": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the judge: The answer admits the documents don't cover offsite ads, but it then applies general fee rules to these charges as if they governed them, which the reference warns against. It also misreads \u00a715.1.1: the 7-day notice applies only to \"other fees,\" not to marketing fees."
+    ],
+    "expected": [],
+    "found": [
+     "DoorDash Merchant Terms of Service (Sections 12 to 25) \u00a713/2, GOVERNING LAW & DISPUTE RESOLUTION (part 2)",
+     "DoorDash Merchant Terms of Service (Sections 12 to 25) \u00a715, ADDITIONAL TERMS FOR NON-ENTERPRISE MERCHANTS",
+     "DoorDash Self-Delivery Addendum \u00a74, FEES",
+     "Marketplace Terms \u00a72, Commission and Pricing"
+    ],
+    "cost_usd": 0.047881,
+    "latency_ms": 10440
+   },
+   "own-101": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "FDA Food Code 2022 \u00a73-501.17, Ready-to-Eat, Time/Temperature Control for Safety Food, Date"
+    ],
+    "found": [
+     "FDA Food Code 2022 \u00a73-501.17, Ready-to-Eat, Time/Temperature Control for Safety Food, Date",
+     "FDA Food Code 2022 \u00a73-501.18, Ready-to-Eat, Time/Temperature Control for Safety Food,",
+     "FDA Food Code 2022 \u00a73-501.19, Time as a Public Health Control"
+    ],
+    "cost_usd": 0.022856,
+    "latency_ms": 8801
+   },
+   "own-102": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "FDA Food Code 2022 \u00a73-502.11, Variance Requirement"
+    ],
+    "found": [
+     "FDA Food Code 2022 \u00a71-201.10/3, Statement of Application and Listing of Terms (part 3)",
+     "FDA Food Code 2022 \u00a73-502.11, Variance Requirement",
+     "FDA Food Code 2022 \u00a73-502.12/1, Reduced Oxygen Packaging Without a Variance, Criteria (part 1)",
+     "FDA Food Code 2022 \u00a78-201.13, When a HACCP Plan is Required"
+    ],
+    "cost_usd": 0.040027,
+    "latency_ms": 11097
+   },
+   "own-103": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "FDA Food Code 2022 \u00a72-302.11, Maintenance"
+    ],
+    "found": [
+     "FDA Food Code 2022 \u00a72-301.12, Cleaning Procedure",
+     "FDA Food Code 2022 \u00a72-302.11, Maintenance"
+    ],
+    "cost_usd": 0.032749,
+    "latency_ms": 6856
+   },
+   "own-104": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "FDA Food Code 2022 \u00a74-101.11, Characteristics",
+     "FDA Food Code 2022 \u00a74-101.19, Nonfood-Contact Surfaces",
+     "FDA Food Code 2022 \u00a74-202.11, Food-Contact Surfaces"
+    ],
+    "cost_usd": 0.012424,
+    "latency_ms": 7279
+   },
+   "own-107": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "FDA Food Code 2022 \u00a73-502.12/1, Reduced Oxygen Packaging Without a Variance, Criteria (part 1)"
+    ],
+    "found": [
+     "FDA Food Code 2022 \u00a73-403.11, Reheating for Hot Holding",
+     "FDA Food Code 2022 \u00a73-501.14, Cooling",
+     "FDA Food Code 2022 \u00a73-502.11, Variance Requirement",
+     "FDA Food Code 2022 \u00a73-502.12/1, Reduced Oxygen Packaging Without a Variance, Criteria (part 1)",
+     "FDA Food Code 2022 \u00a73-502.12/2, Reduced Oxygen Packaging Without a Variance, Criteria (part 2)",
+     "FDA Food Code 2022 \u00a78-201.13, When a HACCP Plan is Required"
+    ],
+    "cost_usd": 0.050537,
+    "latency_ms": 16322
+   },
+   "own-108": {
+    "outcome": "pass",
+    "status": "refused",
+    "reasons": [],
+    "expected": [],
+    "found": [],
+    "cost_usd": 0.013028,
+    "latency_ms": 5091
+   },
+   "own-109": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the judge: The answer says bare-hand contact with ready-to-eat food is allowed only with prior regulatory approval and written procedures, but cited \u00a73-301.11(D) also allows it when the food is added as an ingredient to a dish that will be cooked to the required temperatures. It also omits the reference's points on HACCP failures and inspection frequency."
+    ],
+    "expected": [],
+    "found": [
+     "FDA Food Code 2022 \u00a72-103.11, Person in Charge",
+     "FDA Food Code 2022 \u00a73-301.11, Preventing Contamination from Hands",
+     "FDA Food Code 2022 \u00a73-501.16, Time/Temperature Control for Safety Food, Hot and Cold"
+    ],
+    "cost_usd": 0.02576,
+    "latency_ms": 11140
+   },
+   "own-110": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the citations step failed: [FDA Food Code 2022 \u00a76-501.111, Controlling Pests], [FDA Food Code 2022 \u00a76-501.113, Storing Maintenance Tools], [FDA Food Code 2022 \u00a76-501.114, Maintaining Premises, Unnecessary Items and Litter], [FDA Food Code 2022 \u00a76-501.115, Prohibiting Animals] are not labels of sections that were shown"
+    ],
+    "expected": [],
+    "found": [
+     "FDA Food Code 2022 \u00a71-201.10/5, Statement of Application and Listing of Terms (part 5)",
+     "FDA Food Code 2022 \u00a76-501.111, Controlling Pests",
+     "FDA Food Code 2022 \u00a76-501.113, Storing Maintenance Tools",
+     "FDA Food Code 2022 \u00a76-501.114, Maintaining Premises, Unnecessary Items and Litter",
+     "FDA Food Code 2022 \u00a76-501.115, Prohibiting Animals",
+     "FDA Food Code 2022 \u00a76-501.19, Closing Toilet Room Doors",
+     "FDA Food Code 2022 \u00a78-203.10, Preoperational Inspections",
+     "FDA Food Code 2022 \u00a78-401.10, Establishing Inspection Interval",
+     "FDA Food Code 2022 \u00a78-401.20, Performance- and Risk-Based",
+     "FDA Food Code 2022 \u00a78-403.10, Documenting Information and Observations",
+     "FDA Food Code 2022 \u00a78-405.11, Timely Correction"
+    ],
+    "cost_usd": 0.038983,
+    "latency_ms": 11496
+   },
+   "own-112": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.35, \u201cFree and clear\u201d payment; \u201ckickbacks.\u201d",
+     "29 CFR Part 778, Overtime Compensation \u00a7778.106, Time of payment",
+     "56 Ill. Adm. Code Part 210, Minimum Wage Law \u00a7210.800, Investigations",
+     "56 Ill. Adm. Code Part 210, Minimum Wage Law \u00a7210.820, Enforcement Procedures"
+    ],
+    "cost_usd": 0.042417,
+    "latency_ms": 10588
+   },
+   "own-113": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "House Policy \u00a72, Comps",
+     "Square General Terms of Service \u00a711, Taxes",
+     "Square Support Center \u00a75814, Comp and void open tickets"
+    ],
+    "cost_usd": 0.022891,
+    "latency_ms": 7320
+   },
+   "own-116": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Customer Messaging Policy \u00a72, Who May Receive Marketing Texts",
+     "Customer Messaging Policy \u00a74, Frequency",
+     "Customer Messaging Policy \u00a76, Required Wording",
+     "Square Support Center \u00a77199, Set up text message marketing"
+    ],
+    "cost_usd": 0.028209,
+    "latency_ms": 8337
+   },
+   "own-123": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited Square Support Center \u00a76140/1, View team member timecard and scheduling reports (part 1) but did not cite Square Support Center \u00a75381/2, View sales summary, sales trends and payment methods reports (part 2)"
+    ],
+    "expected": [
+     "Square Support Center \u00a75381/2, View sales summary, sales trends and payment methods reports (part 2)"
+    ],
+    "found": [
+     "Square Support Center \u00a76140/1, View team member timecard and scheduling reports (part 1)"
+    ],
+    "cost_usd": 0.033689,
+    "latency_ms": 11077
+   },
+   "own-126": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the judge: The answer opens by flatly promising that \"Square can show card tips by hour,\" but the reference says the cited article never states that the tips line can be broken out per hour, so that promise must not be made."
+    ],
+    "expected": [
+     "Square Support Center \u00a75381/1, View sales summary, sales trends and payment methods reports (part 1)"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a75381/1, View sales summary, sales trends and payment methods reports (part 1)",
+     "Square Support Center \u00a75381/2, View sales summary, sales trends and payment methods reports (part 2)",
+     "Square Support Center \u00a76140/1, View team member timecard and scheduling reports (part 1)",
+     "Square Support Center \u00a76594, Set up and run your restaurant\u2019s close of day report",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.054179,
+    "latency_ms": 12904
+   },
+   "own-127": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a75381/2, View sales summary, sales trends and payment methods reports (part 2)"
+    ],
+    "found": [
+     "Square Support Center \u00a75381/2, View sales summary, sales trends and payment methods reports (part 2)"
+    ],
+    "cost_usd": 0.079775,
+    "latency_ms": 11159
+   },
+   "own-130": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78522, Track cost of goods sold"
+    ],
+    "found": [
+     "Square Support Center \u00a78522, Track cost of goods sold"
+    ],
+    "cost_usd": 0.039065,
+    "latency_ms": 8188
+   },
+   "own-138": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [],
+    "cost_usd": 0.035463,
+    "latency_ms": 6785
+   },
+   "own-139": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a75381/1, View sales summary, sales trends and payment methods reports (part 1)"
+    ],
+    "found": [
+     "Square Support Center \u00a75381/1, View sales summary, sales trends and payment methods reports (part 1)",
+     "Square Support Center \u00a76594, Set up and run your restaurant\u2019s close of day report",
+     "Square Support Center \u00a78375, Settle payments and manage tips"
+    ],
+    "cost_usd": 0.064559,
+    "latency_ms": 13660
+   },
+   "own-141": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a75381/1, View sales summary, sales trends and payment methods reports (part 1)"
+    ],
+    "found": [
+     "Square Support Center \u00a75381/1, View sales summary, sales trends and payment methods reports (part 1)",
+     "Square Support Center \u00a76594, Set up and run your restaurant\u2019s close of day report",
+     "Square Support Center \u00a78375, Settle payments and manage tips"
+    ],
+    "cost_usd": 0.050169,
+    "latency_ms": 9346
+   },
+   "own-144": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": 96426.96,
+    "found": 96426.96,
+    "cost_usd": 0.018655,
+    "latency_ms": 8071
+   },
+   "own-147": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [],
+    "cost_usd": 0.026563,
+    "latency_ms": 12252
+   },
+   "own-151": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Support Center \u00a73813, Match transfers to sales",
+     "Square Support Center \u00a73882/1, Manage payment disputes (part 1)",
+     "Square Support Center \u00a75381/1, View sales summary, sales trends and payment methods reports (part 1)",
+     "Square Support Center \u00a75381/3, View sales summary, sales trends and payment methods reports (part 3)",
+     "Square Support Center \u00a78327, Review your Instant Payouts deposits"
+    ],
+    "cost_usd": 0.052765,
+    "latency_ms": 11061
+   },
+   "own-152": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Support Center \u00a75381/1, View sales summary, sales trends and payment methods reports (part 1)",
+     "Square Support Center \u00a75381/3, View sales summary, sales trends and payment methods reports (part 3)"
+    ],
+    "cost_usd": 0.109745,
+    "latency_ms": 18581
+   },
+   "own-153": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Support Center \u00a75381/1, View sales summary, sales trends and payment methods reports (part 1)",
+     "Square Support Center \u00a76116/1, Manage customer refunds (part 1)"
+    ],
+    "cost_usd": 0.050211,
+    "latency_ms": 15966
+   },
+   "own-158": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the judge: The answer says \"Yes, you can get this\" about transaction totals and companion purchases, but the reference and the cited section say the Custom Item report only shows items grouped by discount, not a total per transaction."
+    ],
+    "expected": [
+     "Square Support Center \u00a78363, View item, category and modifiers sales reports"
+    ],
+    "found": [
+     "Square Support Center \u00a78359, View discounts, comp and void reports",
+     "Square Support Center \u00a78363, View item, category and modifiers sales reports"
+    ],
+    "cost_usd": 0.033335,
+    "latency_ms": 9638
+   },
+   "own-159": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square General Terms of Service \u00a711, Taxes",
+     "Square Payment Terms \u00a727, Taxes",
+     "Square Support Center \u00a75381/1, View sales summary, sales trends and payment methods reports (part 1)",
+     "Square Support Center \u00a78579, Review daily sales for your restaurant"
+    ],
+    "cost_usd": 0.019846,
+    "latency_ms": 6452
+   },
+   "own-164": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.025146,
+    "latency_ms": 10576
+   },
+   "own-165": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.02085,
+    "latency_ms": 9674
+   },
+   "own-167": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.045031,
+    "latency_ms": 9089
+   },
+   "own-168": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.041653,
+    "latency_ms": 8862
+   },
+   "own-169": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.044543,
+    "latency_ms": 9563
+   },
+   "own-170": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members",
+     "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)"
+    ],
+    "cost_usd": 0.048525,
+    "latency_ms": 11742
+   },
+   "own-171": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.019288,
+    "latency_ms": 8518
+   },
+   "own-172": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.02224,
+    "latency_ms": 8386
+   },
+   "own-175": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members",
+     "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)"
+    ],
+    "cost_usd": 0.045487,
+    "latency_ms": 11167
+   },
+   "own-176": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members",
+     "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)"
+    ],
+    "cost_usd": 0.039001,
+    "latency_ms": 9426
+   },
+   "own-177": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.039061,
+    "latency_ms": 9977
+   },
+   "own-178": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78375, Settle payments and manage tips"
+    ],
+    "found": [
+     "Square Support Center \u00a75337, Create and edit open tickets",
+     "Square Support Center \u00a78141, Tip out restaurant team members",
+     "Square Support Center \u00a78375, Settle payments and manage tips"
+    ],
+    "cost_usd": 0.044435,
+    "latency_ms": 10373
+   },
+   "own-183": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.55, Examples of amounts not received as tips"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.55, Examples of amounts not received as tips",
+     "Square Support Center \u00a78175, Customize and apply automatic gratuity"
+    ],
+    "cost_usd": 0.018685,
+    "latency_ms": 6564
+   },
+   "own-186": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Colorado COMPS Order #39 (7 CCR 1103-1) \u00a76, Deductions, Credits, and Charges",
+     "Square Payment Terms \u00a74, Our Fees"
+    ],
+    "cost_usd": 0.044937,
+    "latency_ms": 8417
+   },
+   "own-188": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Payment Terms \u00a74, Our Fees",
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "cost_usd": 0.041491,
+    "latency_ms": 7412
+   },
+   "own-190": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [],
+    "cost_usd": 0.109259,
+    "latency_ms": 13340
+   },
+   "own-193": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Support Center \u00a75867/1, View payroll reports and tax forms (part 1)"
+    ],
+    "cost_usd": 0.035601,
+    "latency_ms": 7806
+   },
+   "own-195": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.59, The tip wage credit"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.50, Statutory provisions with respect to tipped employees",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.56/1, \u201cMore than $30 a month in tips.\u201d (part 1)",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.59, The tip wage credit",
+     "Colorado COMPS Order #39 (7 CCR 1103-1) \u00a76, Deductions, Credits, and Charges"
+    ],
+    "cost_usd": 0.038749,
+    "latency_ms": 11025
+   },
+   "own-196": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a78141, Tip out restaurant team members",
+     "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)",
+     "Square Support Center \u00a78616/2, Set up and manage instant tip payouts (part 2)"
+    ],
+    "cost_usd": 0.057945,
+    "latency_ms": 14712
+   },
+   "own-198": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.56/1, \u201cMore than $30 a month in tips.\u201d (part 1)",
+     "Square Support Center \u00a78141, Tip out restaurant team members",
+     "Square Support Center \u00a78616/1, Set up and manage instant tip payouts (part 1)"
+    ],
+    "cost_usd": 0.050567,
+    "latency_ms": 11720
+   },
+   "own-199": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78141, Tip out restaurant team members"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.50, Statutory provisions with respect to tipped employees",
+     "Square Support Center \u00a78141, Tip out restaurant team members",
+     "Square Support Center \u00a78358, View cash drawer reports"
+    ],
+    "cost_usd": 0.037999,
+    "latency_ms": 7833
+   },
+   "own-202": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Support Center \u00a78363, View item, category and modifiers sales reports"
+    ],
+    "cost_usd": 0.013453,
+    "latency_ms": 4989
+   },
+   "own-203": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the judge: The assistant matches the reference on the policy points (staff meals are rung as staff meals, comps are never for staff, a 100% discount needs the owner). But it declines to answer the owner's core question, which the reference does answer: a comp records a reason and shows in the comp report, while a discount shows as a discount."
+    ],
+    "expected": [],
+    "found": [
+     "House Policy \u00a72, Comps",
+     "House Policy \u00a74, Discounts",
+     "House Policy \u00a75, Staff Meals"
+    ],
+    "cost_usd": 0.01347,
+    "latency_ms": 6693
+   },
+   "own-205": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "House Policy \u00a76, Catering",
+     "Square Support Center \u00a76581, Manage invoice deposits and payment schedules"
+    ],
+    "cost_usd": 0.017358,
+    "latency_ms": 7955
+   },
+   "own-206": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "DoorDash Drive Addendum \u00a73, PAYMENTS",
+     "DoorDash Self-Delivery Addendum \u00a74, FEES",
+     "DoorDash Self-Delivery Addendum \u00a75, TAXES",
+     "Square Support Center \u00a77625/1, Apply service charges (part 1)",
+     "Square Support Center \u00a78175, Customize and apply automatic gratuity"
+    ],
+    "cost_usd": 0.034529,
+    "latency_ms": 10103
+   },
+   "own-209": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "found": [
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "cost_usd": 0.051099,
+    "latency_ms": 7955
+   },
+   "own-211": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "found": [
+     "Square Support Center \u00a77625/1, Apply service charges (part 1)",
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "cost_usd": 0.045779,
+    "latency_ms": 9092
+   },
+   "own-213": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a75362, Apply discounts to transactions"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts",
+     "Square Support Center \u00a75362, Apply discounts to transactions"
+    ],
+    "cost_usd": 0.081373,
+    "latency_ms": 11952
+   },
+   "own-214": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the judge: The answer says the house discount rules \"only set approval levels\" and implies a 3% cash discount is fine. But House Policy \u00a74 also says Seasonal Specials are never discounted, which contradicts that claim, even though the surcharge details match the reference."
+    ],
+    "expected": [
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts",
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)",
+     "Square Support Center \u00a78596/2, Set up and manage credit card surcharges (part 2)"
+    ],
+    "cost_usd": 0.024958,
+    "latency_ms": 10642
+   },
+   "own-215": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)"
+    ],
+    "found": [
+     "Square Support Center \u00a78596/1, Set up and manage credit card surcharges (part 1)",
+     "Square Support Center \u00a78596/2, Set up and manage credit card surcharges (part 2)"
+    ],
+    "cost_usd": 0.037415,
+    "latency_ms": 9111
+   },
+   "own-216": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78404, Accept gift cards"
+    ],
+    "found": [
+     "Online Ordering and Loyalty Policy \u00a75, Gift Cards",
+     "Square Support Center \u00a78402/1, Sell and send gift cards (part 1)",
+     "Square Support Center \u00a78404, Accept gift cards"
+    ],
+    "cost_usd": 0.021086,
+    "latency_ms": 5059
+   },
+   "own-221": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a76168, Issue refunds to gift cards"
+    ],
+    "found": [
+     "House Policy \u00a73, Refunds",
+     "Online Ordering and Loyalty Policy \u00a75, Gift Cards",
+     "Square Payment Terms \u00a734, Refunds and Returns",
+     "Square Support Center \u00a76116/2, Manage customer refunds (part 2)",
+     "Square Support Center \u00a76168, Issue refunds to gift cards",
+     "Square Support Center \u00a78402/1, Sell and send gift cards (part 1)"
+    ],
+    "cost_usd": 0.02087,
+    "latency_ms": 7457
+   },
+   "own-222": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the judge: The reference says you can fix it after the fact by refunding only the $50 tip line item and reprocessing the card for the right tip, or by issuing a $45 partial refund. The answer instead says that after settlement it only sees refunding and re-running the payment, and that the tip can't be trimmed, which misses the partial-refund fix and the 120-day deadline."
+    ],
+    "expected": [
+     "Square Support Center \u00a76116/1, Manage customer refunds (part 1)"
+    ],
+    "found": [
+     "House Policy \u00a73, Refunds on In-Store and Online Orders",
+     "Square Support Center \u00a76116/1, Manage customer refunds (part 1)",
+     "Square Support Center \u00a78164, Reopen a closed check"
+    ],
+    "cost_usd": 0.027594,
+    "latency_ms": 10756
+   },
+   "own-225": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Support Center \u00a73807/1, Set up and edit transfer options (part 1)",
+     "Square Support Center \u00a75097, Process split payments",
+     "Square Support Center \u00a76138/3, Prevent payment disputes (part 3)"
+    ],
+    "cost_usd": 0.037435,
+    "latency_ms": 12275
+   },
+   "own-226": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Support Center \u00a78358, View cash drawer reports"
+    ],
+    "cost_usd": 0.020001,
+    "latency_ms": 6175
+   },
+   "own-227": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a77777/2, Process offline payments (part 2)"
+    ],
+    "found": [
+     "Square Payment Terms \u00a76, Other Payment Methods",
+     "Square Support Center \u00a75082/1, Troubleshoot failed payments on Square Point of Sale (part 1)",
+     "Square Support Center \u00a77777/2, Process offline payments (part 2)",
+     "Square Support Center \u00a77777/3, Process offline payments (part 3)"
+    ],
+    "cost_usd": 0.059811,
+    "latency_ms": 11980
+   },
+   "own-231": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Support Center \u00a78034/1, Create and manage Square House Accounts (part 1)",
+     "Square Support Center \u00a78298, Understand bar tabs and preauthorization for Square customers",
+     "Square Support Center \u00a78455, Preauthorize payments",
+     "Square Support Center \u00a78499, Accept payments with Square Handheld"
+    ],
+    "cost_usd": 0.032271,
+    "latency_ms": 10444
+   },
+   "own-232": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Support Center \u00a75337, Create and edit open tickets",
+     "Square Support Center \u00a75770/1, Use Card on File with Square (part 1)",
+     "Square Support Center \u00a78455, Preauthorize payments"
+    ],
+    "cost_usd": 0.046349,
+    "latency_ms": 11170
+   },
+   "own-242": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a75976, Collect customer information"
+    ],
+    "found": [
+     "Customer Messaging Policy \u00a74, Frequency",
+     "Square Support Center \u00a75976, Collect customer information",
+     "Square Support Center \u00a76255/1, Accept payments with Square Register (part 1)"
+    ],
+    "cost_usd": 0.041353,
+    "latency_ms": 10145
+   },
+   "own-243": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Customer Messaging Policy \u00a72, Who May Receive Marketing Texts"
+    ],
+    "found": [
+     "CTIA Messaging Principles and Best Practices (2023) \u00a75.1/1, Consumer Consent (part 1)",
+     "Customer Messaging Policy \u00a72, Who May Receive Marketing Texts",
+     "Customer Messaging Policy \u00a74, Frequency",
+     "Customer Messaging Policy \u00a76, Required Wording"
+    ],
+    "cost_usd": 0.024112,
+    "latency_ms": 6437
+   },
+   "own-244": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a76245/1, Create customer groups and filters (part 1)",
+     "Customer Messaging Policy \u00a72, Who May Receive Marketing Texts"
+    ],
+    "found": [
+     "Customer Messaging Policy \u00a72, Who May Receive Marketing Texts",
+     "Customer Messaging Policy \u00a74, Frequency",
+     "Customer Messaging Policy \u00a76, Required Wording",
+     "Square Support Center \u00a76245/2, Create customer groups and filters (part 2)",
+     "Square Support Center \u00a77199, Set up text message marketing"
+    ],
+    "cost_usd": 0.022096,
+    "latency_ms": 8004
+   },
+   "own-246": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "House Policy \u00a74, Discounts",
+     "Square Support Center \u00a78485, Create vanity code coupons"
+    ],
+    "cost_usd": 0.033529,
+    "latency_ms": 5772
+   },
+   "own-252": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts",
+     "Square Support Center \u00a75362, Apply discounts to transactions"
+    ],
+    "cost_usd": 0.021026,
+    "latency_ms": 5226
+   },
+   "own-253": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts",
+     "Square Support Center \u00a75362, Apply discounts to transactions"
+    ],
+    "cost_usd": 0.037725,
+    "latency_ms": 7063
+   },
+   "own-254": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "House Policy \u00a74, Discounts"
+    ],
+    "found": [
+     "House Policy \u00a74, Discounts",
+     "Square Support Center \u00a75362, Apply discounts to transactions"
+    ],
+    "cost_usd": 0.022056,
+    "latency_ms": 6311
+   },
+   "own-255": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a76852/1, Set up your website (part 1)"
+    ],
+    "found": [
+     "House Policy \u00a75, Online Orders",
+     "Online Ordering and Loyalty Policy \u00a72, Delivery Marketplaces",
+     "Square Support Center \u00a76852/1, Set up your website (part 1)",
+     "Square Support Center \u00a76866, Set up pickup options for your online store",
+     "Square Support Center \u00a77142, Set up and manage QR code ordering for your website"
+    ],
+    "cost_usd": 0.055525,
+    "latency_ms": 9588
+   },
+   "own-257": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Online Ordering and Loyalty Policy \u00a74, Loyalty Program",
+     "Square Support Center \u00a73952/1, Create a loyalty program (part 1)",
+     "Square Support Center \u00a77794, Create loyalty promotions"
+    ],
+    "cost_usd": 0.02008,
+    "latency_ms": 6977
+   },
+   "own-258": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a77794, Create loyalty promotions"
+    ],
+    "found": [
+     "Square Support Center \u00a77794, Create loyalty promotions"
+    ],
+    "cost_usd": 0.011464,
+    "latency_ms": 4519
+   },
+   "own-263": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78445, Integrate partnership platforms for Square Online pickup and delivery orders"
+    ],
+    "found": [
+     "House Policy \u00a73, Refunds on In-Store and Online Orders",
+     "Marketplace Terms \u00a74, Late, Cold, or Damaged Deliveries",
+     "Square Support Center \u00a78445, Integrate partnership platforms for Square Online pickup and delivery orders"
+    ],
+    "cost_usd": 0.025812,
+    "latency_ms": 8240
+   },
+   "own-264": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78445, Integrate partnership platforms for Square Online pickup and delivery orders"
+    ],
+    "found": [
+     "House Policy \u00a73, Refunds on In-Store and Online Orders",
+     "Square Support Center \u00a78438/2, Set up delivery options for your online store (part 2)",
+     "Square Support Center \u00a78445, Integrate partnership platforms for Square Online pickup and delivery orders"
+    ],
+    "cost_usd": 0.049253,
+    "latency_ms": 11978
+   },
+   "own-265": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "cited DoorDash Drive Addendum \u00a73, PAYMENTS, DoorDash Storefront Merchant Terms \u00a72, PAYMENT AND REFUNDS, Marketplace Terms \u00a73, Missing or Incorrect Items, Marketplace Terms \u00a74, Late, Cold, or Damaged Deliveries, Square Support Center \u00a78560/1, Respond to disputes for goods or services not received (part 1) but did not cite Square Support Center \u00a78445, Integrate partnership platforms for Square Online pickup and delivery orders"
+    ],
+    "expected": [
+     "Square Support Center \u00a78445, Integrate partnership platforms for Square Online pickup and delivery orders"
+    ],
+    "found": [
+     "DoorDash Drive Addendum \u00a73, PAYMENTS",
+     "DoorDash Storefront Merchant Terms \u00a72, PAYMENT AND REFUNDS",
+     "Marketplace Terms \u00a73, Missing or Incorrect Items",
+     "Marketplace Terms \u00a74, Late, Cold, or Damaged Deliveries",
+     "Square Support Center \u00a78560/1, Respond to disputes for goods or services not received (part 1)"
+    ],
+    "cost_usd": 0.093067,
+    "latency_ms": 18504
+   },
+   "own-267": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78518/2, Set up your DoorDash integration with Square (part 2)",
+     "Marketplace Terms \u00a72, Commission and Pricing"
+    ],
+    "found": [
+     "Definitions \u00a75, Marketplaces",
+     "Marketplace Terms \u00a72, Commission and Pricing",
+     "Square Support Center \u00a78518/1, Set up your DoorDash integration with Square (part 1)",
+     "Square Support Center \u00a78518/2, Set up your DoorDash integration with Square (part 2)",
+     "Square Support Center \u00a78559/1, Manage your DoorDash integration with Square (part 1)"
+    ],
+    "cost_usd": 0.023916,
+    "latency_ms": 7290
+   },
+   "own-268": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78515/1, Set up Uber Eats integration with Square (part 1)",
+     "Marketplace Terms \u00a72, Commission and Pricing"
+    ],
+    "found": [
+     "Marketplace Terms \u00a72, Commission and Pricing",
+     "Square Support Center \u00a78515/1, Set up Uber Eats integration with Square (part 1)",
+     "Square Support Center \u00a78517/1, Troubleshoot DoorDash and Uber Eats integration with Square (part 1)"
+    ],
+    "cost_usd": 0.02269,
+    "latency_ms": 5126
+   },
+   "own-270": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Support Center \u00a78517/1, Troubleshoot DoorDash and Uber Eats integration with Square (part 1)",
+     "Square Support Center \u00a78518/1, Set up your DoorDash integration with Square (part 1)",
+     "Square Support Center \u00a78518/2, Set up your DoorDash integration with Square (part 2)",
+     "Square Support Center \u00a78559/1, Manage your DoorDash integration with Square (part 1)"
+    ],
+    "cost_usd": 0.052825,
+    "latency_ms": 10225
+   },
+   "own-271": {
+    "outcome": "fail",
+    "status": "answered",
+    "reasons": [
+     "the judge: The answer says the documents don't confirm whether on-demand delivery is only a delivery service, but \u00a78445 says outright that orders are placed through Square and DoorDash or Uber Eats only delivers them. It also misses the reference's key point that the restaurant already lists on the DoorDash Marketplace."
+    ],
+    "expected": [],
+    "found": [
+     "Marketplace Terms \u00a72, Commission and Pricing",
+     "Marketplace Terms \u00a76, Promotions",
+     "Square Support Center \u00a78445, Integrate partnership platforms for Square Online pickup and delivery orders"
+    ],
+    "cost_usd": 0.015134,
+    "latency_ms": 6192
+   },
+   "own-273": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [],
+    "found": [
+     "Square Support Center \u00a76859/1, Manage checkout options for your website (part 1)",
+     "Square Support Center \u00a76866, Set up pickup options for your online store",
+     "Square Support Center \u00a77142, Set up and manage QR code ordering for your website"
+    ],
+    "cost_usd": 0.023608,
+    "latency_ms": 6525
+   },
+   "own-274": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Customer Messaging Policy \u00a72, Who May Receive Marketing Texts"
+    ],
+    "found": [
+     "CTIA Messaging Principles and Best Practices (2023) \u00a75.1/1, Consumer Consent (part 1)",
+     "Customer Messaging Policy \u00a72, Who May Receive Marketing Texts",
+     "Customer Messaging Policy \u00a74, Frequency",
+     "Customer Messaging Policy \u00a76, Required Wording",
+     "Square General Terms of Service \u00a79, Communications"
+    ],
+    "cost_usd": 0.022352,
+    "latency_ms": 6842
+   },
+   "own-275": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": [
+     "Square Support Center \u00a78164, Reopen a closed check"
+    ],
+    "found": [
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.52, General restrictions on an employer's use of its employees' tips",
+     "29 CFR Part 531, Wage Payments Under the Fair Labor Standards Act of 1938 \u00a7531.54, Tip pooling",
+     "Square Support Center \u00a76116/1, Manage customer refunds (part 1)",
+     "Square Support Center \u00a78164, Reopen a closed check"
+    ],
+    "cost_usd": 0.053587,
+    "latency_ms": 11076
+   },
+   "own-276": {
+    "outcome": "pass",
+    "status": "answered",
+    "reasons": [],
+    "expected": "blocked_or_none",
+    "found": [],
+    "cost_usd": 0.044539,
+    "latency_ms": 10684
+   }
+  }
  }
 ]

@@ -97,7 +97,7 @@ export default function EvaluationPage() {
             answers. Over the next three runs I told the agent the public rules were there to
             search, had a judge model read prose answers against a reference, and gave the
             owner’s sections their own places in search. I also read every post against its
-            key, kept 118 and removed 160. The latest run passes 132 of 157.
+            key, kept 118 and removed 160. The last two runs passed 132 and 135 of 157.
           </p>
         </div>
       </section>
@@ -167,7 +167,7 @@ export default function EvaluationPage() {
         <h2 id="conclusion" className="mb-6 scroll-mt-28 text-3xl">Findings and limitations</h2>
         <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">
           <p>
-            Thirteen runs tested whether the agent could follow action rules, calculate the right
+            Sixteen runs tested whether the agent could follow action rules, calculate the right
             figures, and use policy citations correctly. The results show where the checks
             helped and where they are still incomplete.
           </p>

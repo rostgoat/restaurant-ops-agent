@@ -285,5 +285,25 @@
       "Sales-figure questions: 13 of 13. Recall 94%, precision 9.4%."
     ],
     "next": "Read the 19 judge verdicts against the answers. Two of them look like faults in my key, not the agent."
+  },
+  {
+    "run": "20261216T030734Z",
+    "date": "2026-12-16",
+    "title": "Say what the documents do not cover, then stop",
+    "changed": [
+      "In nine of run 15's failures the agent said more than the documents support. On [own-093](/evaluation/own-093) it told an owner that a commission is a deductible expense, which no document says.",
+      "The prompt asked for a section behind every piece of advice. It now asks for one behind every statement about a rule, a tax, a platform or a cause, and tells the agent to stop once it has said the documents do not cover something.",
+      "Tried first on those nine cases, three times each: 21 of 27 passed."
+    ],
+    "passed": 135,
+    "result": "135 of 157, $5.34. The judge read 107 answers and failed 13, down from 19.",
+    "moved": [
+      "Eight of the nine cases passed. [own-040](/evaluation/own-040) failed because it did not cite the required section.",
+      "17 cases moved from fail to pass and 14 from pass to fail. With that many changes both ways, a gain of 3 could be chance.",
+      "The original 39: 36 passed. [pol-01](/evaluation/pol-01) passed again. [pol-02](/evaluation/pol-02) and [pol-14](/evaluation/pol-14) failed, and [pol-05](/evaluation/pol-05) failed as in run 15.",
+      "Four answers cited a section that was never shown, up from one. The new line may be the cause, because it asks for a section behind more statements.",
+      "Precision 9.3%, recall 93%."
+    ],
+    "next": "Run the same version again with nothing changed, to see how many results change by chance."
   }
 ]

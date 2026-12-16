@@ -124,14 +124,14 @@ export default function HomePage() {
         />
         <CaseCard
           id={hidden.case.id}
-          kicker="A fourth thing, found on the way: hidden by the search, fixed by changing it"
+          kicker="A fourth thing, found on the way: hidden by the search"
           headline={headline[hidden.case.id]}
           merchantId={hidden.case.merchant_id}
           question={hidden.case.question}
           lines={[
             "Ridgeline's policies say it does not use delivery marketplaces. Search missed that section in four of the first five runs, and the agent gave advice without it.",
             "An early search gave the section a similarity score of 0.28, below the threshold, even though it contained the word DoorDash.",
-            "Run 6 added keyword matching and the section was cited through run 10. Run 11 added public documents, DoorDash's own terms took its place, and the test failed for four runs. Run 15 gave the owner's sections three places of their own and it passed again.",
+            "Run 6 added keyword matching and the section was cited through run 10. Run 11 added public documents, DoorDash's own terms took its place, and the test failed for four runs. Run 15 gave the owner's sections three places of their own and it passed, then failed again in run 16.",
           ]}
         />
       </section>
